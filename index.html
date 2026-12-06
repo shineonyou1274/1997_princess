@@ -1,0 +1,2628 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#1b2440" />
+<title>1997 은성여고 비밀 수첩</title>
+<style>
+  :root{
+    --paper:#f7ecd6;
+    --paper-2:#fdf6e7;
+    --paper-3:#efe0c1;
+    --ink:#1b2440;
+    --ink-soft:#4a5471;
+    --line:rgba(27,36,64,.13);
+    --grid:rgba(27,36,64,.075);
+    --red:#bf4530;
+    --red-2:#d2684e;
+    --gold:#d8a63c;
+    --gold-2:#f0c96a;
+    --teal:#2c6b67;
+    --desk:#d9c6a0;
+    --dock:rgba(247,236,214,.92);
+    --road:#e7d7b3;
+    --block:#e6d5b1;
+    --tree:#6b5c3c;
+    --shadow:0 16px 38px rgba(70,52,22,.20);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#1f2539;
+      --paper-2:#262d44;
+      --paper-3:#2c3450;
+      --ink:#f0e4c8;
+      --ink-soft:#c2b8a2;
+      --line:rgba(240,228,200,.16);
+      --grid:rgba(240,228,200,.07);
+      --red:#e57a5d;
+      --red-2:#f09a80;
+      --gold:#e7bd63;
+      --gold-2:#f3d795;
+      --teal:#7fc3ba;
+      --desk:#12172a;
+      --dock:rgba(31,37,57,.92);
+      --road:#2c3451;
+      --block:#2a3149;
+      --tree:#b3a894;
+      --shadow:0 16px 38px rgba(0,0,0,.45);
+    }
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+  body{
+    margin:0;
+    min-height:100vh;
+    min-height:100dvh;
+    font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    color:var(--ink);
+    background:var(--desk);
+    overflow-x:hidden;
+    -webkit-tap-highlight-color:transparent;
+  }
+  button{font:inherit;color:inherit}
+  h1,h2,h3,p,ol,ul{margin:0}
+
+  /* ---------- stage & book ---------- */
+  .stage{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:12px 11px calc(104px + env(safe-area-inset-bottom));
+    min-height:100dvh;
+    background:
+      radial-gradient(120% 70% at 50% -10%, rgba(255,255,255,.35), transparent 60%),
+      var(--desk);
+  }
+  .book{
+    position:relative;
+    width:100%;
+    max-width:560px;
+    padding:15px 13px 20px;
+    border-radius:16px;
+    background:var(--paper);
+    box-shadow:var(--shadow), 0 0 0 1px rgba(90,70,35,.14), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .book::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    pointer-events:none;
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size:22px 22px;
+    -webkit-mask-image:radial-gradient(140% 110% at 50% 0%, #000 55%, transparent 100%);
+    mask-image:radial-gradient(140% 110% at 50% 0%, #000 55%, transparent 100%);
+  }
+  .book > *{position:relative; z-index:1}
+
+  /* ---------- head ---------- */
+  .head{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:10px;
+    padding:2px 3px 10px;
+    border-bottom:1.5px dashed var(--line);
+    margin-bottom:12px;
+  }
+  .kicker{
+    font-family:Galmuri11,monospace;
+    font-size:10px;
+    letter-spacing:.14em;
+    color:var(--red);
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .kicker::before{content:"";width:14px;height:1.5px;background:var(--red);display:inline-block}
+  h1{
+    font-family:Hahmlet,serif;
+    font-weight:800;
+    font-size:clamp(22px,7.2vw,30px);
+    line-height:1.14;
+    letter-spacing:-.02em;
+    margin-top:5px;
+  }
+  h1 em{font-style:normal;position:relative;white-space:nowrap}
+  h1 em::after{
+    content:"";position:absolute;left:-2px;right:-2px;bottom:1px;height:7px;
+    background:linear-gradient(to right, rgba(216,166,60,.55), rgba(216,166,60,.18));
+    z-index:-1;border-radius:2px;
+  }
+  .sub{
+    margin-top:6px;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    letter-spacing:.01em;
+  }
+  .head-right{
+    flex:0 0 auto;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:7px;
+    padding-top:2px;
+  }
+  .seal{
+    width:56px;height:56px;
+    display:grid;place-items:center;
+    border:2px solid var(--red);
+    border-radius:50%;
+    color:var(--red);
+    font-family:Galmuri11,monospace;
+    font-size:10px;
+    line-height:1.2;
+    text-align:center;
+    transform:rotate(-9deg);
+    opacity:.85;
+    box-shadow:inset 0 0 0 3px rgba(191,69,48,.14);
+  }
+  .cover-btn{
+    border:0;background:none;padding:2px;
+    font-size:11px;color:var(--ink-soft);
+    text-decoration:underline;text-underline-offset:2px;
+    cursor:pointer;
+  }
+
+  /* ---------- map ---------- */
+  .map{
+    position:relative;
+    width:100%;
+    aspect-ratio:4 / 5;
+    border-radius:12px;
+    background:
+      radial-gradient(130% 95% at 18% 8%, #fcf4df 0%, #f4e6c7 55%, #ecd9b3 100%);
+    box-shadow:inset 0 0 0 1.5px rgba(27,36,64,.18), 0 10px 20px rgba(80,60,25,.13);
+    overflow:hidden;
+    isolation:isolate;
+    touch-action:manipulation;
+  }
+  @media (prefers-color-scheme: dark){
+    .map{background:radial-gradient(130% 95% at 18% 8%, #2b3350 0%, #232a42 55%, #1c2236 100%)}
+  }
+  .map::after{
+    content:"";
+    position:absolute;inset:6px;
+    border:1px dashed rgba(27,36,64,.22);
+    border-radius:8px;
+    pointer-events:none;
+    z-index:1;
+  }
+  @media (prefers-color-scheme: dark){ .map::after{border-color:rgba(240,228,200,.2)} }
+  .map-svg{
+    position:absolute;inset:0;width:100%;height:100%;
+    z-index:0;
+    opacity:.92;
+  }
+  .map-note{
+    position:absolute;
+    font-family:"Nanum Pen","Nanum Pen Script",cursive;
+    font-size:12.5px;
+    color:rgba(27,36,64,.62);
+    line-height:1.2;
+    z-index:1;
+    pointer-events:none;
+  }
+  @media (prefers-color-scheme: dark){ .map-note{color:rgba(240,228,200,.6)} }
+  .note-a{left:8%;top:35%;transform:rotate(-7deg);max-width:34%}
+  .note-b{right:5%;bottom:15%;transform:rotate(5deg);text-align:right;max-width:36%}
+  .note-c{left:8%;bottom:9%;transform:rotate(-4deg);max-width:30%;color:rgba(191,69,48,.8);font-size:12px}
+  @media (max-width:359px){ .map-note{display:none} }
+
+  /* ---------- spots ---------- */
+  .spot{
+    position:absolute;
+    transform:translate(-50%,-50%);
+    width:clamp(78px,24vw,108px);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:3px;
+    border:0;
+    background:none;
+    padding:0;
+    cursor:pointer;
+    z-index:3;
+    transition:transform .18s ease;
+  }
+  .spot:active{transform:translate(-50%,-50%) scale(.95)}
+  .spot:focus-visible{outline:none}
+  .spot:focus-visible .sticker{box-shadow:0 0 0 3px rgba(216,166,60,.8), 0 8px 16px rgba(60,40,10,.22)}
+
+  .sticker{
+    position:relative;
+    width:100%;
+    aspect-ratio:1 / 0.96;
+    display:grid;
+    place-items:center;
+    transform:rotate(-1.5deg);
+    transition:transform .2s ease;
+  }
+  .sticker::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(160deg,#fffaf0 0%, #f6e9cf 60%, #eedcb9 100%);
+    clip-path:polygon(3% 7%,13% 2%,29% 5%,46% 1%,62% 4%,79% 1%,96% 6%,99% 21%,96% 38%,100% 55%,96% 73%,99% 90%,86% 96%,68% 93%,50% 98%,32% 94%,16% 98%,3% 93%,0% 78%,3% 61%,0% 44%,3% 27%);
+    filter:drop-shadow(0 5px 7px rgba(70,50,20,.22));
+  }
+  @media (prefers-color-scheme: dark){
+    .sticker::before{filter:drop-shadow(0 5px 7px rgba(0,0,0,.5))}
+  }
+  .spot:nth-child(even) .sticker{transform:rotate(1.8deg)}
+  .spot:hover .sticker{transform:rotate(0deg) translateY(-2px)}
+  .sticker svg.ico{position:relative;z-index:1;width:74%;height:74%;display:block}
+  .tape{
+    position:absolute;
+    z-index:2;
+    top:-7px;left:50%;
+    width:34%;height:11px;
+    transform:translateX(-50%) rotate(-6deg);
+    background:rgba(240,206,120,.6);
+    border-left:1px solid rgba(255,255,255,.45);
+    border-right:1px solid rgba(255,255,255,.45);
+    box-shadow:0 1px 2px rgba(90,70,30,.12);
+  }
+  .tag{
+    font-family:"Nanum Pen","Nanum Pen Script",cursive;
+    font-size:clamp(12.5px,3.4vw,14.5px);
+    line-height:1.15;
+    padding:1px 7px 2px;
+    border-radius:5px;
+    background:var(--paper-2);
+    border:1px solid rgba(27,36,64,.16);
+    box-shadow:0 2px 4px rgba(80,60,25,.12);
+    white-space:nowrap;
+    width:max-content;
+    max-width:160px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  @media (prefers-color-scheme: dark){ .tag{border-color:var(--line)} }
+
+  /* stamp on spot */
+  .stamp{
+    position:absolute;
+    top:-10px;right:-6px;
+    width:44%;
+    color:var(--red);
+    transform:rotate(-16deg) scale(.4);
+    opacity:0;
+    pointer-events:none;
+    transition:transform .28s cubic-bezier(.2,1.7,.5,1), opacity .18s ease;
+  }
+  .spot.visited .stamp{opacity:.92;transform:rotate(-16deg) scale(1)}
+  .spot.visited .sticker::before{filter:drop-shadow(0 4px 6px rgba(70,50,20,.3))}
+  .spot:not(.visited) .ring{
+    position:absolute;top:0;left:0;
+    width:100%;aspect-ratio:1;
+    border-radius:50%;
+    border:2px solid rgba(191,69,48,.35);
+    animation:breathe 2.8s ease-out infinite;
+    pointer-events:none;
+  }
+  .book.instant .stamp,
+  .book.instant .stampbig{transition:none !important;animation:none !important}
+  .spot.visited .ring{display:none}
+  @media (prefers-reduced-motion: reduce){ .spot:not(.visited) .ring{animation:none;opacity:0} }
+
+  @keyframes breathe{
+    0%{transform:scale(.86);opacity:0}
+    35%{opacity:.7}
+    100%{transform:scale(1.12);opacity:0}
+  }
+
+  /* ---------- notes column ---------- */
+  .spread{min-width:0}
+  .map-col{min-width:0}
+  .notes{margin-top:16px;min-width:0}
+  .notes-title{
+    display:flex;align-items:center;gap:8px;
+    font-family:Hahmlet,serif;
+    font-size:14px;font-weight:700;
+    color:var(--ink);
+    margin-bottom:7px;
+  }
+  .notes-title::before{content:"";width:18px;height:2px;background:var(--red);border-radius:2px}
+  .toc{list-style:none;padding:0}
+  .toc-item{
+    display:flex;align-items:center;gap:9px;
+    width:100%;
+    padding:8px 1px;
+    border:0;border-bottom:1px dashed var(--line);
+    background:none;text-align:left;cursor:pointer;
+  }
+  .toc-item:last-child{border-bottom:0}
+  .toc-no{
+    font-family:Galmuri11,monospace;
+    font-size:10.5px;
+    color:var(--red);
+    width:20px;flex:0 0 auto;
+  }
+  .toc-name{font-size:13px;flex:1 1 auto;min-width:0}
+  .toc-state{
+    font-family:Galmuri11,monospace;
+    font-size:9.5px;
+    color:var(--ink-soft);
+    flex:0 0 auto;
+    opacity:.75;
+  }
+  .toc-item.visited .toc-name{font-weight:600}
+  .toc-item.visited .toc-state{color:var(--red);opacity:1}
+
+  .stampboard{
+    margin-top:16px;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:6px;
+  }
+  .slot{
+    aspect-ratio:1/1.08;
+    border:1.5px dashed rgba(27,36,64,.28);
+    border-radius:7px;
+    display:grid;place-items:center;
+    font-family:Galmuri11,monospace;
+    font-size:10px;
+    color:rgba(27,36,64,.4);
+    position:relative;
+    background:rgba(255,255,255,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    .slot{border-color:rgba(240,228,200,.25);color:rgba(240,228,200,.4);background:rgba(255,255,255,.03)}
+  }
+  .slot.on{
+    border-style:solid;
+    border-color:var(--red);
+    color:var(--red);
+    background:rgba(191,69,48,.06);
+  }
+  .slot.on::after{
+    content:"방문";
+    position:absolute;
+    font-family:Hahmlet,serif;
+    font-size:11px;
+    font-weight:800;
+    transform:rotate(-14deg);
+    letter-spacing:.02em;
+  }
+  .slot.on span{opacity:.25}
+
+  .people{
+    margin-top:16px;
+    display:flex;flex-wrap:wrap;gap:6px;
+  }
+  .chip{
+    display:inline-flex;align-items:baseline;gap:5px;
+    padding:4px 9px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    font-size:11px;
+    color:var(--ink-soft);
+    background:rgba(255,255,255,.22);
+  }
+  @media (prefers-color-scheme: dark){ .chip{background:rgba(255,255,255,.04)} }
+  .chip b{color:var(--ink);font-size:11.5px;font-weight:600}
+
+  .footnote{
+    margin-top:16px;
+    padding-top:10px;
+    border-top:1px dashed var(--line);
+    font-family:"Nanum Pen","Nanum Pen Script",cursive;
+    font-size:13px;
+    color:var(--ink-soft);
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+  }
+  .reset{
+    border:0;background:none;padding:2px 0;
+    font-family:Pretendard,sans-serif;
+    font-size:10px;color:var(--ink-soft);
+    opacity:.6;text-decoration:underline;text-underline-offset:2px;
+    cursor:pointer;flex:0 0 auto;
+  }
+
+  /* ---------- dock ---------- */
+  .dock{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    display:flex;justify-content:center;
+    padding:14px 11px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(to top, var(--dock) 58%, transparent);
+    pointer-events:none;
+  }
+  .dock-inner{
+    pointer-events:auto;
+    width:min(560px,100%);
+    display:flex;align-items:center;gap:10px;
+    padding:9px 10px 9px 14px;
+    border-radius:15px;
+    background:var(--paper-2);
+    border:1.5px solid rgba(27,36,64,.2);
+    box-shadow:0 12px 26px rgba(60,45,15,.2);
+  }
+  @media (prefers-color-scheme: dark){ .dock-inner{border-color:var(--line)} }
+  .count{
+    flex:1 1 auto;min-width:0;
+    display:flex;align-items:center;gap:8px;
+  }
+  .count-num{
+    font-family:Galmuri11,monospace;
+    font-size:12px;
+    color:var(--red);
+    letter-spacing:.02em;
+  }
+  .count-txt{
+    font-size:11px;color:var(--ink-soft);
+    line-height:1.25;
+  }
+  .gift{
+    flex:0 0 auto;
+    display:flex;align-items:center;gap:5px;
+    border:1.5px solid rgba(27,36,64,.18);
+    background:var(--paper-3);
+    color:#7d7460;
+    border-radius:11px;
+    padding:9px 12px;
+    font-size:12px;font-weight:700;
+    cursor:pointer;
+    transition:transform .15s ease, background .2s ease;
+  }
+  @media (prefers-color-scheme: dark){ .gift{color:#a99f8a;border-color:var(--line)} }
+  .gift.on{
+    border-color:#b98a22;
+    background:linear-gradient(180deg,var(--gold-2),var(--gold));
+    color:#3a2a00;
+    box-shadow:0 6px 16px rgba(200,150,40,.38);
+    animation:glow 2.6s ease-in-out infinite;
+  }
+  .gift.shake{animation:shake .38s ease}
+  @keyframes glow{
+    0%,100%{box-shadow:0 6px 16px rgba(200,150,40,.3)}
+    50%{box-shadow:0 8px 24px rgba(216,166,60,.62)}
+  }
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    25%{transform:translateX(-4px)}
+    50%{transform:translateX(4px)}
+    75%{transform:translateX(-2px)}
+  }
+  @media (prefers-reduced-motion: reduce){ .gift.on{animation:none} }
+
+  /* ---------- modals ---------- */
+  .modal{position:fixed;inset:0;z-index:60;display:grid;place-items:end center}
+  .modal[hidden]{display:none}
+  .backdrop{
+    position:absolute;inset:0;
+    background:rgba(16,20,34,.55);
+    -webkit-backdrop-filter:blur(2px);
+    backdrop-filter:blur(2px);
+    animation:fade .22s ease both;
+  }
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .panel{
+    position:relative;
+    width:100%;
+    max-width:560px;
+    max-height:min(88dvh,780px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    background:var(--paper-2);
+    border-radius:18px 18px 0 0;
+    padding:22px 18px calc(24px + env(safe-area-inset-bottom));
+    box-shadow:0 -10px 40px rgba(0,0,0,.3);
+    animation:sheet .3s cubic-bezier(.2,.9,.3,1) both;
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  @keyframes sheet{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+  @media (min-width:860px){
+    .modal{place-items:center}
+    .panel{border-radius:20px;max-height:min(84vh,760px);animation:pop .26s ease both}
+    @keyframes pop{from{transform:scale(.97) translateY(8px);opacity:0}to{transform:none;opacity:1}}
+  }
+  .x{
+    position:absolute;top:10px;right:10px;
+    width:34px;height:34px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:var(--paper);
+    color:var(--ink-soft);
+    font-size:14px;
+    display:grid;place-items:center;
+    cursor:pointer;
+    z-index:2;
+  }
+  .note-head{display:flex;gap:11px;align-items:flex-start;padding-right:38px}
+  .note-no{
+    flex:0 0 auto;
+    width:42px;height:42px;
+    display:grid;place-items:center;
+    border-radius:50%;
+    border:2px solid var(--red);
+    color:var(--red);
+    font-family:Galmuri11,monospace;
+    font-size:13px;
+    transform:rotate(-6deg);
+  }
+  .note-sub{
+    font-family:"Nanum Pen","Nanum Pen Script",cursive;
+    font-size:14px;color:var(--red);
+    line-height:1.2;
+  }
+  .note-head h2{
+    font-family:Hahmlet,serif;
+    font-size:20px;font-weight:800;
+    line-height:1.25;letter-spacing:-.01em;
+    margin-top:2px;
+  }
+  .note-date{
+    font-family:Galmuri11,monospace;
+    font-size:9.5px;letter-spacing:.08em;
+    color:var(--ink-soft);
+    margin-top:5px;opacity:.8;
+  }
+  .note-body{margin-top:14px;font-size:13.5px;line-height:1.78;color:var(--ink)}
+  .note-body p + p{margin-top:9px}
+  .note-body .say{
+    font-family:Hahmlet,serif;
+    font-size:14.5px;
+    padding:6px 0 6px 12px;
+    border-left:3px solid var(--red-2);
+    color:var(--ink);
+  }
+  .lcd-inline{
+    font-family:Galmuri11,monospace;
+    background:#bfe3b2;color:#173a1c;
+    padding:0 5px;border-radius:3px;font-weight:400;
+    font-size:12.5px;
+  }
+  .lines{margin-top:15px;display:flex;flex-direction:column;gap:7px}
+  .line{
+    display:flex;gap:8px;align-items:flex-start;
+    font-size:12.5px;line-height:1.55;
+  }
+  .line .who{
+    flex:0 0 auto;
+    font-family:Hahmlet,serif;
+    font-weight:700;
+    font-size:12px;
+    color:var(--paper-2);
+    background:var(--ink);
+    border-radius:5px;
+    padding:1px 7px 2px;
+    letter-spacing:.02em;
+  }
+  .line .what{color:var(--ink-soft);padding-top:1px}
+  .memo{
+    margin-top:16px;
+    font-family:"Nanum Pen","Nanum Pen Script",cursive;
+    font-size:15px;
+    color:var(--red);
+    transform:rotate(-.6deg);
+    padding-left:16px;
+    position:relative;
+  }
+  .memo::before{
+    content:"";position:absolute;left:0;top:7px;
+    width:9px;height:9px;border-radius:50%;
+    background:rgba(191,69,48,.5);
+  }
+  .stampbig{
+    position:relative;
+    display:block;
+    width:76px;
+    margin:14px 8px -4px auto;
+    color:var(--red);
+    transform:rotate(-14deg) scale(.3);
+    opacity:0;
+    pointer-events:none;
+  }
+  .stampbig.pop{animation:stampIn .45s cubic-bezier(.2,1.6,.4,1) .12s forwards}
+  .stampbig.done{opacity:.9;transform:rotate(-14deg) scale(1)}
+  @keyframes stampIn{
+    0%{opacity:0;transform:rotate(-14deg) scale(1.9)}
+    60%{opacity:.95}
+    100%{opacity:.9;transform:rotate(-14deg) scale(1)}
+  }
+
+  /* diary page */
+  .diary{
+    margin-top:11px;
+    padding:12px 13px;
+    background:rgba(255,255,255,.35);
+    border:1px solid var(--line);
+    border-radius:9px;
+    font-family:"Nanum Pen","Nanum Pen Script",cursive;
+    font-size:15px;
+    line-height:1.55;
+    color:var(--ink);
+    transform:rotate(-.4deg);
+    box-shadow:0 3px 10px rgba(70,50,20,.07);
+  }
+  @media (prefers-color-scheme: dark){ .diary{background:rgba(255,255,255,.04)} }
+  .diary p + p{margin-top:4px}
+  .diary b{
+    font-family:Galmuri11,monospace;
+    font-size:10px;
+    letter-spacing:.04em;
+    color:var(--red);
+    margin-right:5px;
+    font-weight:400;
+  }
+  .teaser{
+    margin-top:12px;
+    font-size:12.5px;
+    color:var(--ink);
+    background:rgba(216,166,60,.16);
+    border:1px dashed rgba(216,166,60,.7);
+    border-radius:8px;
+    padding:9px 11px;
+    line-height:1.6;
+  }
+
+  /* ---------- pager ---------- */
+  .pager{
+    margin-top:14px;
+    border-radius:14px;
+    background:linear-gradient(165deg,#e9e3d3,#cfc7b3 70%,#bdb39b);
+    border:1.5px solid rgba(40,45,60,.35);
+    padding:10px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 8px 18px rgba(60,45,20,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    .pager{background:linear-gradient(165deg,#3a4055,#2a3045 70%,#222839);border-color:#111;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+  }
+  .pager-top{
+    display:flex;align-items:center;justify-content:space-between;
+    font-family:Galmuri11,monospace;
+    font-size:9px;letter-spacing:.1em;
+    color:#3b4152;padding:0 3px 7px;
+  }
+  @media (prefers-color-scheme: dark){ .pager-top{color:#aeb6c9} }
+  .lcd{
+    background:#a9cf98;
+    border-radius:5px;
+    border:2px solid #3d4a3a;
+    padding:8px 9px 9px;
+    box-shadow:inset 0 2px 6px rgba(20,40,20,.35);
+    color:#173a1c;
+    min-height:96px;
+    display:flex;flex-direction:column;
+  }
+  .lcd-row{
+    display:flex;justify-content:space-between;
+    font-family:Galmuri11,monospace;
+    font-size:9px;letter-spacing:.06em;opacity:.75;
+  }
+  .lcd-main{
+    font-family:Galmuri11,monospace;
+    font-size:26px;
+    letter-spacing:.12em;
+    margin-top:4px;
+    line-height:1.1;
+    min-height:30px;
+  }
+  .lcd-main.flash{animation:blink .16s steps(1) 3}
+  @keyframes blink{50%{opacity:.15}}
+  .lcd-sub{
+    font-family:Galmuri11,monospace;
+    font-size:13px;
+    margin-top:3px;
+    line-height:1.35;
+    min-height:18px;
+    font-weight:700;
+  }
+  .lcd-meta{
+    font-family:Galmuri11,monospace;
+    font-size:9.5px;
+    line-height:1.45;
+    margin-top:5px;
+    opacity:.82;
+  }
+  .keys{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:6px;
+    margin-top:9px;
+  }
+  .key{
+    border:1.5px solid rgba(40,45,60,.35);
+    border-radius:8px;
+    background:linear-gradient(180deg,#f6f1e4,#ddd5c2);
+    color:#2b3040;
+    font-family:Galmuri11,monospace;
+    font-size:14px;
+    padding:9px 0 10px;
+    cursor:pointer;
+    box-shadow:0 3px 0 rgba(60,60,50,.25);
+    transition:transform .08s ease, box-shadow .08s ease;
+    touch-action:manipulation;
+  }
+  .key:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(60,60,50,.25)}
+  .key.done{
+    background:linear-gradient(180deg,#cfe3bf,#a9cf98);
+    color:#173a1c;
+    border-color:#5c7a52;
+  }
+  @media (prefers-color-scheme: dark){
+    .key{background:linear-gradient(180deg,#3b4258,#2b3146);color:#e6dcc4;border-color:#101420;box-shadow:0 3px 0 rgba(0,0,0,.5)}
+    .key.done{background:linear-gradient(180deg,#5f7a55,#43603c);color:#eaf6e2;border-color:#79a06c}
+  }
+  .pager-foot{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:8px;
+    margin-top:9px;
+  }
+  .dots{display:flex;gap:4px}
+  .dots i{
+    width:6px;height:6px;border-radius:50%;
+    background:rgba(23,58,28,.22);
+    display:block;
+  }
+  .dots i.on{background:#173a1c}
+  .hintbtn{
+    border:0;background:none;
+    font-family:Galmuri11,monospace;
+    font-size:9.5px;
+    color:#3b4152;
+    text-decoration:underline;text-underline-offset:2px;
+    cursor:pointer;padding:2px;
+  }
+  .hintbox{
+    margin-top:8px;
+    font-size:11.5px;
+    line-height:1.6;
+    color:var(--ink-soft);
+    background:rgba(216,166,60,.14);
+    border-radius:7px;
+    padding:8px 10px;
+    display:none;
+  }
+  .hintbox.on{display:block}
+  .lcd-all{
+    margin-top:11px;
+    font-family:"Nanum Pen","Nanum Pen Script",cursive;
+    font-size:15px;
+    color:var(--red);
+    line-height:1.5;
+    display:none;
+  }
+  .lcd-all.on{display:block}
+
+  /* ---------- intro cover ---------- */
+  .cover{
+    position:relative;
+    width:min(400px,calc(100% - 34px));
+    border-radius:14px;
+    padding:26px 22px 20px;
+    background:
+      radial-gradient(120% 90% at 20% 0%, #2c3a63 0%, #1c2542 55%, #131a30 100%);
+    border:1px solid rgba(216,166,60,.5);
+    box-shadow:0 24px 60px rgba(0,0,0,.5), inset 0 0 0 1px rgba(216,166,60,.18);
+    color:#f4e8c9;
+    animation:coverIn .42s cubic-bezier(.2,.9,.3,1) both;
+    overflow:hidden;
+    margin-bottom:max(10px, env(safe-area-inset-bottom));
+  }
+  @keyframes coverIn{from{transform:translateY(16px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+  .cover::before{
+    content:"";
+    position:absolute;inset:8px;
+    border:1px solid rgba(216,166,60,.25);
+    border-radius:9px;
+    pointer-events:none;
+  }
+  .cover-kicker{
+    font-family:Galmuri11,monospace;
+    font-size:9.5px;
+    letter-spacing:.18em;
+    color:#d8b05c;
+  }
+  .cover h1{
+    font-family:Hahmlet,serif;
+    font-size:clamp(28px,8.4vw,36px);
+    line-height:1.16;
+    font-weight:800;
+    letter-spacing:-.02em;
+    margin-top:14px;
+    color:#f6ead0;
+  }
+  .cover-rule{
+    width:44px;height:2px;
+    background:linear-gradient(to right,#d8a63c,rgba(216,166,60,0));
+    margin:16px 0;
+  }
+  .cover-q{
+    font-size:13.5px;
+    line-height:1.75;
+    color:#ddd2b8;
+  }
+  .cover-actions{display:flex;flex-direction:column;gap:8px;margin-top:20px}
+  .btn{
+    border-radius:11px;
+    padding:13px 14px;
+    font-size:14px;font-weight:700;
+    cursor:pointer;
+    border:1px solid transparent;
+  }
+  .btn.primary{
+    background:linear-gradient(180deg,#f2cf7d,#d8a63c);
+    color:#2b1f00;
+    box-shadow:0 6px 18px rgba(216,166,60,.28);
+  }
+  .btn.ghost{
+    background:transparent;
+    color:#bdb298;
+    border-color:rgba(244,232,201,.2);
+    font-weight:500;font-size:12.5px;
+    padding:10px;
+  }
+  .cover-foot{
+    margin-top:16px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:Galmuri11,monospace;
+    font-size:9px;
+    letter-spacing:.1em;
+    color:rgba(244,232,201,.45);
+  }
+  .cover-486{
+    font-family:Galmuri11,monospace;
+    font-size:30px;
+    color:rgba(169,207,152,.35);
+    letter-spacing:.1em;
+  }
+
+  /* ---------- reward ---------- */
+  .reward-panel{
+    background:
+      radial-gradient(120% 100% at 50% 0%, #2a3760 0%, #1b2340 60%, #12182c 100%);
+    color:#f4e8c9;
+    border:1px solid rgba(216,166,60,.45);
+    background-image:
+      repeating-linear-gradient(115deg, rgba(255,255,255,.025) 0 2px, transparent 2px 7px),
+      radial-gradient(120% 100% at 50% 0%, #2a3760 0%, #1b2340 60%, #12182c 100%);
+  }
+  .reward-panel .x{background:#232c4a;border-color:rgba(244,232,201,.2);color:#e9dcbd}
+  .wax{
+    width:58px;height:58px;border-radius:50%;
+    display:grid;place-items:center;
+    margin:2px auto 14px;
+    background:radial-gradient(circle at 35% 30%, #c95a44, #8f2b1c 70%);
+    color:#f6dfc6;
+    font-family:Hahmlet,serif;
+    font-size:13px;
+    box-shadow:0 6px 14px rgba(0,0,0,.4), inset 0 0 0 2px rgba(255,255,255,.15);
+    transform:rotate(-8deg);
+  }
+  .reward-kicker{
+    text-align:center;
+    font-family:Galmuri11,monospace;
+    font-size:9px;letter-spacing:.22em;
+    color:#d8b05c;
+  }
+  .reward-panel h2{
+    text-align:center;
+    font-family:Hahmlet,serif;
+    font-size:clamp(20px,6vw,25px);
+    line-height:1.35;
+    font-weight:800;
+    margin-top:10px;
+  }
+  .reward-rule{
+    width:60px;height:1px;
+    background:linear-gradient(to right,transparent,#d8a63c,transparent);
+    margin:16px auto;
+  }
+  .reveal-lines{list-style:none;padding:0;display:flex;flex-direction:column;gap:12px}
+  .reveal-lines li{
+    font-size:13px;line-height:1.7;
+    color:#ded3b8;
+    padding-left:24px;
+    position:relative;
+    opacity:0;
+  }
+  .reward-panel.shown .reveal-lines li{animation:riseIn .5s ease forwards}
+  .reward-panel.shown .reveal-lines li:nth-child(1){animation-delay:.1s}
+  .reward-panel.shown .reveal-lines li:nth-child(2){animation-delay:.3s}
+  .reward-panel.shown .reveal-lines li:nth-child(3){animation-delay:.5s}
+  @keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .reveal-lines li::before{
+    content:"◆";
+    position:absolute;left:4px;top:0;
+    font-size:8px;color:#d8a63c;line-height:2.9;
+  }
+  .reveal-lines b{color:#f6ead0;font-weight:700}
+  .reward-last{
+    margin-top:18px;
+    font-family:"Nanum Pen","Nanum Pen Script",cursive;
+    font-size:17px;
+    line-height:1.55;
+    color:#f0c96a;
+    text-align:center;
+    opacity:0;
+  }
+  .reward-panel.shown .reward-last{animation:riseIn .6s ease .75s forwards}
+  .reward-next{
+    margin-top:16px;
+    padding-top:12px;
+    border-top:1px dashed rgba(244,232,201,.2);
+    font-size:11.5px;
+    line-height:1.7;
+    color:#b9ae95;
+    text-align:center;
+    opacity:0;
+  }
+  .reward-panel.shown .reward-next{animation:riseIn .6s ease .95s forwards}
+  .reward-done{
+    display:block;width:100%;
+    margin-top:16px;
+    padding:12px;
+    border-radius:11px;
+    border:1px solid rgba(216,166,60,.5);
+    background:rgba(216,166,60,.14);
+    color:#f0c96a;
+    font-weight:700;font-size:13px;
+    cursor:pointer;
+  }
+
+  .btn:focus-visible{outline:2px solid #1b2440;outline-offset:3px}
+  .cover:focus{outline:none}
+  .key:focus-visible,.x:focus-visible,.gift:focus-visible,.reward-done:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .toc-item:focus-visible,.cover-btn:focus-visible,.reset:focus-visible,.hintbtn:focus-visible{outline:2px solid var(--red-2);outline-offset:2px;border-radius:4px}
+  .spot:focus-visible .sticker::before{filter:drop-shadow(0 0 0 3px rgba(216,166,60,.85)) drop-shadow(0 5px 7px rgba(70,50,20,.2))}
+
+  .head-note{
+    display:none;
+    margin-top:2px;
+    font-family:"Nanum Pen","Nanum Pen Script",cursive;
+    font-size:12.5px;
+    line-height:1.35;
+    color:var(--ink-soft);
+    text-align:right;
+    opacity:.75;
+  }
+  .rules{display:none}
+
+  @media (min-width:600px){
+    .book{max-width:620px}
+    .map{aspect-ratio:4 / 4.3}
+    .spot{width:124px}
+    .tag{font-size:15px;max-width:176px}
+    .cover{width:min(420px,90%)}
+  }
+
+  /* ---------- wide ---------- */
+  @media (min-width:860px){
+    .stage{padding:34px 32px calc(112px + env(safe-area-inset-bottom))}
+    .book{max-width:1120px;padding:24px 26px 26px;border-radius:22px}
+    .head{margin-bottom:16px;padding-bottom:14px}
+    .sub{font-size:12px}
+    .map{aspect-ratio:4 / 3.2}
+    .spot{width:120px}
+    .tag{font-size:15px;max-width:172px}
+    .spread{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.92fr);gap:30px;align-items:start}
+    .notes{margin-top:2px;border-left:1px solid var(--line);padding-left:26px;min-height:100%}
+    .notes-title{font-size:16px}
+    .toc-item{padding:11px 1px}
+    .toc-name{font-size:14px}
+    .stampboard{gap:8px;margin-top:20px}
+    .people{margin-top:20px}
+    .footnote{margin-top:22px}
+    .head-note{display:block}
+    .rules{
+      display:block;
+      margin-top:22px;
+      padding:12px 14px;
+      border:1px dashed rgba(27,36,64,.22);
+      border-radius:9px;
+      background:rgba(216,166,60,.1);
+    }
+    .rules h3{
+      font-family:Hahmlet,serif;
+      font-size:12.5px;
+      font-weight:700;
+      color:var(--ink);
+      margin-bottom:6px;
+    }
+    .rules p{
+      font-family:"Nanum Pen","Nanum Pen Script",cursive;
+      font-size:14px;
+      line-height:1.6;
+      color:var(--ink-soft);
+    }
+    .dock-inner{width:min(760px,100%)}
+  }
+  @media (min-width:860px) and (max-width:1100px){
+    .book{max-width:960px}
+  }
+
+  /* ---------- watch bar (실제 영상) ---------- */
+  .watchbar{
+    position:relative;
+    margin:0 0 14px;
+    padding:12px 12px 11px;
+    border-radius:12px;
+    background:
+      radial-gradient(120% 140% at 12% 0%, #2c3a63 0%, #1b2440 62%, #141b31 100%);
+    border:1px solid rgba(216,166,60,.45);
+    box-shadow:0 8px 20px rgba(40,30,10,.22), inset 0 0 0 1px rgba(216,166,60,.12);
+    color:#f4e8c9;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:9px;
+  }
+  .watchbar::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:4px;
+    background:repeating-linear-gradient(90deg, rgba(216,166,60,.8) 0 7px, transparent 7px 14px);
+    opacity:.45;
+  }
+  .wb-head{display:flex;align-items:center;gap:9px;min-width:0}
+  .wb-play{
+    flex:0 0 auto;width:27px;height:27px;border-radius:50%;
+    display:grid;place-items:center;
+    background:linear-gradient(180deg,#f2cf7d,#d8a63c);color:#2b1f00;
+    font-size:9px;line-height:1;padding-left:1px;
+  }
+  .wb-text{min-width:0;flex:1 1 auto}
+  .wb-kicker{font-family:Galmuri11,monospace;font-size:8.5px;letter-spacing:.15em;color:#d8b05c}
+  .wb-title{
+    font-family:Hahmlet,serif;font-size:15px;font-weight:800;line-height:1.25;
+    margin-top:3px;letter-spacing:-.01em;
+  }
+  .wb-title span{color:#f0c96a}
+  .wb-caption{font-size:10.5px;line-height:1.4;color:#c6ba9e;margin-top:2px}
+  .wb-tc{
+    flex:0 0 auto;align-self:flex-start;
+    font-family:Galmuri11,monospace;font-size:8px;letter-spacing:.06em;
+    color:#d8b05c;opacity:.85;padding-top:2px;
+  }
+  .wb-actions{display:grid;gap:6px;min-width:0}
+  .wb-row2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
+  .watchlink{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:38px;min-width:0;
+    padding:8px 11px;
+    border-radius:9px;
+    font-size:12px;font-weight:700;
+    text-decoration:none;line-height:1.2;
+    border:1px solid transparent;
+    max-width:100%;
+  }
+  .watchlink.primary{
+    background:linear-gradient(180deg,#f2cf7d,#d8a63c);
+    color:#2b1f00;
+    box-shadow:0 4px 12px rgba(216,166,60,.28);
+  }
+  .watchlink.ghost{
+    color:#e8dbbe;
+    border-color:rgba(244,232,201,.32);
+    background:rgba(244,232,201,.07);
+    font-weight:600;
+    min-height:34px;font-size:11.5px;
+    padding:7px 10px;
+  }
+  .wl-txt{display:flex;flex-direction:column;gap:1px;min-width:0;text-align:left}
+  .wl-txt b{font-size:12.5px;font-weight:800;line-height:1.2}
+  .wl-txt small{
+    font-size:9.5px;font-weight:600;line-height:1.2;opacity:.7;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
+  }
+  .soon{
+    display:inline-flex;align-items:center;gap:4px;
+    padding:5px 8px;border-radius:999px;
+    border:1px dashed rgba(244,232,201,.32);
+    font-family:Galmuri11,monospace;
+    font-size:9px;letter-spacing:.05em;color:#b3a892;
+    white-space:nowrap;
+  }
+  .watchlink:focus-visible,.soon:focus-visible{outline:2px solid #f0c96a;outline-offset:2px}
+
+  .watch-in{
+    margin-top:16px;
+    padding:11px 11px 10px;
+    border-radius:10px;
+    background:linear-gradient(160deg, rgba(30,40,68,.96), rgba(18,24,44,.99));
+    border:1px solid rgba(216,166,60,.42);
+    color:#f4e8c9;
+    display:grid;gap:7px;
+  }
+  .watch-in[hidden]{display:none}
+  .watch-in-kicker{font-family:Galmuri11,monospace;font-size:9px;letter-spacing:.12em;color:#d8b05c}
+  .watch-in .wb-row2{gap:6px}
+
+  /* ---------- extra: props + walkman ---------- */
+  .extra{
+    margin-top:20px;padding-top:16px;
+    border-top:1.5px dashed var(--line);
+    display:grid;grid-template-columns:minmax(0,1fr);
+    gap:22px;min-width:0;
+  }
+  .extracol{min-width:0}
+  .extranote{
+    font-family:"Nanum Pen","Nanum Pen Script",cursive;
+    font-size:13.5px;line-height:1.45;color:var(--ink-soft);
+    margin:-3px 0 9px;
+  }
+  .props{
+    list-style:none;padding:0;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));
+    grid-auto-rows:1fr;gap:8px;
+  }
+  .propcard{
+    position:relative;
+    display:grid;gap:1px;height:100%;
+    padding:9px 9px 8px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:linear-gradient(165deg, rgba(255,255,255,.5), rgba(255,255,255,.1));
+    box-shadow:0 3px 8px rgba(80,60,25,.08);
+    text-align:left;cursor:pointer;min-width:0;
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  @media (prefers-color-scheme: dark){
+    .propcard{background:linear-gradient(165deg, rgba(255,255,255,.07), rgba(255,255,255,.02))}
+  }
+  .propcard:active{transform:scale(.975)}
+  .propcard:hover{border-color:rgba(191,69,48,.45);box-shadow:0 6px 14px rgba(80,60,25,.14)}
+  .propcard:focus-visible{outline:2px solid var(--red-2);outline-offset:2px}
+  .propcard .art{display:block;aspect-ratio:1/1;margin-bottom:5px;color:var(--ink)}
+  .propcard .art svg{width:100%;height:100%;display:block}
+  .propcard .pc-no{
+    position:absolute;top:5px;right:7px;
+    font-family:Galmuri11,monospace;font-size:8.5px;color:var(--red);opacity:.75;
+  }
+  .propcard .pc-name{
+    font-family:"Nanum Pen","Nanum Pen Script",cursive;
+    font-size:14px;line-height:1.2;color:var(--ink);
+    overflow-wrap:anywhere;
+  }
+  .propcard .pc-sub{font-size:10px;line-height:1.35;color:var(--ink-soft);overflow-wrap:anywhere}
+
+  .fill-paper{fill:var(--paper-2)}
+  .fill-suede{fill:rgba(150,112,60,.45)}
+  .fill-denim{fill:rgba(70,100,150,.22)}
+  .fill-glass{fill:rgba(30,42,64,.4)}
+  .fill-accent{fill:rgba(216,166,60,.55)}
+  .fill-lcd{fill:rgba(169,207,152,.9)}
+  .fill-card{fill:var(--paper-3)}
+  .fill-coin{fill:rgba(216,166,60,.5)}
+
+  .prop-panel h2{
+    font-family:Hahmlet,serif;font-size:21px;font-weight:800;
+    line-height:1.25;letter-spacing:-.01em;
+    margin-top:5px;padding-right:32px;
+  }
+  .prop-kicker{
+    font-family:Galmuri11,monospace;font-size:9.5px;letter-spacing:.14em;
+    color:var(--red);
+  }
+  .prop-art{
+    margin:13px 0 2px;padding:12px;
+    border-radius:11px;border:1px solid var(--line);
+    background:rgba(255,255,255,.35);
+    color:var(--ink);
+  }
+  @media (prefers-color-scheme: dark){ .prop-art{background:rgba(255,255,255,.04)} }
+  .prop-art svg{width:100%;height:auto;max-height:216px;display:block;margin:0 auto}
+
+  /* ---------- cassette deck ---------- */
+  .deck{
+    border-radius:12px;
+    background:linear-gradient(170deg,#e9e3d3,#cdc4af 70%,#b9af97);
+    border:1.5px solid rgba(40,45,60,.35);
+    padding:9px 10px 11px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 8px 18px rgba(60,45,20,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    .deck{background:linear-gradient(170deg,#3a4055,#2a3045 70%,#222839);border-color:#111;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+  }
+  .deck-top{
+    display:flex;justify-content:space-between;
+    font-family:Galmuri11,monospace;font-size:8.5px;letter-spacing:.1em;
+    color:#3b4152;padding:0 2px 7px;
+  }
+  @media (prefers-color-scheme: dark){ .deck-top{color:#aeb6c9} }
+  .cassette{
+    border-radius:8px;padding:8px 9px 6px;
+    background:linear-gradient(170deg,#4b5169,#333a51 60%,#262c40);
+    border:1px solid #1b2033;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 3px 8px rgba(0,0,0,.28);
+    color:#e7ddc4;
+  }
+  .cas-label{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    padding:2px 5px 4px;
+    border-bottom:1px dashed rgba(231,221,196,.25);
+  }
+  .cas-hand{
+    font-family:"Nanum Pen","Nanum Pen Script",cursive;
+    font-size:12.5px;color:#f0e6cd;min-width:0;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .cas-side{font-family:Galmuri11,monospace;font-size:8.5px;letter-spacing:.1em;color:#d8b05c;flex:0 0 auto}
+  .cas-win{
+    display:flex;align-items:center;gap:8px;
+    margin-top:6px;padding:6px 8px;
+    border-radius:5px;
+    background:linear-gradient(180deg,#202634,#2b3246);
+    border:1px solid rgba(0,0,0,.55);
+    box-shadow:inset 0 2px 6px rgba(0,0,0,.5);
+  }
+  .reel{flex:0 0 auto;width:32px;height:32px;color:#cbb98c}
+  .reel svg{width:100%;height:100%;display:block}
+  .deck.playing .reel svg{animation:reelSpin 2.4s linear infinite}
+  @keyframes reelSpin{to{transform:rotate(360deg)}}
+  .tapebar{
+    position:relative;flex:1 1 auto;min-width:0;height:5px;
+    border-radius:3px;background:rgba(0,0,0,.5);overflow:hidden;
+  }
+  .tapebar i{
+    position:absolute;left:0;top:0;bottom:0;width:14%;display:block;
+    background:linear-gradient(90deg,#c9a86b,#e8cf9c);
+    transition:width .45s ease;
+  }
+  .cas-foot{
+    display:flex;justify-content:space-between;
+    font-family:Galmuri11,monospace;font-size:7.5px;letter-spacing:.08em;
+    color:rgba(231,221,196,.5);padding:5px 4px 0;
+  }
+  .deck-screen{
+    margin-top:8px;
+    border-radius:6px;
+    background:#a9cf98;
+    border:2px solid #3d4a3a;
+    box-shadow:inset 0 2px 6px rgba(20,40,20,.35);
+    color:#173a1c;padding:7px 9px 8px;
+    min-height:78px;
+  }
+  .ds-row{
+    display:flex;justify-content:space-between;
+    font-family:Galmuri11,monospace;font-size:8.5px;letter-spacing:.06em;opacity:.78;
+  }
+  .ds-now{font-family:Galmuri11,monospace;font-size:14px;font-weight:700;line-height:1.3;margin-top:3px}
+  .ds-meta{font-family:Galmuri11,monospace;font-size:9px;margin-top:2px;opacity:.85;line-height:1.3}
+  .ds-scene{font-size:11.5px;line-height:1.5;margin-top:5px;color:#1d3f21}
+  .deck-ctrl{display:flex;align-items:center;gap:6px;margin-top:8px}
+  .deck-btn{
+    flex:0 0 auto;min-width:42px;min-height:36px;
+    border:1.5px solid rgba(40,45,60,.35);border-radius:7px;
+    background:linear-gradient(180deg,#f6f1e4,#ddd5c2);
+    color:#2b3040;font-family:Galmuri11,monospace;font-size:11px;
+    box-shadow:0 3px 0 rgba(60,60,50,.25);cursor:pointer;
+    transition:transform .08s ease, box-shadow .08s ease;
+    touch-action:manipulation;
+  }
+  .deck-btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(60,60,50,.25)}
+  .deck-btn.play{flex:1 1 auto;font-size:12px;letter-spacing:.08em}
+  @media (prefers-color-scheme: dark){
+    .deck-btn{background:linear-gradient(180deg,#3b4258,#2b3146);color:#e6dcc4;border-color:#101420;box-shadow:0 3px 0 rgba(0,0,0,.5)}
+  }
+  .deck-hint{
+    margin-left:auto;flex:0 0 auto;
+    font-family:Galmuri11,monospace;font-size:8px;letter-spacing:.06em;
+    color:#3b4152;opacity:.85;
+  }
+  @media (prefers-color-scheme: dark){ .deck-hint{color:#aeb6c9} }
+  .tracks{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:1px}
+  .tr-side{
+    font-family:Galmuri11,monospace;font-size:8px;letter-spacing:.12em;
+    color:var(--ink-soft);opacity:.75;
+    padding:6px 2px 3px;border-bottom:1px solid var(--line);
+  }
+  .tr-side:first-child{padding-top:0}
+  .track{
+    display:flex;align-items:flex-start;gap:8px;
+    width:100%;text-align:left;min-width:0;
+    padding:7px 3px;
+    border:0;border-bottom:1px dashed var(--line);
+    background:none;cursor:pointer;border-radius:6px;
+  }
+  .track:last-child{border-bottom:0}
+  .track.on{background:rgba(191,69,48,.06);border-bottom-color:transparent}
+  .track:focus-visible{outline:2px solid var(--red-2);outline-offset:1px}
+  .tr-no{
+    flex:0 0 auto;width:18px;
+    font-family:Galmuri11,monospace;font-size:9.5px;color:var(--red);
+    padding-top:2px;opacity:.85;
+  }
+  .tr-main{flex:1 1 auto;min-width:0;display:block}
+  .tr-title{
+    display:block;font-size:12.5px;line-height:1.35;color:var(--ink);
+    overflow-wrap:anywhere;
+  }
+  .tr-title b{font-weight:700}
+  .tr-scene{display:block;font-size:10.5px;line-height:1.45;color:var(--ink-soft);margin-top:2px;overflow-wrap:anywhere}
+  .tr-year{
+    flex:0 0 auto;font-family:Galmuri11,monospace;font-size:8.5px;
+    color:var(--ink-soft);opacity:.8;padding-top:3px;
+  }
+  .track.on .tr-no,.track.on .tr-title{color:var(--red)}
+  @media (prefers-reduced-motion: reduce){ .deck.playing .reel svg{animation:none} }
+
+  /* ---------- stills gallery ---------- */
+  .photoband{margin-top:22px;padding-top:16px;border-top:1.5px dashed var(--line)}
+  .stills{
+    list-style:none;padding:0;margin:10px 0 0;
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  }
+  .stillcard{
+    position:relative;display:block;width:100%;padding:0;
+    border:0;background:none;color:#f4e8c9;
+    border-radius:9px;overflow:hidden;cursor:pointer;text-align:left;
+    box-shadow:0 4px 12px rgba(40,30,10,.24);
+  }
+  .stillcard img{
+    display:block;width:100%;aspect-ratio:9/16;object-fit:cover;
+    background:#22283a;transition:transform .35s ease;
+  }
+  .stillcard:hover img{transform:scale(1.03)}
+  .stillcard .sc-no{
+    position:absolute;top:6px;left:6px;
+    font-family:Galmuri11,monospace;font-size:8.5px;letter-spacing:.04em;
+    padding:2px 5px;border-radius:4px;
+    background:rgba(18,23,40,.72);color:#f0c96a;
+  }
+  .stillcard .sc-cap{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:18px 8px 7px;
+    font-size:10.5px;line-height:1.35;
+    background:linear-gradient(to top, rgba(14,18,30,.9), rgba(14,18,30,0));
+    color:#f2e8d2;
+  }
+  .stillcard:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .stillcard.ng{box-shadow:0 0 0 2px rgba(216,166,60,.45), 0 4px 12px rgba(40,30,10,.24)}
+  .stillcard.ng .sc-no{background:linear-gradient(180deg,#f2cf7d,#d8a63c);color:#2b1f00;font-weight:700}
+  .still-cta a{
+    display:grid;place-content:center;justify-items:center;gap:5px;
+    height:100%;min-height:100%;padding:10px;
+    border:1px dashed rgba(216,166,60,.5);border-radius:9px;
+    background:radial-gradient(120% 120% at 20% 0%, #2c3a63, #1b2440 70%);
+    color:#f0c96a;text-decoration:none;text-align:center;
+  }
+  .still-cta .cta-ico{font-size:19px;line-height:1}
+  .still-cta b{font-family:Hahmlet,serif;font-size:12.5px;color:#f6ead0;line-height:1.3}
+  .still-cta small{font-size:9.5px;color:#b9ae95;line-height:1.3}
+  .still-cta a:focus-visible{outline:2px solid #f0c96a;outline-offset:2px}
+  @media (min-width:760px){ .stills{grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px} }
+
+  /* ---------- lightbox ---------- */
+  .lb{place-items:center;padding:0}
+  .lb-stage{
+    position:relative;width:100%;height:100%;
+    display:grid;place-items:center;
+    padding:calc(52px + env(safe-area-inset-top)) 10px calc(34px + env(safe-area-inset-bottom));
+    background:rgba(10,13,22,.95);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    animation:fade .18s ease both;
+  }
+  .lb-fig{margin:0;display:grid;justify-items:center;gap:10px;max-width:min(560px,100%)}
+  .lb-fig img{
+    max-width:100%;max-height:min(72dvh,760px);
+    width:auto;height:auto;display:block;border-radius:8px;
+    box-shadow:0 18px 44px rgba(0,0,0,.62);
+  }
+  .lb-fig figcaption{
+    font-size:11.5px;line-height:1.55;color:#e5d9bd;
+    text-align:center;max-width:32em;
+  }
+  .lb-fig figcaption b{
+    display:block;font-family:Hahmlet,serif;font-size:13.5px;
+    color:#f0c96a;margin-bottom:3px;font-weight:800;
+  }
+  .lb-x{
+    position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;
+    width:36px;height:36px;border-radius:50%;
+    border:1px solid rgba(244,232,201,.3);background:rgba(20,26,44,.72);
+    color:#f4e8c9;font-size:14px;display:grid;place-items:center;cursor:pointer;
+  }
+  .lb-nav{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:36px;height:56px;border-radius:9px;
+    border:1px solid rgba(244,232,201,.2);background:rgba(20,26,44,.5);
+    color:#f4e8c9;font-size:19px;line-height:1;
+    display:grid;place-items:center;cursor:pointer;
+  }
+  .lb-nav.prev{left:5px}
+  .lb-nav.next{right:5px}
+  .lb-count{
+    position:absolute;bottom:calc(10px + env(safe-area-inset-bottom));left:0;right:0;
+    text-align:center;font-family:Galmuri11,monospace;font-size:9px;letter-spacing:.1em;
+    color:rgba(244,232,201,.55);
+  }
+  .lb-x:focus-visible,.lb-nav:focus-visible{outline:2px solid #f0c96a;outline-offset:2px}
+
+  @media (min-width:600px){
+    .watchbar{grid-template-columns:minmax(0,1fr) minmax(0,300px);align-items:center;gap:14px}
+  }
+  @media (min-width:760px){
+    .extra{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+    .extra .props{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  body.lock{overflow:hidden}
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <main class="book" id="book">
+    <header class="head">
+      <div>
+        <p class="kicker">비밀 수첩 · NO. 486</p>
+        <h1>은성여고 <em>비밀 수첩</em></h1>
+        <p class="sub">1997 · 세라의 첫 학기 · 5곳의 기록</p>
+      </div>
+      <div class="head-right">
+        <div class="seal" aria-hidden="true">1997<br>3월</div>
+        <button class="cover-btn" id="coverBtn" type="button">표지</button>
+        <p class="head-note">이 수첩은 교문 앞에서 주웠다.<br>주인을 찾습니다.</p>
+      </div>
+    </header>
+
+    <section class="watchbar" aria-label="1화 영상 보기">
+      <div class="wb-head">
+        <span class="wb-play" aria-hidden="true">▶</span>
+        <div class="wb-text">
+          <p class="wb-kicker">VHS · 한입극장 · 1화 공개</p>
+          <p class="wb-title">1997, 빵떡 공주 <span>486</span></p>
+          <p class="wb-caption">은성여고 1화 — 지금 실제 영상으로</p>
+        </div>
+        <span class="wb-tc" aria-hidden="true">SP 00:00:47</span>
+      </div>
+      <div class="wb-actions">
+        <a class="watchlink primary" href="https://www.youtube.com/shorts/H_erv7-cM5M" rel="noopener">
+          <span aria-hidden="true">📺</span>
+          <span class="wl-txt">
+            <b>1화 실제 영상 보기</b>
+            <small>1997, 빵떡 공주 486 · 1화 보러 가기</small>
+          </span>
+        </a>
+        <div class="wb-row2">
+          <a class="watchlink ghost" href="https://www.youtube.com/@twistbite_drama" rel="noopener"><span aria-hidden="true">🎬</span> 한입극장 채널</a>
+          <a class="watchlink ghost" href="https://www.instagram.com/share/BATdy0xIK8" rel="noopener"><span aria-hidden="true">📱</span> 인스타 릴스 보기</a>
+          <span class="soon">2화 · 공개 예정</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="spread">
+      <section class="map-col" aria-label="은성여고 주변 지도">
+        <div class="map" id="map">
+          <svg class="map-svg" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+            <g vector-effect="non-scaling-stroke" fill="none" stroke="#8a7a55" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round">
+              <!-- roads -->
+              <path d="M-20 212 C 60 188 120 236 198 218 C 276 200 336 240 420 214" stroke-width="30" stroke="var(--road)" stroke-opacity="1"/>
+              <path d="M-20 212 C 60 188 120 236 198 218 C 276 200 336 240 420 214" stroke-width="1.4" stroke-dasharray="7 9" stroke="var(--tree)" stroke-opacity=".3"/>
+              <path d="M-20 220 C 60 196 120 244 198 226 C 276 208 336 248 420 222" stroke-width="1.2" stroke-opacity=".18"/>
+              <path d="M238 -20 C 252 110 208 210 226 310 C 240 392 202 452 214 520" stroke-width="24" stroke="var(--road)" stroke-opacity="1"/>
+              <path d="M238 -20 C 252 110 208 210 226 310 C 240 392 202 452 214 520" stroke-width="1.4" stroke-dasharray="6 10" stroke="var(--tree)" stroke-opacity=".28"/>
+              <!-- building footprints -->
+              <g fill="var(--block)" fill-opacity=".7" stroke-opacity=".3">
+                <rect x="44" y="52" width="34" height="22" rx="1.5"/>
+                <rect x="84" y="50" width="48" height="26" rx="1.5"/>
+                <rect x="92" y="84" width="26" height="16" rx="1.5"/>
+                <rect x="300" y="54" width="28" height="20" rx="1.5"/>
+                <rect x="332" y="58" width="30" height="26" rx="1.5"/>
+                <rect x="46" y="362" width="30" height="24" rx="1.5"/>
+                <rect x="80" y="366" width="46" height="20" rx="1.5"/>
+                <rect x="304" y="344" width="26" height="18" rx="1.5"/>
+                <rect x="334" y="350" width="30" height="30" rx="1.5"/>
+                <rect x="76" y="430" width="36" height="22" rx="1.5"/>
+              </g>
+              <!-- crosswalk -->
+              <path d="M150 196v32M160 194v34M170 193v35M180 192v36" stroke-width="3" stroke-opacity=".16"/>
+              <!-- ginkgo -->
+              <circle cx="305" cy="238" r="21" fill="#e6c463" stroke-opacity=".3"/>
+              <circle cx="292" cy="232" r="14" fill="#eed389" stroke-opacity=".35"/>
+              <circle cx="316" cy="230" r="12" fill="#e9cb74" stroke-opacity=".3"/>
+              <path d="M305 256v16" stroke-opacity=".35"/>
+              <!-- trees -->
+              <g stroke-opacity=".26">
+                <circle cx="72" cy="292" r="12"/><path d="M72 304v10"/>
+                <circle cx="120" cy="322" r="9"/><path d="M120 331v8"/>
+                <circle cx="330" cy="120" r="10"/><path d="M330 130v9"/>
+                <circle cx="176" cy="430" r="11"/><path d="M176 441v9"/>
+              </g>
+              <!-- compass -->
+              <g transform="translate(352,452)" stroke-opacity=".4">
+                <circle r="16" stroke-width="1.1"/>
+                <path d="M0 -13 L4 4 L0 1 L-4 4 Z" fill="#8a7a55" fill-opacity=".35"/>
+                <text x="0" y="-19" text-anchor="middle" font-size="7" font-family="monospace" fill="#8a7a55" stroke="none" fill-opacity=".8">N</text>
+              </g>
+            </g>
+          </svg>
+
+          <p class="map-note note-a">은행나무<br>아래…</p>
+          <p class="map-note note-b">이 길로 내려오면<br>떡볶이집</p>
+          <p class="map-note note-c">5월 2일?</p>
+
+          <!-- 01 교문 -->
+          <button class="spot" type="button" data-id="school" style="left:22%;top:21%" aria-label="은성여고 교문 열기">
+            <span class="sticker">
+              <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#1b2440" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 55V27c0-2.2 1.3-3.4 3.4-3.4H23V55" fill="#f6ecd5"/>
+                <path d="M41 55V24h6.4c2.1 0 3.4 1.2 3.4 3.4V55" fill="#f6ecd5"/>
+                <path d="M9 25.5 32 12l23 13.5" fill="none" stroke-width="2.4"/>
+                <path d="M10.5 25.5h43" stroke-width="2"/>
+                <rect x="17" y="9" width="30" height="10.5" rx="1.8" fill="#efd39a" stroke-width="1.9"/>
+                <path d="M23 14.5h18" stroke-width="1.4" stroke-opacity=".6"/>
+                <path d="M1 55h62" stroke-width="2.4"/>
+                <path d="M27 55V39M32 55V39M37 55V39" stroke-width="1.8"/>
+                <path d="M13 44.5h10M41 44.5h10" stroke-width="1.3" stroke-opacity=".55"/>
+                <path d="M32 12V5.5h8l-1.8 2.2L40 10h-8" fill="#bf4530" stroke="#bf4530" stroke-width="1.4"/>
+              </svg>
+              <span class="tape"></span>
+            </span>
+            <span class="ring"></span>
+            <span class="tag">은성여고 교문</span>
+            <span class="stamp" aria-hidden="true"></span>
+          </button>
+
+          <!-- 02 공중전화 -->
+          <button class="spot" type="button" data-id="payphone" style="left:76%;top:47%" aria-label="은행나무 공중전화 부스 열기">
+            <span class="sticker">
+              <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#1b2440" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="19" y="10" width="26" height="40" rx="5" fill="#dfe9e6" stroke-width="2.2"/>
+                <path d="M19 18h26" stroke-width="1.8"/>
+                <path d="M23 14.5h8" stroke-width="1.6" stroke-opacity=".6"/>
+                <path d="M22 10V7.5c0-1 .8-1.7 1.8-1.7h17.4c1 0 1.8.7 1.8 1.7V10" fill="#efd39a"/>
+                <rect x="24" y="22" width="16" height="17" rx="2" fill="#f7f3e6" stroke-width="1.5" stroke-opacity=".7"/>
+                <path d="M27 26c2.6 0 2.6 5 0 5" stroke-width="2.6"/>
+                <path d="M27.5 26.2c-3.4-1.8-3.4 6 0 4.7" stroke-width="2.2"/>
+                <rect x="28" y="43" width="8" height="5" rx="1" fill="#c9d5d0" stroke-width="1.3"/>
+                <path d="M31.5 44.5v2.5" stroke-width="1" stroke-opacity=".7"/>
+                <path d="M15 50h34" stroke-width="2.2"/>
+                <path d="M47 44c3.6-1.6 6.4.6 5.4 4-1 3.3-5.4 3.6-6.6.6" stroke="#c99a2a" stroke-width="1.8" fill="#e6c463" fill-opacity=".8"/>
+                <path d="M48 34c2.6-2 5.4-2 7 0" stroke="#c99a2a" stroke-width="1.5"/>
+              </svg>
+              <span class="tape"></span>
+            </span>
+            <span class="ring"></span>
+            <span class="tag">공중전화 부스</span>
+            <span class="stamp" aria-hidden="true"></span>
+          </button>
+
+          <!-- 03 떡볶이집 -->
+          <button class="spot" type="button" data-id="tteok" style="left:24%;top:69%" aria-label="할머니 떡볶이집 열기">
+            <span class="sticker">
+              <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#1b2440" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 20h50l-5 7H12z" fill="#e7b2a2" stroke-width="2"/>
+                <path d="M9.5 20 12 12h40l2.5 8" fill="#f3d7c4" stroke-width="2"/>
+                <path d="M20 20v-8M32 20v-8M44 20v-8" stroke-width="1.4" stroke-opacity=".5"/>
+                <path d="M14 34h36v4H14z" fill="#e9dcc0" stroke-width="1.8"/>
+                <path d="M18 38h28l-3.5 15H21.5z" fill="#c45142" stroke-width="2.1"/>
+                <path d="M22.5 46c2.4-1.6 4.6-1.6 6.8 0M33 44.5c2.2-1.4 4.2-1.4 6.2 0" stroke="#f4d6c2" stroke-width="1.6"/>
+                <path d="M23 38v-6M28 38v-8M33 38v-6.5" stroke-width="1.8"/>
+                <path d="M18 39c1.5 0 3 1 4 2.5" stroke-width="1.2" stroke-opacity=".4"/>
+                <path d="M24 8c-2-3 2-4 0-7M34 8c-2-3 2-4 0-7M44 8c-2-3 2-4 0-7" stroke="#8a8a8a" stroke-width="1.4" stroke-opacity=".55"/>
+                <path d="M13 55h38" stroke-width="2.2"/>
+              </svg>
+              <span class="tape"></span>
+            </span>
+            <span class="ring"></span>
+            <span class="tag">할머니 떡볶이</span>
+            <span class="stamp" aria-hidden="true"></span>
+          </button>
+
+          <!-- 04 삐삐 -->
+          <button class="spot" type="button" data-id="pager" style="left:55%;top:83%" aria-label="세라의 삐삐 열기">
+            <span class="sticker">
+              <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#1b2440" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="12" y="18" width="40" height="30" rx="6" fill="#e8e2d0" stroke-width="2.3"/>
+                <rect x="17" y="23" width="30" height="13" rx="2" fill="#a9cf98" stroke-width="1.6"/>
+                <text x="32" y="33" text-anchor="middle" font-family="Galmuri11,monospace" font-size="9" fill="#173a1c" stroke="none">486</text>
+                <circle cx="20" cy="42" r="1.8" fill="#1b2440" stroke="none"/>
+                <path d="M26 42h9M40 42h5" stroke-width="1.4" stroke-opacity=".55"/>
+                <path d="M44 18v-4c0-1.6 1.2-2.8 2.8-2.8h1.4" stroke-width="1.8"/>
+                <path d="M9 26c-2 4-2 10 0 14" stroke-width="1.6" stroke-opacity=".45"/>
+              </svg>
+              <span class="tape"></span>
+            </span>
+            <span class="ring"></span>
+            <span class="tag">세라의 삐삐</span>
+            <span class="stamp" aria-hidden="true"></span>
+          </button>
+
+          <!-- 05 유진의 노트 -->
+          <button class="spot" type="button" data-id="note" style="left:79%;top:19%" aria-label="유진의 비밀 노트 열기">
+            <span class="sticker">
+              <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#1b2440" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="15" y="10" width="34" height="42" rx="3.5" fill="#f0e2c6" stroke-width="2.2"/>
+                <path d="M22 10v42" stroke-width="1.6" stroke-opacity=".55"/>
+                <path d="M27 20h16M27 26h13M27 32h16" stroke-width="1.4" stroke-opacity=".5"/>
+                <path d="M15 14h-3.5v34H15" stroke-width="1.8" fill="#d9c9a6" fill-opacity=".7"/>
+                <path d="M41 10V4.5l7 3.2-7 3.3" stroke="#bf4530" stroke-width="1.7" fill="#e08b76" fill-opacity=".8"/>
+                <rect x="27" y="38" width="11" height="9" rx="1.6" fill="#e8c774" stroke-width="1.7"/>
+                <path d="M29.5 38v-2.6c0-1.9 1.3-3.2 3-3.2s3 1.3 3 3.2V38" stroke-width="1.7"/>
+                <circle cx="32.5" cy="42" r="1.1" fill="#1b2440" stroke="none"/>
+              </svg>
+              <span class="tape"></span>
+            </span>
+            <span class="ring"></span>
+            <span class="tag">유진의 노트</span>
+            <span class="stamp" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+
+      <aside class="notes">
+          <h2 class="notes-title">수첩 목차</h2>
+          <ol class="toc" id="toc"></ol>
+
+          <h2 class="notes-title" style="margin-top:16px">방문 스탬프</h2>
+          <div class="stampboard" id="stampboard" aria-hidden="true"></div>
+
+          <div class="people" aria-label="등장인물">
+            <span class="chip"><b>세라</b> 0점 전학생</span>
+            <span class="chip"><b>유진</b> 여고의 기준</span>
+            <span class="chip"><b>태오</b> 말없는 우산</span>
+            <span class="chip"><b>도현</b> 웃는 선배</span>
+            <span class="chip"><b>진우</b> 전교 1등</span>
+          </div>
+
+          <div class="rules">
+            <h3>수첩 규칙</h3>
+            <p>① 스탬프는 다섯 곳.<br>② 다 모으면 떡밥이 열린다.<br>③ 삐삐는 거짓말을 하지 않는다.</p>
+          </div>
+
+          <p class="footnote">
+            <span>1997. 3. 4.부터의 기록.</span>
+            <button class="reset" id="resetBtn" type="button">수첩 새로 쓰기</button>
+          </p>
+      </aside>
+    </div>
+
+    <section class="extra">
+      <div class="extracol">
+        <h2 class="notes-title">🎒 1997 소품함</h2>
+        <p class="extranote">수첩 사이에 끼워 둔 그해의 물건들. 눌러서 꺼내 보세요.</p>
+        <ul class="props" id="props"></ul>
+      </div>
+
+      <div class="extracol">
+        <h2 class="notes-title">🎧 워크맨 · 그해 유행가</h2>
+        <p class="extranote">이어폰 한쪽씩 나눠 끼고 B면까지 다 듣던, 1997년의 플레이리스트.</p>
+        <div class="deck" id="deck">
+          <div class="deck-top"><span>SHINY · HS-P20</span><span id="deckState">STOP</span></div>
+          <div class="cassette">
+            <div class="cas-label">
+              <span class="cas-hand">1997 · 은성여고 유행가</span>
+              <span class="cas-side" id="casSide">SIDE A</span>
+            </div>
+            <div class="cas-win">
+              <span class="reel" id="reelA" aria-hidden="true"></span>
+              <span class="tapebar" aria-hidden="true"><i id="tapeFill"></i></span>
+              <span class="reel" id="reelB" aria-hidden="true"></span>
+            </div>
+            <div class="cas-foot"><span>TYPE I · NORMAL</span><span>KC-60</span></div>
+          </div>
+          <div class="deck-screen">
+            <div class="ds-row"><span id="dsNo">A1</span><span id="dsState">PLAY ▶</span></div>
+            <p class="ds-now" id="dsNow">H.O.T. — 행복</p>
+            <p class="ds-meta" id="dsMeta">1997 · 2집 Wolf and Sheep</p>
+            <p class="ds-scene" id="dsScene">교실 창가, 세라가 처음 웃는 장면.</p>
+          </div>
+          <div class="deck-ctrl">
+            <button class="deck-btn" type="button" id="prevBtn" aria-label="이전 곡">◀◀</button>
+            <button class="deck-btn play" type="button" id="playBtn" aria-label="재생">▶</button>
+            <button class="deck-btn" type="button" id="nextBtn" aria-label="다음 곡">▶▶</button>
+            <span class="deck-hint">A/B면 · 7곡</span>
+          </div>
+          <ol class="tracks" id="tracks"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="photoband">
+      <h2 class="notes-title">📸 비하인드 스틸 갤러리</h2>
+      <p class="extranote">힉스필드로 뽑은 1화·2화 비하인드 5장. 눌러서 크게 보세요.</p>
+      <ul class="stills" id="stills"></ul>
+    </section>
+  </main>
+</div>
+
+<div class="dock">
+  <div class="dock-inner">
+    <div class="count">
+      <span class="count-num" id="countNum">0 / 5</span>
+      <span class="count-txt" id="countTxt">수첩에 찍힌 스탬프</span>
+    </div>
+    <button class="gift" id="giftBtn" type="button" data-locked="true" aria-label="히든 떡밥, 스탬프 5개 필요">
+      <span>🎁</span><span id="giftLabel">히든 떡밥</span>
+    </button>
+  </div>
+</div>
+
+<!-- 스팟 모달 -->
+<div class="modal" id="spotModal" hidden>
+  <div class="backdrop" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="spotTitle">
+    <button class="x" type="button" data-close aria-label="닫기">✕</button>
+    <div class="note-head">
+      <span class="note-no" id="spotNo">01</span>
+      <div style="min-width:0">
+        <p class="note-sub" id="spotSub"></p>
+        <h2 id="spotTitle"></h2>
+        <p class="note-date" id="spotDate"></p>
+      </div>
+    </div>
+    <div class="note-body" id="spotBody"></div>
+    <div class="lines" id="spotLines"></div>
+    <p class="memo" id="spotMemo"></p>
+    <div class="watch-in" id="spotWatch" hidden>
+      <p class="watch-in-kicker">📺 이 장면, 실제 영상으로</p>
+      <a class="watchlink primary" href="https://www.youtube.com/shorts/H_erv7-cM5M" rel="noopener">
+        <span aria-hidden="true">📺</span>
+        <span class="wl-txt">
+          <b>1화 실제 영상 보기</b>
+          <small>1997, 빵떡 공주 486 · 1화 보러 가기</small>
+        </span>
+      </a>
+      <div class="wb-row2">
+        <a class="watchlink ghost" href="https://www.youtube.com/@twistbite_drama" rel="noopener"><span aria-hidden="true">🎬</span> 한입극장 채널</a>
+        <a class="watchlink ghost" href="https://www.instagram.com/share/BATdy0xIK8" rel="noopener"><span aria-hidden="true">📱</span> 인스타 릴스 보기</a>
+        <span class="soon">2화 · 공개 예정</span>
+      </div>
+    </div>
+    <span class="stampbig" id="spotStamp" aria-hidden="true"></span>
+  </div>
+</div>
+
+<!-- 인트로 표지 -->
+<div class="modal" id="introModal" hidden>
+  <div class="backdrop"></div>
+  <div class="cover" role="dialog" aria-modal="true" aria-labelledby="coverTitle" tabindex="-1">
+    <p class="cover-kicker">1997 · 은성여고 · 비밀 수첩</p>
+    <h1 id="coverTitle">은성여고<br>비밀 수첩</h1>
+    <div class="cover-rule"></div>
+    <p class="cover-q">1997년 은성여고의 비밀 수첩을<br>여시겠습니까?</p>
+    <div class="cover-actions">
+      <button class="btn primary" type="button" id="introOpen">네, 열어볼게요</button>
+      <button class="btn ghost" type="button" id="introClose">아직은요</button>
+    </div>
+    <p class="cover-foot">
+      <span>NO. 486 · 1997. 3. 4. ~</span>
+      <span class="cover-486">486</span>
+    </p>
+  </div>
+</div>
+
+<!-- 히든 떡밥 -->
+<div class="modal" id="rewardModal" hidden>
+  <div class="backdrop" data-close></div>
+  <div class="panel reward-panel" id="rewardPanel" role="dialog" aria-modal="true" aria-labelledby="rewardTitle">
+    <button class="x" type="button" data-close aria-label="닫기">✕</button>
+    <div class="wax" aria-hidden="true">봉인</div>
+    <p class="reward-kicker">HIDDEN · STAMP 05 / 05</p>
+    <h2 id="rewardTitle">세라가 은성여고로<br>전학 온 진짜 정체</h2>
+    <div class="reward-rule"></div>
+    <ol class="reveal-lines">
+      <li><b>이름</b> 세라. 성은 아무도 묻지 않았다.</li>
+      <li><b>아버지 쪽에</b> 왕관이 있고, <b>어머니 쪽에</b> 이 동네가 있다.</li>
+      <li><b>손수건 끝의 문양</b>은 장식이 아니다. 그건 원래, 교복에 달 수 없는 것이다.</li>
+    </ol>
+    <p class="reward-last">그 부스에서 세라가 걸려던 번호는,<br>어쩌면 이십 년 전 엄마가<br>같은 자리에서 눌렀던 번호였을지도.</p>
+    <p class="reward-next">5월 2일, 축제. 검은 세단이 교문 앞에 선다.<br>3화 예고 — 삐삐 장난 호출, 빗속의 교문, 그리고 태오의 우산.</p>
+    <button class="reward-done" type="button" data-close>수첩 덮기</button>
+  </div>
+</div>
+
+<!-- 1997 소품 -->
+<div class="modal" id="propModal" hidden>
+  <div class="backdrop" data-close></div>
+  <div class="panel prop-panel" role="dialog" aria-modal="true" aria-labelledby="propTitle">
+    <button class="x" type="button" data-close aria-label="닫기">✕</button>
+    <p class="prop-kicker" id="propKicker"></p>
+    <h2 id="propTitle"></h2>
+    <div class="prop-art" id="propArt" aria-hidden="true"></div>
+    <div class="note-body" id="propBody"></div>
+    <p class="memo" id="propMemo"></p>
+  </div>
+</div>
+
+<!-- 스틸 크게 보기 -->
+<div class="modal lb" id="lbModal" hidden>
+  <div class="backdrop" data-close></div>
+  <div class="lb-stage" role="dialog" aria-modal="true" aria-label="스틸 크게 보기">
+    <button class="lb-x" id="lbClose" type="button" data-close aria-label="닫기">✕</button>
+    <button class="lb-nav prev" id="lbPrev" type="button" aria-label="이전 스틸">‹</button>
+    <button class="lb-nav next" id="lbNext" type="button" aria-label="다음 스틸">›</button>
+    <figure class="lb-fig">
+      <img id="lbImg" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <p class="lb-count" id="lbCount"></p>
+  </div>
+</div>
+
+<p class="sr" aria-live="polite" id="live"></p><noscript><p style="padding:20px;font-size:13px">이 수첩은 자바스크립트가 켜져 있어야 열립니다.</p></noscript>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- storage ---------------- */
+  var PREFIX = "m1997:";
+  var memory = {};
+  var store = {
+    get: function(k){
+      try { var v = localStorage.getItem(PREFIX + k); return v === null ? (memory[k] || null) : v; }
+      catch(e){ return memory[k] || null; }
+    },
+    set: function(k, v){
+      memory[k] = v;
+      try { localStorage.setItem(PREFIX + k, v); } catch(e){}
+    },
+    del: function(k){
+      delete memory[k];
+      try { localStorage.removeItem(PREFIX + k); } catch(e){}
+    },
+    keys: function(){
+      var out = [];
+      try {
+        for (var i=0;i<localStorage.length;i++){
+          var k = localStorage.key(i);
+          if (k && k.indexOf(PREFIX) === 0) out.push(k.slice(PREFIX.length));
+        }
+      } catch(e){}
+      for (var m in memory){ if (memory.hasOwnProperty(m) && out.indexOf(m) < 0) out.push(m); }
+      return out;
+    }
+  };
+
+  /* ---------------- data ---------------- */
+  var SPOTS = [
+    {
+      id: "school", no: "01", name: "은성여고 교문",
+      sub: "0점 전학생 세라의 첫 등교",
+      date: "1997. 3. 4. 화 · 오전 8시 10분",
+      body:
+        '<p>우유가 발밑에서 터졌다. 흰 것이 교복 치마 끝과 낡은 가죽 가방에 다 묻었는데, 세라는 고개를 들지 않았다.</p>' +
+        '<p class="say">“빵떡 주제에, 교문 넘어오지 마.”</p>' +
+        '<p>유진이었다. 웃음이 사방으로 번졌고, 아무도 세라를 일으켜 주지 않았다. 세라가 꾹 참은 건 무서워서가 아니다. 아침에 엄마가 쥐여 준 손수건이 떠올랐기 때문이다. 끝에 수놓인 낡은 문양, 그리고 “여기서는 절대 티내지 마”라는 말.</p>' +
+        '<p>세라는 손수건으로 치마를 닦고, 교문을 다시 넘었다. 0점 전학생의 첫날이었다.</p>',
+      memo: "교문 안쪽, 우유 냄새가 아직 남아 있었다.",
+      lines: [
+        { who: "유진", what: "“빵떡 주제에, 교문 넘어오지 마.”" },
+        { who: "세라", what: "“…두 번은, 안 넘어질 거야.” (아무도 못 들었다)" }
+      ]
+    },
+    {
+      id: "payphone", no: "02", name: "은행나무 공중전화 부스",
+      sub: "누구에게도 못 건 전화",
+      date: "1997. 3. 12. 수 · 오후 7시 20분",
+      body:
+        '<p>노을이 은행나무를 통과해 부스 유리에 누웠다. 동전 세 개, 천 원짜리 전화카드 한 장. 번호는 외우고 있는데 누를 수가 없었다.</p>' +
+        '<p>엄마에게 걸면 “괜찮아”라고 해야 한다. 그 말이 더 싫었다. 수화기를 들었다 놓기를 세 번째, 자전거 브레이크 소리가 등 뒤에서 멈췄다.</p>' +
+        '<p class="say">“안 걸 거면, 내가 먼저 걸까.”</p>' +
+        '<p>태오는 동전 하나를 받아 자기 집에 한 통을 걸었다. “엄마, 나 오늘 늦어.” 세라는 그 옆에서 처음으로 웃었다. 그날 밤 9시 47분, 세라의 삐삐가 울렸다. 액정에는 <b class="lcd-inline">486</b>.</p>',
+      memo: "10원 하나에 3분. 하고 싶은 말은 3분보다 길었다.",
+      lines: [
+        { who: "태오", what: "“안 걸 거면, 내가 먼저 걸까.”" },
+        { who: "세라", what: "“엄마한테는… 아직 못 하겠어요.”" }
+      ]
+    },
+    {
+      id: "tteok", no: "03", name: "할머니 떡볶이집",
+      sub: "오빠들이랑 나란히",
+      date: "1997. 3. 14. 금 · 하교 후 · 2화 배경",
+      body:
+        '<p>빨간 셀로판지 아래, 스티로폼 상자 의자. 할머니는 계산대 대신 문 옆에 앉아 손님을 세었다. 태오·도현·진우는 3년째 같은 자리다.</p>' +
+        '<p>그날 그 자리에 하나가 더 생겼다. 세라가 앉자 태오가 발로 의자를 밀어 줬고, 도현이 순대 접시를 통째로 넘겼고, 진우는 말없이 어묵을 하나 더 끓였다.</p>' +
+        '<p class="say">“쟤들 3년째 같은 자리야. 근데 오늘은 자리가 하나 늘었네.”</p>' +
+        '<p>할머니가 웃었다. 세라는 그날 처음으로, 교복 치마에 묻은 우유 자국을 잊었다.</p>',
+      memo: "여기는 우유 냄새 대신 고추장 냄새가 난다.",
+      lines: [
+        { who: "태오", what: "“떡볶이 2인분. 저쪽에 앉아.”" },
+        { who: "도현", what: "“순대는 오빠 거야. 근데 네가 먹으면 괜찮아.”" },
+        { who: "진우", what: "“계산은 내가. 너는 어묵 하나 더.”" },
+        { who: "할머니", what: "“오늘은 자리가 하나 늘었네.”" }
+      ]
+    },
+    {
+      id: "pager", no: "04", name: "세라의 삐삐 (486)",
+      sub: "숫자 뒤에 숨긴 말",
+      date: "1997. 3. 12. ~ 3. 20. · 수신 4건",
+      body:
+        '<p>가방 안쪽, 허리춤에 차고 다니던 것과 같은 기종. 액정에 남은 호출은 네 개뿐이다. 숫자를 눌러 하나씩 열어 보자.</p>' +
+        '<div class="pager">' +
+          '<div class="pager-top"><span>SHINY TELECOM</span><span>MODEL GP-486</span></div>' +
+          '<div class="lcd">' +
+            '<div class="lcd-row"><span>RECEIVE</span><span id="lcdTime">PM 09:47</span></div>' +
+            '<div class="lcd-main" id="lcdMain">- - -</div>' +
+            '<div class="lcd-sub" id="lcdSub">번호를 눌러 해독</div>' +
+            '<div class="lcd-meta" id="lcdMeta">수신 4건</div>' +
+          '</div>' +
+          '<div class="keys" id="keys">' +
+            '<button class="key" type="button" data-code="486">486</button>' +
+            '<button class="key" type="button" data-code="8282">8282</button>' +
+            '<button class="key" type="button" data-code="1004">1004</button>' +
+            '<button class="key" type="button" data-code="7942">7942</button>' +
+          '</div>' +
+          '<div class="pager-foot">' +
+            '<div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>' +
+            '<button class="hintbtn" type="button" id="hintBtn">해독 힌트</button>' +
+          '</div>' +
+          '<p class="hintbox" id="hintBox">숫자를 소리 내어 읽으면 말이 된다. <b>1004</b>는 천(1000) + 사(4) → 천사. <b>7942</b>는 칠·구·이 → 친구.</p>' +
+        '</div>' +
+        '<p class="lcd-all" id="lcdAll">네 개 다 풀었다. 삐삐는 거짓말을 하지 않는다 — 사람만 한다.</p>',
+      memo: "액정이 지워지기 전에 외워야 했다.",
+      lines: []
+    },
+    {
+      id: "note", no: "05", name: "유진의 비밀 노트",
+      sub: "빵떡 주제에…?",
+      date: "1997. 3. 4. ~ 3. 20. · 찢긴 한 장",
+      body:
+        '<p>지도 귀퉁이에 끼워져 있던 종이 한 장. 유진의 노트에서 찢겨 나온 페이지다.</p>' +
+        '<div class="diary">' +
+          '<p><b>3월 4일</b>전학생. 이름 세라. 안경. 빵떡. 웃기지도 않아.</p>' +
+          '<p><b>3월 6일</b>강태오가 교문 앞에서 걔를 봤다. 걔가 아니라, 걔 발밑을.</p>' +
+          '<p><b>3월 11일</b>저 애 구두. 시장 것 아니야. 우리 엄마가 아는 브랜드야.</p>' +
+          '<p><b>3월 18일</b>오빠들이 걔를 부른다. ‘세라’. 그 이름을 아무도 그렇게 부르지 않았는데.</p>' +
+          '<p><b>3월 20일</b>5월 2일. 축제. 검은 차가 온다더라. 누가 오는지는 아무도 말 안 해 줬어.</p>' +
+        '</div>' +
+        '<p>유진이 세라를 미워한 건 예쁘지 않아서가 아니었다. 자기 자리가 흔들리는 걸, 누구보다 먼저 알아차렸기 때문이다.</p>' +
+        '<p class="teaser">3화 예고 — 삐삐 장난 호출, 빗속의 교문, 그리고 태오의 우산.</p>',
+      memo: "‘빵떡 주제에…?’ 밑줄이 세 번 그어져 있다.",
+      lines: [
+        { who: "유진", what: "“저 애가 뭘 알아. 우리가 뭘 지키고 있는지도 모르면서.”" }
+      ]
+    }
+  ];
+
+  var CODES = {
+    "486":  { t: "사랑해",  d: "발신번호 없음 · 3월 12일 PM 09:47", time: "PM 09:47", note: "그날 밤, 공중전화 부스에서 돌아온 시간과 같다." },
+    "8282": { t: "빨리빨리", d: "도현 오빠의 필체로만 알았다 · 삐삐엔 필체가 없는데", time: "PM 04:12", note: "“야, 빨리 와. 순대 식는다.”" },
+    "1004": { t: "천사",    d: "이 호출만 지워져 있었다 · 발신인 이름도", time: "AM 07:03", note: "남은 건 숫자 네 개와, 지운 손가락 자국뿐." },
+    "7942": { t: "친구",    d: "발신번호는 태오네 집 · 태오는 이런 걸 보내는 애가 아닌데", time: "PM 10:20", note: "세라는 이 숫자를 제일 오래 들여다봤다." }
+  };
+
+  /* ---------------- state ---------------- */
+  var state = { visits: {}, codes: {} };
+  SPOTS.forEach(function(s){ if (store.get("visit:" + s.id) === "1") state.visits[s.id] = true; });
+  Object.keys(CODES).forEach(function(c){ if (store.get("code:" + c) === "1") state.codes[c] = true; });
+
+  function visitCount(){ return SPOTS.filter(function(s){ return !!state.visits[s.id]; }).length; }
+  function allVisited(){ return visitCount() === SPOTS.length; }
+
+  /* ---------------- audio ---------------- */
+  var ac = null;
+  function ctx(){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!ac){ try { ac = new AC(); } catch(e){ return null; } }
+    if (ac.state === "suspended" && ac.resume){ try { ac.resume(); } catch(e){} }
+    return ac;
+  }
+  function tone(freq, dur, delay, type, vol){
+    var c = ctx();
+    if (!c) return;
+    try {
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = type || "square";
+      o.frequency.value = freq;
+      var t = c.currentTime + (delay || 0);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol || 0.05, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + dur + 0.03);
+    } catch(e){}
+  }
+  function sndStamp(){ tone(140, .13, 0, "square", .06); tone(92, .2, .06, "sine", .07); }
+  function sndPager(){ tone(2180, .07, 0, "square", .04); tone(2180, .07, .13, "square", .04); tone(1720, .1, .27, "square", .04); }
+  function sndChime(){ [523, 659, 784, 1046].forEach(function(f, i){ tone(f, .55, i * 0.1, "triangle", .045); }); }
+  function buzz(ms){ try { if (navigator.vibrate) navigator.vibrate(ms); } catch(e){} }
+
+  /* ---------------- build static bits ---------------- */
+  var STAMP_SVG = '<svg viewBox="0 0 64 64" fill="none">' +
+    '<circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3.5 3"/>' +
+    '<circle cx="32" cy="32" r="22.5" stroke="currentColor" stroke-width="1.1" opacity=".8"/>' +
+    '<text x="32" y="31" text-anchor="middle" font-family="Hahmlet,serif" font-size="15" font-weight="700" fill="currentColor">방문</text>' +
+    '<text x="32" y="45" text-anchor="middle" font-family="Galmuri11,monospace" font-size="9" fill="currentColor">1997</text></svg>';
+
+  document.querySelectorAll(".spot .stamp").forEach(function(el){ el.innerHTML = STAMP_SVG; });
+  document.getElementById("spotStamp").innerHTML = STAMP_SVG;
+
+  var toc = document.getElementById("toc");
+  var board = document.getElementById("stampboard");
+  SPOTS.forEach(function(s){
+    var li = document.createElement("li");
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "toc-item";
+    b.setAttribute("data-id", s.id);
+    b.innerHTML = '<span class="toc-no">' + s.no + '</span><span class="toc-name">' + s.name + '</span><span class="toc-state">미방문</span>';
+    b.addEventListener("click", function(){ openSpot(s.id, b); });
+    li.appendChild(b);
+    toc.appendChild(li);
+
+    var slot = document.createElement("div");
+    slot.className = "slot";
+    slot.setAttribute("data-id", s.id);
+    slot.innerHTML = "<span>" + s.no + "</span>";
+    board.appendChild(slot);
+  });
+
+  /* ---------------- 1997 소품함 ---------------- */
+  var SVG_HEAD = '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
+
+  var ART_JANSPORT = SVG_HEAD +
+    '<path d="M44 30c0-6.5 6.5-11 16-11s16 4.5 16 11" stroke-opacity=".55"/>' +
+    '<path d="M32 30h56a6 6 0 0 1 6 6v44a12 12 0 0 1-12 12H38a12 12 0 0 1-12-12V36a6 6 0 0 1 6-6z" class="fill-paper"/>' +
+    '<path d="M26 74h68v6a12 12 0 0 1-12 12H38a12 12 0 0 1-12-12z" class="fill-suede"/>' +
+    '<rect x="45" y="52" width="30" height="22" rx="5" class="fill-paper"/>' +
+    '<path d="M49 57h22" stroke-dasharray="3 3" stroke-opacity=".55"/>' +
+    '<path d="M32 33c-10 9-12 26-9 42M88 33c10 9 12 26 9 42" stroke-width="2.6" stroke-opacity=".85"/>' +
+    '<path d="M24 72h14M82 72h14" stroke-width="2.2" stroke-opacity=".45"/>' +
+    '<text x="60" y="46" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="9" letter-spacing="1.1" fill="currentColor" stroke="none">JANSPORT</text>' +
+    '</svg>';
+
+  var ART_GUESS = SVG_HEAD +
+    '<rect x="15" y="20" width="90" height="80" rx="8" class="fill-denim"/>' +
+    '<rect x="21" y="26" width="78" height="68" rx="4" stroke-dasharray="4 4" stroke-opacity=".45"/>' +
+    '<path d="M60 34 92 84H28Z" stroke-width="3"/>' +
+    '<path d="M60 42.5 84 79H36Z" stroke-opacity=".38" stroke-width="1.3"/>' +
+    '<text x="60" y="73" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.1" fill="currentColor" stroke="none">GUESS</text>' +
+    '<path d="M30 93h12M78 93h12" stroke-opacity=".3" stroke-width="1.4"/>' +
+    '</svg>';
+
+  var ART_WALKMAN = SVG_HEAD +
+    '<rect x="12" y="32" width="60" height="58" rx="8" class="fill-paper"/>' +
+    '<path d="M12 44h60" stroke-opacity=".32"/>' +
+    '<text x="19" y="41" font-family="Barlow Condensed,sans-serif" font-size="8" letter-spacing="1.2" fill="currentColor" stroke="none">SONY</text>' +
+    '<rect x="19" y="48" width="46" height="23" rx="3" class="fill-glass"/>' +
+    '<circle cx="32.5" cy="59.5" r="6" stroke-opacity=".8"/><circle cx="32.5" cy="59.5" r="1.8" fill="currentColor" stroke="none"/>' +
+    '<circle cx="51.5" cy="59.5" r="6" stroke-opacity=".8"/><circle cx="51.5" cy="59.5" r="1.8" fill="currentColor" stroke="none"/>' +
+    '<path d="M19 77h46" stroke-opacity=".4"/>' +
+    '<path d="M24 80v4M32 80v4M40 80v4M48 80v4M56 80v4" stroke-width="1.6" stroke-opacity=".6"/>' +
+    '<path d="M41 78.5l9 4.5-9 4.5z" class="fill-accent" stroke-width="1.1"/>' +
+    '<path d="M72 42c13-3 22 5 21 15" stroke-width="1.7" stroke-opacity=".75"/>' +
+    '<path d="M93 57c1 8-4 12-9 12" stroke-width="1.7" stroke-opacity=".75"/>' +
+    '<rect x="80" y="68" width="7.5" height="8.5" rx="3.6" class="fill-accent"/>' +
+    '<g transform="translate(66 76) rotate(-7)">' +
+      '<rect x="0" y="0" width="46" height="30" rx="3.5" class="fill-paper"/>' +
+      '<rect x="5" y="5.5" width="36" height="12" rx="2" stroke-opacity=".6"/>' +
+      '<circle cx="13.5" cy="11.5" r="3.6"/><circle cx="32.5" cy="11.5" r="3.6"/>' +
+      '<path d="M15 21h16l-3 5H18z" stroke-opacity=".55"/>' +
+    '</g>' +
+    '</svg>';
+
+  var ART_PAGER = SVG_HEAD +
+    '<rect x="12" y="26" width="48" height="62" rx="9" class="fill-paper"/>' +
+    '<path d="M25 26v-4a4 4 0 0 1 4-4h14a4 4 0 0 1 4 4v4" stroke-opacity=".55"/>' +
+    '<rect x="19" y="34" width="34" height="19" rx="2.5" class="fill-lcd"/>' +
+    '<text x="36" y="47.5" text-anchor="middle" font-family="Galmuri11,monospace" font-size="10" fill="#173a1c" stroke="none">486</text>' +
+    '<path d="M20 60h32" stroke-opacity=".28" stroke-width="1.4"/>' +
+    '<circle cx="23" cy="69" r="2.6" stroke-opacity=".65"/>' +
+    '<path d="M29 69h9M41 69h4" stroke-width="1.4" stroke-opacity=".4"/>' +
+    '<path d="M12 38c-3.5 4-3.5 11 0 15" stroke-opacity=".32" stroke-width="1.6"/>' +
+    '<g transform="rotate(8 94 70)">' +
+      '<path d="M82 44h28a4 4 0 0 1 4 4v46a4 4 0 0 1-4 4H76a4 4 0 0 1-4-4V54z" class="fill-card"/>' +
+      '<path d="M72 54l10-10" stroke-opacity=".5"/>' +
+      '<path d="M76 63h38" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="2 3"/>' +
+      '<text x="95" y="80" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="7.5" letter-spacing=".3" fill="currentColor" stroke="none">전화카드</text>' +
+      '<text x="95" y="90" text-anchor="middle" font-family="Galmuri11,monospace" font-size="7" fill="currentColor" stroke="none" opacity=".7">10,000</text>' +
+    '</g>' +
+    '<circle cx="100" cy="30" r="10" class="fill-coin"/>' +
+    '<text x="100" y="33.5" text-anchor="middle" font-family="Galmuri11,monospace" font-size="8" fill="currentColor" stroke="none">10</text>' +
+    '</svg>';
+
+  var PROPS = [
+    {
+      id: "jansport", no: "①", name: "잔스포츠 백팩", sub: "스웨이드 바닥 · 어깨끈 끝까지",
+      kicker: "1997 · 등굣길 국룰", art: ART_JANSPORT,
+      body:
+        '<p>어깨끈을 끝까지 늘려 엉덩이까지 내려 메는 것이 90년대 국룰. 가죽(스웨이드) 바닥이 붙은 모델은 그 자체로 ‘비싼 가방’의 표시였고, 바닥이 닳아 하얗게 되는 것조차 자랑이었다.</p>' +
+        '<p>참고서와 문제집을 다 넣으면 지퍼가 벌어져서, 다들 끈을 조금씩 더 늘렸다. 끈이 길수록 힙했다. 1997년 3월의 교문은 그렇게 긴 끈들의 행렬이었다.</p>',
+      memo: "유진은 바닥이 검정, 세라는 바닥이 없는 가방. 그 차이를 아무도 말하지 않았다."
+    },
+    {
+      id: "guess", no: "②", name: "게스 삼각 로고", sub: "방배동 퀸카의 자존심",
+      kicker: "1997 · 청바지와 로고 티", art: ART_GUESS,
+      body:
+        '<p>청바지 뒷주머니에 박힌 삼각형 마크 하나로 등굣길의 서열이 정해지던 시절. 유진의 자존심은 게스 청바지에 로고 티셔츠를 맞춰 입는 것이었다 — 교복이 없는 학교라 그 조합이 곧 성적표였다.</p>' +
+        '<p>교실에서는 진짜와 짝퉁이 다퉜다. 로고의 각도, 실밥의 굵기, 삼각형 안쪽 여백으로 진위를 가리는 애들이 있었다. 아무도 본사에 물어보지는 않았다.</p>',
+      memo: "유진의 노트 3월 11일 — ‘저 애 구두. 우리 엄마가 아는 브랜드야.’"
+    },
+    {
+      id: "walkman", no: "③", name: "소니 워크맨 & 카세트", sub: "이어폰 한쪽씩, 연필로 감기",
+      kicker: "1997 · B면까지 다 듣고", art: ART_WALKMAN,
+      body:
+        '<p>이어폰 한쪽씩 나눠 끼면 그게 고백이었다. 선이 짧아서 두 사람의 어깨가 닿아야 했기 때문이다. 그래서 다들 선이 긴 이어폰을 아껴 샀다.</p>' +
+        '<p>테이프가 늘어지면 연필에 감아 되돌렸다. 되감기는커녕 끊어진 테이프를 투명 테이프로 이어 붙인 흔적이, 그해 카세트에는 다 있었다. B면이 끝나야 집에 갈 수 있었다.</p>',
+      memo: "세라의 삐삐가 울린 날 밤, 워크맨은 B면 중간에서 멈춰 있었다."
+    },
+    {
+      id: "pager", no: "④", name: "모토로라 삐삐 & 전화카드", sub: "486 · 10원 동전 · 3분",
+      kicker: "1997 · 숫자로만 하던 말", art: ART_PAGER,
+      body:
+        '<p>삐삐는 소리로만 말했다. 숫자 네 개를 듣고 공중전화 부스까지 뛰는 동안이 1997년의 ‘읽음’이었다. 486은 사랑해, 8282는 빨리빨리, 1004는 천사.</p>' +
+        '<p>10원 동전 하나에 3분. 전화카드는 3천 원·5천 원·1만 원짜리가 있었고, 잔액이 ‘1’이 되면 다들 말을 아꼈다. 하고 싶은 말은 늘 3분보다 길었다.</p>',
+      memo: "486. 그날 밤 부스에 남은 건 숫자와 동전 하나였다."
+    }
+  ];
+
+  var propGrid = document.getElementById("props");
+  PROPS.forEach(function(p){
+    var li = document.createElement("li");
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "propcard";
+    b.setAttribute("data-id", p.id);
+    b.setAttribute("aria-label", p.name + " 소품 꺼내 보기");
+    b.innerHTML = '<span class="pc-no">' + p.no + '</span>' +
+      '<span class="art" aria-hidden="true">' + p.art + '</span>' +
+      '<span class="pc-name">' + p.name + '</span>' +
+      '<span class="pc-sub">' + p.sub + '</span>';
+    b.addEventListener("click", function(){ openProp(p.id); });
+    li.appendChild(b);
+    propGrid.appendChild(li);
+  });
+
+  var propModal = document.getElementById("propModal");
+  function openProp(id){
+    var p = null;
+    for (var i=0;i<PROPS.length;i++){ if (PROPS[i].id === id) p = PROPS[i]; }
+    if (!p) return;
+    document.getElementById("propKicker").textContent = p.kicker;
+    document.getElementById("propTitle").textContent = p.name;
+    document.getElementById("propArt").innerHTML = p.art;
+    document.getElementById("propBody").innerHTML = p.body;
+    document.getElementById("propMemo").textContent = p.memo;
+    openModal(propModal);
+    live.textContent = p.name + " 소품을 꺼냈습니다.";
+  }
+
+  /* ---------------- 워크맨 플레이리스트 ---------------- */
+  var TRACKS = [
+    { side:"A", no:"A1", artist:"H.O.T.", title:"행복", year:"1997. 7", album:"2집 Wolf and Sheep",
+      scene:"교실 창가, 세라가 처음 웃는 장면 — 1997년 전국 교실을 휩쓴 1세대 아이돌의 소녀 감성 테마." },
+    { side:"A", no:"A2", artist:"H.O.T.", title:"캔디", year:"1996. 9", album:"1집 We Hate All Kinds of Violence",
+      scene:"쉬는 시간 복도, 다 같이 어깨 들썩이던 율동 — 1997년 1월까지 교실에서 계속 불렸다." },
+    { side:"A", no:"A3", artist:"젝스키스", title:"학원별곡", year:"1997. 4", album:"1집 학원별곡",
+      scene:"하굣길 교문 앞, 가방을 한쪽 어깨에 걸친 오빠들 — 3월의 교문 풍경." },
+    { side:"A", no:"A4", artist:"젝스키스", title:"폼생폼사 (사나이 가는 길)", year:"1997", album:"1집 학원별곡",
+      scene:"떡볶이집 문이 열리고 킹카 3인방이 들어오는 순간의 BGM." },
+    { side:"B", no:"B1", artist:"지누션", title:"말해줘", year:"1997", album:"",
+      scene:"방배동 퀸카 유진이 이어폰 한쪽만 꽂고 걷는 등굣길 — 걸음에 맞춰 흐르던 트렌디 힙합." },
+    { side:"B", no:"B2", artist:"S.E.S.", title:"I'm Your Girl", year:"1997. 11", album:"1집 I'm Your Girl",
+      scene:"겨울로 넘어가는 공중전화 부스, 노을과 함께 번지는 소녀 감성." },
+    { side:"B", no:"B3", artist:"터보", title:"회상 (December)", year:"1997. 10", album:"3집 Born Again",
+      scene:"세라가 삐삐를 끄고 집으로 가는 밤길 — 겨울이 오는 소리." }
+  ];
+
+  var REEL_SVG = '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor">' +
+    '<circle cx="20" cy="20" r="15" stroke-width="1.4" stroke-opacity=".7"/>' +
+    '<circle cx="20" cy="20" r="6.5" stroke-width="2"/>' +
+    '<g stroke-width="1.3" stroke-opacity=".85">' +
+      '<circle cx="20" cy="13.2" r="1.9"/><circle cx="25.9" cy="16.6" r="1.9"/>' +
+      '<circle cx="25.9" cy="23.4" r="1.9"/><circle cx="20" cy="26.8" r="1.9"/>' +
+      '<circle cx="14.1" cy="23.4" r="1.9"/><circle cx="14.1" cy="16.6" r="1.9"/>' +
+    '</g></svg>';
+
+  var deck = document.getElementById("deck");
+  var reelA = document.getElementById("reelA");
+  var reelB = document.getElementById("reelB");
+  var trackList = document.getElementById("tracks");
+  var nowIdx = 0, playing = false;
+
+  var dsNo = document.getElementById("dsNo");
+  var dsNow = document.getElementById("dsNow");
+  var dsMeta = document.getElementById("dsMeta");
+  var dsScene = document.getElementById("dsScene");
+  var dsState = document.getElementById("dsState");
+  var deckState = document.getElementById("deckState");
+  var casSide = document.getElementById("casSide");
+  var tapeFill = document.getElementById("tapeFill");
+  var playBtn = document.getElementById("playBtn");
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+
+  if (reelA) reelA.innerHTML = REEL_SVG;
+  if (reelB) reelB.innerHTML = REEL_SVG;
+
+  var lastSide = "";
+  TRACKS.forEach(function(t, i){
+    if (t.side !== lastSide){
+      lastSide = t.side;
+      var head = document.createElement("li");
+      head.className = "tr-side";
+      head.textContent = t.side === "A" ? "SIDE A · 교실과 교문" : "SIDE B · 겨울로 가는 길";
+      trackList.appendChild(head);
+    }
+    var li = document.createElement("li");
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "track";
+    b.setAttribute("data-idx", i);
+    b.innerHTML = '<span class="tr-no">' + t.no + '</span>' +
+      '<span class="tr-main">' +
+        '<span class="tr-title"><b>' + t.artist + '</b> 〈' + t.title + '〉</span>' +
+        '<span class="tr-scene">' + t.scene + '</span>' +
+      '</span>' +
+      '<span class="tr-year">' + t.year + '</span>';
+    b.addEventListener("click", function(){ playIdx(i, true); });
+    li.appendChild(b);
+    trackList.appendChild(li);
+  });
+
+  function sndClick(){ tone(340, .035, 0, "square", .028); tone(190, .05, .04, "square", .022); }
+
+  function playIdx(i, sound){
+    nowIdx = (i + TRACKS.length) % TRACKS.length;
+    var t = TRACKS[nowIdx];
+    dsNo.textContent = t.no;
+    dsNow.textContent = t.artist + " — " + t.title;
+    dsMeta.textContent = [t.year, t.album].filter(Boolean).join(" · ");
+    dsScene.textContent = t.scene;
+    casSide.textContent = "SIDE " + t.side;
+    tapeFill.style.width = (((nowIdx + 1) / TRACKS.length) * 100).toFixed(1) + "%";
+    var rows = trackList.querySelectorAll(".track");
+    for (var j=0;j<rows.length;j++){
+      rows[j].classList.toggle("on", Number(rows[j].getAttribute("data-idx")) === nowIdx);
+    }
+    if (sound){ sndClick(); buzz(8); }
+  }
+
+  playBtn.addEventListener("click", function(){
+    playing = !playing;
+    deck.classList.toggle("playing", playing);
+    playBtn.textContent = playing ? "\u275A\u275A" : "\u25B6";
+    playBtn.setAttribute("aria-label", playing ? "일시정지" : "재생");
+    dsState.textContent = playing ? "PLAY \u25B6" : "PAUSE \u2016";
+    deckState.textContent = playing ? "PLAY" : "STOP";
+    sndClick(); buzz(6);
+  });
+  prevBtn.addEventListener("click", function(){ playIdx(nowIdx - 1, true); });
+  nextBtn.addEventListener("click", function(){ playIdx(nowIdx + 1, true); });
+
+  playIdx(0, false);
+
+  /* ---------------- 비하인드 스틸 갤러리 ---------------- */
+  var STILLS = [
+    { src: "./stills/clip1_2.jpg", no: "STILL 01", title: "노을 진 교문 앞",
+      cap: "방배동 퀸카 유진의 빨간 역삼각형 티, 옆에는 뿔테안경의 세라 — 소품함 ② 게스 삼각 로고와 이어지는 한 장.",
+      alt: "노을 아래 교문 앞, 빨간 역삼각형 티를 입은 유진과 뿔테안경을 쓴 세라" },
+    { src: "./stills/clip2_2.jpg", no: "STILL 02", title: "할머니 떡볶이집",
+      cap: "입가를 닦아 주는 손길. 뒤 선반의 카세트 라디오가 03 떡볶이집과 ③ 워크맨을 하나로 잇는다.",
+      alt: "떡볶이집에서 세라의 입가를 손수건으로 닦아 주는 손" },
+    { src: "./stills/clip3_1.jpg", no: "STILL 03", title: "교무실",
+      cap: "성적표와 서류 더미 사이, 선생님의 눈. 1997년 봄 교무실의 공기가 이랬다.",
+      alt: "서류 더미가 쌓인 책상 앞에 앉은 교무실 선생님" },
+    { src: "./stills/clip3_2.jpg", no: "STILL 04", title: "세라, 0점 전학생",
+      cap: "뿔테안경 속의 눈빛. 우유가 터진 날에도 이 눈은 흔들리지 않았다.",
+      alt: "뿔테안경을 쓴 세라의 클로즈업" },
+    { src: "./stills/ng_clip.jpg", no: "NG CUT", title: "🎬 NG 비하인드", ng: true,
+      cap: "“의리 없네”를 “의지 없네”로 발음해서 난 전설의 NG 컷 — 젓가락 들고 멍해진 세라.",
+      alt: "젓가락을 든 채 멍한 표정으로 NG를 낸 세라" }
+  ];
+
+  var stillsList = document.getElementById("stills");
+  STILLS.forEach(function(s, i){
+    var li = document.createElement("li");
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "stillcard" + (s.ng ? " ng" : "");
+    b.setAttribute("data-idx", i);
+    b.setAttribute("aria-label", s.title + " 크게 보기");
+    b.innerHTML = '<img src="' + s.src + '" alt="' + s.alt + '" loading="lazy" decoding="async" />' +
+      '<span class="sc-no">' + s.no + '</span>' +
+      '<span class="sc-cap">' + s.title + '</span>';
+    b.addEventListener("click", function(){ openLb(i); });
+    li.appendChild(b);
+    stillsList.appendChild(li);
+  });
+
+  var cta = document.createElement("li");
+  cta.className = "still-cta";
+  cta.innerHTML = '<a href="https://www.youtube.com/shorts/H_erv7-cM5M" rel="noopener">' +
+    '<span class="cta-ico" aria-hidden="true">▶</span>' +
+    '<b>1화 다시 보기</b><small>한입극장 · YouTube</small></a>';
+  stillsList.appendChild(cta);
+
+  var lbModal = document.getElementById("lbModal");
+  var lbImg = document.getElementById("lbImg");
+  var lbCap = document.getElementById("lbCap");
+  var lbCount = document.getElementById("lbCount");
+  var lbIdx = 0;
+
+  function openLb(i){
+    lbIdx = (i + STILLS.length) % STILLS.length;
+    var s = STILLS[lbIdx];
+    lbImg.src = s.src;
+    lbImg.alt = s.alt;
+    lbCap.innerHTML = '<b>' + s.title + '</b>' + s.cap;
+    lbCount.textContent = (lbIdx + 1) + " / " + STILLS.length + " · " + s.no;
+    if (lbModal.hidden) openModal(lbModal);
+    var x = document.getElementById("lbClose");
+    if (x) setTimeout(function(){ try { x.focus({ preventScroll: true }); } catch(e){} }, 60);
+    live.textContent = s.title + " 스틸 " + (lbIdx + 1) + " / " + STILLS.length;
+  }
+  document.getElementById("lbPrev").addEventListener("click", function(){ openLb(lbIdx - 1); });
+  document.getElementById("lbNext").addEventListener("click", function(){ openLb(lbIdx + 1); });
+  document.addEventListener("keydown", function(e){
+    if (lbModal.hidden) return;
+    if (e.key === "ArrowLeft"){ e.preventDefault(); openLb(lbIdx - 1); }
+    if (e.key === "ArrowRight"){ e.preventDefault(); openLb(lbIdx + 1); }
+  });
+
+  /* ---------------- render ---------------- */
+  var countNum = document.getElementById("countNum");
+  var countTxt = document.getElementById("countTxt");
+  var giftBtn = document.getElementById("giftBtn");
+  var giftLabel = document.getElementById("giftLabel");
+
+  function render(){
+    SPOTS.forEach(function(s){
+      var on = !!state.visits[s.id];
+      var spot = document.querySelector('.spot[data-id="' + s.id + '"]');
+      if (spot) spot.classList.toggle("visited", on);
+      var item = document.querySelector('.toc-item[data-id="' + s.id + '"]');
+      if (item){
+        item.classList.toggle("visited", on);
+        var st = item.querySelector(".toc-state");
+        if (st) st.textContent = on ? "방문 ✓" : "미방문";
+      }
+      var slot = document.querySelector('.slot[data-id="' + s.id + '"]');
+      if (slot) slot.classList.toggle("on", on);
+    });
+
+    var n = visitCount();
+    countNum.textContent = n + " / " + SPOTS.length;
+    countTxt.textContent = allVisited() ? "5곳 모두 기록됨" : (n === 0 ? "수첩에 찍힌 스탬프" : (SPOTS.length - n) + "곳 남았어요");
+    var unlocked = allVisited();
+    giftBtn.classList.toggle("on", unlocked);
+    giftBtn.dataset.locked = unlocked ? "false" : "true";
+    giftBtn.setAttribute("aria-label", unlocked
+      ? "히든 떡밥 열기, 스탬프를 모두 모았습니다"
+      : "히든 떡밥, 스탬프 " + (SPOTS.length - n) + "개 더 필요");
+    giftLabel.textContent = unlocked ? "히든 떡밥 열기" : "히든 떡밥";
+  }
+
+  /* ---------------- modal plumbing ---------------- */
+  var openModalEl = null;
+  var lastFocus = null;
+
+  function openModal(el){
+    if (openModalEl && openModalEl !== el) closeModal(openModalEl);
+    lastFocus = document.activeElement;
+    el.hidden = false;
+    openModalEl = el;
+    document.body.classList.add("lock");
+    var x = el.querySelector(".x, .btn.primary");
+    if (x) setTimeout(function(){ try { x.focus({ preventScroll: true }); } catch(e){} }, 60);
+  }
+  function closeModal(el){
+    var m = el || openModalEl;
+    if (!m) return;
+    m.hidden = true;
+    if (openModalEl === m){
+      openModalEl = null;
+      document.body.classList.remove("lock");
+      if (lastFocus && lastFocus.focus){ try { lastFocus.focus({ preventScroll: true }); } catch(e){} }
+    }
+  }
+  document.querySelectorAll("[data-close]").forEach(function(el){
+    el.addEventListener("click", function(){ closeModal(el.closest(".modal")); });
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && openModalEl) closeModal(openModalEl);
+  });
+
+  /* ---------------- spot modal ---------------- */
+  var spotModal = document.getElementById("spotModal");
+  var spotNo = document.getElementById("spotNo");
+  var spotSub = document.getElementById("spotSub");
+  var spotTitle = document.getElementById("spotTitle");
+  var spotDate = document.getElementById("spotDate");
+  var spotBody = document.getElementById("spotBody");
+  var spotLines = document.getElementById("spotLines");
+  var spotMemo = document.getElementById("spotMemo");
+  var spotStamp = document.getElementById("spotStamp");
+  var live = document.getElementById("live");
+
+  function openSpot(id, trigger){
+    var s = null;
+    for (var i=0;i<SPOTS.length;i++){ if (SPOTS[i].id === id) s = SPOTS[i]; }
+    if (!s) return;
+
+    spotNo.textContent = s.no;
+    spotSub.textContent = s.sub;
+    spotTitle.textContent = s.name;
+    spotDate.textContent = s.date;
+    spotBody.innerHTML = s.body;
+    spotMemo.textContent = s.memo;
+
+    var watchBox = document.getElementById("spotWatch");
+    if (watchBox) watchBox.hidden = id !== "school";
+
+    spotLines.innerHTML = "";
+    (s.lines || []).forEach(function(l){
+      var d = document.createElement("div");
+      d.className = "line";
+      d.innerHTML = '<span class="who">' + l.who + '</span><span class="what">' + l.what + '</span>';
+      spotLines.appendChild(d);
+    });
+
+    spotStamp.className = "stampbig";
+
+    if (id === "pager") wirePager();
+
+    var isNew = !state.visits[id];
+    if (isNew){
+      state.visits[id] = true;
+      store.set("visit:" + id, "1");
+      live.textContent = s.name + " 스탬프가 찍혔습니다. " + SPOTS.length + "곳 중 " + visitCount() + "곳.";
+    }
+
+    openModal(spotModal);
+    if (trigger) lastFocus = trigger;
+
+    requestAnimationFrame(function(){
+      if (isNew){
+        spotStamp.className = "stampbig pop";
+        setTimeout(sndStamp, 220);
+        buzz(16);
+      } else {
+        spotStamp.className = "stampbig done";
+      }
+      render();
+    });
+  }
+
+  document.querySelectorAll(".spot").forEach(function(btn){
+    btn.addEventListener("click", function(){ openSpot(btn.getAttribute("data-id"), btn); });
+  });
+
+  /* ---------------- pager ---------------- */
+  function wirePager(){
+    var keys = document.getElementById("keys");
+    var main = document.getElementById("lcdMain");
+    var sub = document.getElementById("lcdSub");
+    var meta = document.getElementById("lcdMeta");
+    var time = document.getElementById("lcdTime");
+    var all = document.getElementById("lcdAll");
+    var dots = document.getElementById("dots");
+    var hintBtn = document.getElementById("hintBtn");
+    var hintBox = document.getElementById("hintBox");
+    if (!keys) return;
+
+    function paint(){
+      var el = keys.querySelectorAll(".key");
+      for (var i=0;i<el.length;i++){
+        var c = el[i].getAttribute("data-code");
+        el[i].classList.toggle("done", !!state.codes[c]);
+      }
+      var n = Object.keys(CODES).filter(function(c){ return !!state.codes[c]; }).length;
+      for (var j=0;j<dots.children.length;j++) dots.children[j].classList.toggle("on", j < n);
+      if (n === 4) all.classList.add("on");
+    }
+    paint();
+
+    keys.addEventListener("click", function(e){
+      var b = e.target.closest ? e.target.closest(".key") : null;
+      if (!b) return;
+      var code = b.getAttribute("data-code");
+      var data = CODES[code];
+      if (!data) return;
+
+      sndPager(); buzz(24);
+      main.textContent = code;
+      main.classList.add("flash");
+      sub.textContent = "삐빅—";
+      meta.textContent = "수신 중…";
+      time.textContent = data.time;
+
+      setTimeout(function(){ main.classList.remove("flash"); }, 520);
+
+      setTimeout(function(){
+        sub.textContent = data.t;
+        meta.textContent = data.d + " · " + data.note;
+        if (!state.codes[code]){
+          state.codes[code] = true;
+          store.set("code:" + code, "1");
+          paint();
+        }
+      }, 430);
+    });
+
+    hintBtn.addEventListener("click", function(){
+      hintBox.classList.toggle("on");
+    });
+  }
+
+  /* ---------------- reward ---------------- */
+  var rewardModal = document.getElementById("rewardModal");
+  var rewardPanel = document.getElementById("rewardPanel");
+
+  giftBtn.addEventListener("click", function(){
+    if (!allVisited()){
+      giftBtn.classList.remove("shake");
+      void giftBtn.offsetWidth;
+      giftBtn.classList.add("shake");
+      live.textContent = "스탬프가 " + (SPOTS.length - visitCount()) + "개 더 필요합니다.";
+      var left = SPOTS.filter(function(s){ return !state.visits[s.id]; }).map(function(s){ return s.name; });
+      countTxt.textContent = "남은 곳: " + left[0] + (left.length > 1 ? " 외 " + (left.length - 1) + "곳" : "");
+      return;
+    }
+    rewardModal.hidden = false;
+    openModalEl = rewardModal;
+    lastFocus = document.activeElement;
+    document.body.classList.add("lock");
+    rewardPanel.classList.remove("shown");
+    void rewardPanel.offsetWidth;
+    rewardPanel.classList.add("shown");
+    setTimeout(sndChime, 120);
+  });
+
+  rewardModal.querySelectorAll("[data-close]").forEach(function(el){
+    el.addEventListener("click", function(){ closeModal(rewardModal); });
+  });
+
+  /* ---------------- intro ---------------- */
+  var introModal = document.getElementById("introModal");
+  var coverBtn = document.getElementById("coverBtn");
+
+  function showIntro(){
+    introModal.hidden = false;
+    openModalEl = introModal;
+    document.body.classList.add("lock");
+    var cv = introModal.querySelector(".cover");
+    if (cv) setTimeout(function(){ try { cv.focus({ preventScroll: true }); } catch(e){} }, 80);
+  }
+  document.getElementById("introOpen").addEventListener("click", function(){
+    try { sessionStorage.setItem("m1997:intro", "1"); } catch(e){}
+    closeModal(introModal);
+  });
+  document.getElementById("introClose").addEventListener("click", function(){
+    closeModal(introModal);
+  });
+  coverBtn.addEventListener("click", showIntro);
+
+  var seenIntro = false;
+  try { seenIntro = sessionStorage.getItem("m1997:intro") === "1"; } catch(e){}
+  if (!seenIntro) showIntro();
+
+  /* ---------------- reset ---------------- */
+  var resetBtn = document.getElementById("resetBtn");
+  var resetArmed = false, resetTimer = null;
+  resetBtn.addEventListener("click", function(){
+    if (!resetArmed){
+      resetArmed = true;
+      resetBtn.textContent = "정말 지울까요? 한 번 더";
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(function(){
+        resetArmed = false;
+        resetBtn.textContent = "수첩 새로 쓰기";
+      }, 4000);
+      return;
+    }
+    store.keys().forEach(function(k){
+      if (k.indexOf("visit:") === 0 || k.indexOf("code:") === 0) store.del(k);
+    });
+    state.visits = {};
+    state.codes = {};
+    resetArmed = false;
+    resetBtn.textContent = "지웠어요";
+    setTimeout(function(){ resetBtn.textContent = "수첩 새로 쓰기"; }, 1800);
+    render();
+    live.textContent = "수첩을 새로 폈습니다. 스탬프를 모두 지웠습니다.";
+  });
+
+  /* ---------------- boot ---------------- */
+  var book = document.getElementById("book");
+  book.classList.add("instant");
+  render();
+  setTimeout(function(){ book.classList.remove("instant"); }, 220);
+})();
+</script>
+</body>
+</html>
