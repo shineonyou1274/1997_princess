@@ -282,6 +282,7 @@
     text-overflow:ellipsis;
   }
   @media (prefers-color-scheme: dark){ .tag{border-color:var(--line)} }
+  .tag.tag-2l{white-space:normal;text-align:center;max-width:118px;line-height:1.08}
 
   /* stamp on spot */
   .stamp{
@@ -1539,7 +1540,7 @@
           </svg>
 
           <p class="map-note note-a">은행나무<br>아래…</p>
-          <p class="map-note note-b">이 길로 내려오면<br>떡볶이집</p>
+          <p class="map-note note-b">이 길로 내려오면<br>미소의집</p>
           <p class="map-note note-c">5월 2일?</p>
 
           <!-- 01 교문 -->
@@ -1588,8 +1589,8 @@
             <span class="stamp" aria-hidden="true"></span>
           </button>
 
-          <!-- 03 떡볶이집 -->
-          <button class="spot" type="button" data-id="tteok" style="left:24%;top:69%" aria-label="할머니 떡볶이집 열기">
+          <!-- 03 미소의집 즉석떡볶이 -->
+          <button class="spot" type="button" data-id="tteok" style="left:24%;top:69%" aria-label="미소의집 즉석떡볶이 열기">
             <span class="sticker">
               <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#1b2440" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M7 20h50l-5 7H12z" fill="#e7b2a2" stroke-width="2"/>
@@ -1606,7 +1607,7 @@
               <span class="tape"></span>
             </span>
             <span class="ring"></span>
-            <span class="tag">할머니 떡볶이</span>
+            <span class="tag tag-2l">미소의집<br>즉석떡볶이</span>
             <span class="stamp" aria-hidden="true"></span>
           </button>
 
@@ -1723,6 +1724,7 @@
       <h2 class="notes-title">📸 비하인드 스틸 갤러리</h2>
       <p class="extranote">힉스필드로 뽑은 1화·2화 비하인드 5장. 눌러서 크게 보세요.</p>
       <ul class="stills" id="stills"></ul>
+      <p class="extranote" style="margin-top:10px">📍 로케 노트 — 03 미소의집 즉석떡볶이의 모티브는 서문여고 정문 골목(방배동 동광로12가길)의 실제 가게 ‘미소의집 즉석떡볶이’. 가스버너에 냄비를 올려 끓여 내던 그 집의 냄새를, 1997년 은성여고 앞으로 옮겨 왔다.</p>
     </section>
   </main>
 </div>
@@ -1909,20 +1911,20 @@
       ]
     },
     {
-      id: "tteok", no: "03", name: "할머니 떡볶이집",
+      id: "tteok", no: "03", name: "미소의집 즉석떡볶이",
       sub: "오빠들이랑 나란히",
       date: "1997. 3. 14. 금 · 하교 후 · 2화 배경",
       body:
-        '<p>빨간 셀로판지 아래, 스티로폼 상자 의자. 할머니는 계산대 대신 문 옆에 앉아 손님을 세었다. 태오·도현·진우는 3년째 같은 자리다.</p>' +
-        '<p>그날 그 자리에 하나가 더 생겼다. 세라가 앉자 태오가 발로 의자를 밀어 줬고, 도현이 순대 접시를 통째로 넘겼고, 진우는 말없이 어묵을 하나 더 끓였다.</p>' +
+        '<p>문을 열면 국물이 먼저 맞는다. 테이블마다 놓인 가스버너 위에서 즉석떡볶이 냄비가 보글보글, 김이 안경을 뿌옇게 덮었다. 빨간 셀로판지 아래, 스티로폼 상자 의자. 주인 아주머니는 계산대 대신 문 옆에 앉아 손님을 세었다.</p>' +
+        '<p>태오·도현·진우는 3년째 같은 자리다. 그날 그 자리에 하나가 더 생겼다. 세라가 앉자 태오가 발로 의자를 밀어 줬고, 도현이 순대 접시를 통째로 넘겼고, 진우는 말없이 어묵을 하나 더 끓였다.</p>' +
         '<p class="say">“쟤들 3년째 같은 자리야. 근데 오늘은 자리가 하나 늘었네.”</p>' +
-        '<p>할머니가 웃었다. 세라는 그날 처음으로, 교복 치마에 묻은 우유 자국을 잊었다.</p>',
-      memo: "여기는 우유 냄새 대신 고추장 냄새가 난다.",
+        '<p>아주머니가 웃었다. 세라는 그날 처음으로, 교복 치마에 묻은 우유 자국을 잊었다.</p>',
+      memo: "우유 냄새 대신 고추장 냄새. 냄비가 끓는 동안, 방배동 골목이 제일 시끄러웠다.",
       lines: [
         { who: "태오", what: "“떡볶이 2인분. 저쪽에 앉아.”" },
         { who: "도현", what: "“순대는 오빠 거야. 근데 네가 먹으면 괜찮아.”" },
         { who: "진우", what: "“계산은 내가. 너는 어묵 하나 더.”" },
-        { who: "할머니", what: "“오늘은 자리가 하나 늘었네.”" }
+        { who: "주인 아주머니", what: "“오늘은 자리가 하나 늘었네.”" }
       ]
     },
     {
@@ -2190,7 +2192,7 @@
     { side:"A", no:"A3", artist:"젝스키스", title:"학원별곡", year:"1997. 4", album:"1집 학원별곡",
       scene:"하굣길 교문 앞, 가방을 한쪽 어깨에 걸친 오빠들 — 3월의 교문 풍경." },
     { side:"A", no:"A4", artist:"젝스키스", title:"폼생폼사 (사나이 가는 길)", year:"1997", album:"1집 학원별곡",
-      scene:"떡볶이집 문이 열리고 킹카 3인방이 들어오는 순간의 BGM." },
+      scene:"미소의집 문이 열리고 킹카 3인방이 들어오는 순간의 BGM." },
     { side:"B", no:"B1", artist:"지누션", title:"말해줘", year:"1997", album:"",
       scene:"방배동 퀸카 유진이 이어폰 한쪽만 꽂고 걷는 등굣길 — 걸음에 맞춰 흐르던 트렌디 힙합." },
     { side:"B", no:"B2", artist:"S.E.S.", title:"I'm Your Girl", year:"1997. 11", album:"1집 I'm Your Girl",
@@ -2291,9 +2293,9 @@
     { src: "./stills/clip1_2.jpg", no: "STILL 01", title: "노을 진 교문 앞",
       cap: "방배동 퀸카 유진의 빨간 역삼각형 티, 옆에는 뿔테안경의 세라 — 소품함 ② 게스 삼각 로고와 이어지는 한 장.",
       alt: "노을 아래 교문 앞, 빨간 역삼각형 티를 입은 유진과 뿔테안경을 쓴 세라" },
-    { src: "./stills/clip2_2.jpg", no: "STILL 02", title: "할머니 떡볶이집",
-      cap: "입가를 닦아 주는 손길. 뒤 선반의 카세트 라디오가 03 떡볶이집과 ③ 워크맨을 하나로 잇는다.",
-      alt: "떡볶이집에서 세라의 입가를 손수건으로 닦아 주는 손" },
+    { src: "./stills/clip2_2.jpg", no: "STILL 02", title: "미소의집 즉석떡볶이",
+      cap: "입가를 닦아 주는 손길. 뒤 선반의 카세트 라디오가 03 미소의집과 ③ 워크맨을 하나로 잇는다.",
+      alt: "미소의집에서 세라의 입가를 손수건으로 닦아 주는 손" },
     { src: "./stills/clip3_1.jpg", no: "STILL 03", title: "교무실",
       cap: "성적표와 서류 더미 사이, 선생님의 눈. 1997년 봄 교무실의 공기가 이랬다.",
       alt: "서류 더미가 쌓인 책상 앞에 앉은 교무실 선생님" },
