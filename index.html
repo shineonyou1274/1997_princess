@@ -1447,6 +1447,245 @@
 
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   body.lock{overflow:hidden}
+
+  /* ---------- 갈래 탭 (비밀 지도 · 1997 백과 · 50편 로드맵) ---------- */
+  .tabs{
+    position:sticky;top:0;z-index:25;
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+    margin:0 -3px 13px;padding:8px 3px 0;
+    background:var(--paper);
+  }
+  .tabs::after{content:"";position:absolute;left:3px;right:3px;bottom:-1px;height:1.5px;background:var(--line)}
+  .tab{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    min-height:47px;padding:6px 3px 7px;
+    border:1px solid var(--line);border-bottom:0;
+    border-radius:9px 9px 0 0;
+    background:var(--paper-3);
+    color:var(--ink-soft);
+    font-size:11px;font-weight:700;letter-spacing:-.02em;
+    cursor:pointer;white-space:nowrap;min-width:0;
+    transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+  }
+  .tab .tab-ico{font-size:15px;line-height:1;filter:saturate(.9)}
+  .tab .tab-txt{font-size:11px;line-height:1.15}
+  .tab .tab-num{font-family:Galmuri11,monospace;font-size:8px;letter-spacing:.04em;opacity:.55;margin-left:3px;font-weight:400}
+  .tab.is-on{background:var(--paper-2);color:var(--ink);box-shadow:inset 0 2.5px 0 var(--red)}
+  .tab:active{transform:translateY(1px)}
+  .tab:focus-visible{outline:2px solid var(--red-2);outline-offset:-2px}
+
+  .view{min-width:0}
+  .view[hidden]{display:none}
+  body[data-view="ency"] .dock,body[data-view="road"] .dock{display:none}
+  body[data-view="ency"] .stage,body[data-view="road"] .stage{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+
+  /* ---------- 1997 백과 ---------- */
+  .arch-head{padding:2px 3px 5px;border-bottom:1.5px dashed var(--line);margin-bottom:11px}
+  .arch-kicker{font-family:Galmuri11,monospace;font-size:9.5px;letter-spacing:.13em;color:var(--red)}
+  .arch-title{
+    font-family:Hahmlet,serif;font-size:23px;font-weight:800;letter-spacing:-.02em;
+    margin:3px 0 4px;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;
+  }
+  .arch-title small{font-family:Galmuri11,monospace;font-size:9px;font-weight:400;letter-spacing:.08em;color:var(--ink-soft)}
+  .arch-desc{font-size:12.5px;line-height:1.62;color:var(--ink-soft);word-break:keep-all}
+  .arch-legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;margin-top:8px;font-size:10.5px;color:var(--ink-soft)}
+
+  .badge{
+    display:inline-block;flex:0 0 auto;
+    font-family:Galmuri11,monospace;font-size:8.5px;letter-spacing:.03em;
+    padding:1px 4px;border-radius:3px;border:1px solid currentColor;
+    line-height:1.45;white-space:nowrap;vertical-align:1px;
+  }
+  .badge.ok{color:var(--teal)}
+  .badge.mem{color:var(--gold)}
+  .badge.warn{color:var(--red-2)}
+  .badge.no{color:var(--red);border-style:dashed}
+
+  .chiprail{
+    display:flex;gap:6px;overflow-x:auto;padding:2px 22px 9px 1px;margin:0 -1px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent 100%);
+    mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent 100%);
+  }
+  .chiprail::-webkit-scrollbar{display:none}
+  .fchip{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+    padding:7px 11px;border-radius:999px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.34);
+    font-size:11.5px;font-weight:700;letter-spacing:-.02em;
+    color:var(--ink-soft);cursor:pointer;white-space:nowrap;
+    transition:background .16s ease,color .16s ease,border-color .16s ease;
+  }
+  @media (prefers-color-scheme: dark){ .fchip{background:rgba(255,255,255,.05)} }
+  .fchip b{font-family:Galmuri11,monospace;font-size:8.5px;font-weight:400;opacity:.65}
+  .fchip.is-on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .fchip.is-on b{opacity:.8}
+
+  .searchbox{position:relative;margin:0 0 11px}
+  .searchbox input{
+    width:100%;padding:10px 12px 10px 31px;
+    border-radius:10px;border:1px dashed rgba(27,36,64,.24);
+    background:rgba(255,255,255,.4);
+    font:inherit;font-size:12.5px;color:var(--ink);
+    -webkit-appearance:none;appearance:none;
+  }
+  @media (prefers-color-scheme: dark){ .searchbox input{background:rgba(255,255,255,.05);border-color:var(--line)} }
+  .searchbox input::placeholder{color:var(--ink-soft);opacity:.72}
+  .searchbox input:focus{outline:2px solid var(--red-2);outline-offset:1px;border-style:solid}
+  .searchbox::before{content:"🔍";position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:11.5px;opacity:.65;pointer-events:none}
+
+  .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
+  .cat{
+    min-width:0;border:1px solid var(--line);border-radius:12px;
+    background:rgba(255,255,255,.28);
+    padding:10px 11px 5px;
+  }
+  @media (prefers-color-scheme: dark){ .cat{background:rgba(255,255,255,.035)} }
+  .cat[hidden]{display:none}
+  .cat-head{display:flex;align-items:center;gap:8px;padding-bottom:7px;border-bottom:1.5px dashed var(--line)}
+  .cat-no{
+    flex:0 0 auto;width:25px;height:25px;display:grid;place-items:center;
+    border-radius:50%;border:1.5px solid var(--red);color:var(--red);
+    font-family:Galmuri11,monospace;font-size:10px;transform:rotate(-5deg);
+  }
+  .cat-head h3{
+    flex:1 1 auto;min-width:0;
+    font-family:Hahmlet,serif;font-size:15px;font-weight:800;letter-spacing:-.02em;
+    line-height:1.3;
+  }
+  .cat-count{flex:0 0 auto;font-family:Galmuri11,monospace;font-size:8.5px;color:var(--ink-soft);white-space:nowrap}
+
+  .entry{border-bottom:1px dashed var(--line)}
+  .entry:last-child{border-bottom:0}
+  .entry summary{
+    display:grid;grid-template-columns:minmax(0,1fr) auto 16px;align-items:center;gap:7px;
+    padding:9px 0;cursor:pointer;list-style:none;
+  }
+  .entry summary::-webkit-details-marker{display:none}
+  .entry summary:focus-visible{outline:2px solid var(--red-2);outline-offset:-2px;border-radius:5px}
+  .entry-title{font-size:12.8px;font-weight:700;line-height:1.36;letter-spacing:-.02em;min-width:0;color:var(--ink)}
+  .entry-tag{
+    font-family:Galmuri11,monospace;font-size:8px;letter-spacing:.02em;
+    color:var(--red);border:1px solid rgba(191,69,48,.32);border-radius:3px;
+    padding:1px 4px;white-space:nowrap;
+  }
+  .entry-plus{
+    width:16px;height:16px;display:grid;place-items:center;
+    font-family:Galmuri11,monospace;font-size:11px;line-height:1;
+    color:var(--ink-soft);border:1px solid var(--line);border-radius:50%;
+    transition:transform .2s ease,background .2s ease,color .2s ease;
+  }
+  .entry[open] .entry-plus{transform:rotate(45deg);background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .entry[open] .entry-title{color:var(--red)}
+  .entry-body{padding:1px 1px 11px}
+  .facts{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+  .facts li{
+    display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;align-items:start;
+    font-size:11.8px;line-height:1.62;color:var(--ink);word-break:keep-all;
+  }
+  .facts li .badge{margin-top:2px}
+  .facts li b{font-weight:700}
+  .scene{
+    margin-top:8px;padding:7px 9px;
+    border-left:2.5px solid var(--red);border-radius:0 7px 7px 0;
+    background:rgba(216,166,60,.13);
+    font-family:"Nanum Pen","Nanum Pen Script",cursive;
+    font-size:13px;line-height:1.52;color:var(--ink-soft);
+  }
+  .scene b{display:block;font-family:Galmuri11,monospace;font-size:8px;letter-spacing:.1em;color:var(--red);margin-bottom:3px;font-weight:400}
+  .empty{padding:22px 6px;text-align:center;font-family:"Nanum Pen","Nanum Pen Script",cursive;font-size:14px;color:var(--ink-soft)}
+  .empty[hidden]{display:none}
+  .arch-foot{margin-top:13px;font-family:Galmuri11,monospace;font-size:8.5px;line-height:1.75;letter-spacing:.02em;color:var(--ink-soft);opacity:.82;word-break:keep-all}
+
+  /* ---------- 50편 로드맵 ---------- */
+  .layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:2px 0 12px}
+  .layer{border:1px solid var(--line);border-radius:9px;padding:7px 8px;background:rgba(255,255,255,.3);min-width:0}
+  @media (prefers-color-scheme: dark){ .layer{background:rgba(255,255,255,.04)} }
+  .layer b{display:block;font-family:Galmuri11,monospace;font-size:8px;letter-spacing:.06em;color:var(--red);font-weight:400}
+  .layer .ly-q{font-size:10.5px;line-height:1.42;font-weight:700;margin-top:3px;letter-spacing:-.02em;word-break:keep-all}
+  .layer .ly-a{font-family:"Nanum Pen","Nanum Pen Script",cursive;font-size:11.5px;line-height:1.35;color:var(--ink-soft);margin-top:2px}
+
+  .season-head{display:flex;align-items:center;gap:8px;margin:15px 0 7px;grid-column:1 / -1}
+  .season-head:first-child{margin-top:3px}
+  .season-head h3{font-family:Hahmlet,serif;font-size:14.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .season-head .sdot{width:8px;height:8px;border-radius:2px;flex:0 0 auto}
+  .season-head .sline{flex:1 1 auto;height:1px;background:var(--line)}
+  .season-head .srange{font-family:Galmuri11,monospace;font-size:8.5px;color:var(--ink-soft);white-space:nowrap}
+
+  .ep-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+  .epcard{
+    position:relative;min-width:0;overflow:hidden;
+    padding:9px 10px 9px 13px;
+    border:1px solid var(--line);border-radius:11px;
+    background:rgba(255,255,255,.3);
+  }
+  @media (prefers-color-scheme: dark){ .epcard{background:rgba(255,255,255,.04)} }
+  .epcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--sc,var(--red))}
+  .epcard[data-s="1"]{--sc:#bf4530}
+  .epcard[data-s="2"]{--sc:#d8a63c}
+  .epcard[data-s="3"]{--sc:#2c6b67}
+  .epcard[data-s="4"]{--sc:#4a5471}
+  @media (prefers-color-scheme: dark){
+    .epcard[data-s="1"]{--sc:#e57a5d}
+    .epcard[data-s="2"]{--sc:#e7bd63}
+    .epcard[data-s="3"]{--sc:#7fc3ba}
+    .epcard[data-s="4"]{--sc:#9aa5c4}
+  }
+  .ep-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px}
+  .ep-no{
+    flex:0 0 auto;font-family:Galmuri11,monospace;font-size:9px;letter-spacing:.04em;
+    color:var(--paper);background:var(--ink);border-radius:4px;padding:2px 5px;line-height:1.4;
+  }
+  .ep-title{font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.3;min-width:0}
+  .ep-date{margin-left:auto;font-family:Galmuri11,monospace;font-size:8.5px;color:var(--ink-soft);white-space:nowrap}
+  .epcard dl{margin:0;display:grid;gap:2px}
+  .ep-row{display:grid;grid-template-columns:40px minmax(0,1fr);gap:6px;align-items:start}
+  .ep-row dt{font-family:Galmuri11,monospace;font-size:8px;letter-spacing:.02em;color:var(--red);padding-top:3px;white-space:nowrap}
+  .ep-row dd{margin:0;font-size:11.5px;line-height:1.55;color:var(--ink);word-break:keep-all}
+  .ep-row.dim dd{color:var(--ink-soft)}
+  .epcard.star{box-shadow:0 0 0 1px rgba(216,166,60,.55),0 5px 14px rgba(180,130,30,.12)}
+  .epcard .ep-star{font-size:8.5px;color:var(--gold);letter-spacing:.06em;font-family:Galmuri11,monospace;white-space:nowrap}
+
+  .endgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-top:7px}
+  .endcard{
+    border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;
+    background:linear-gradient(165deg,rgba(255,255,255,.5),rgba(255,255,255,.1));
+    min-width:0;
+  }
+  @media (prefers-color-scheme: dark){ .endcard{background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.02))} }
+  .endcard.rec{border-color:rgba(216,166,60,.7);box-shadow:0 6px 18px rgba(170,125,30,.14)}
+  .end-top{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+  .end-let{font-family:"Bodoni Moda",Georgia,serif;font-size:23px;line-height:1;color:var(--red);font-weight:700}
+  .end-name{font-family:Hahmlet,serif;font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+  .end-badge{font-family:Galmuri11,monospace;font-size:7.5px;letter-spacing:.05em;border:1px solid var(--gold);color:#9a7418;padding:1px 4px;border-radius:3px;white-space:nowrap}
+  @media (prefers-color-scheme: dark){ .end-badge{color:var(--gold-2)} }
+  .end-p{font-size:11.8px;line-height:1.62;margin-top:6px;color:var(--ink);word-break:keep-all}
+  .end-lines{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:3px}
+  .end-lines li{position:relative;padding-left:11px;font-size:11.3px;line-height:1.5;color:var(--ink-soft);word-break:keep-all}
+  .end-lines li::before{content:"·";position:absolute;left:2px;color:var(--red)}
+  .road-foot{margin-top:14px;padding:9px 11px;border:1px dashed rgba(27,36,64,.22);border-radius:9px;background:rgba(216,166,60,.1);font-size:11.3px;line-height:1.6;color:var(--ink-soft);word-break:keep-all}
+  @media (prefers-color-scheme: dark){ .road-foot{border-color:var(--line)} }
+  .road-foot b{color:var(--ink)}
+
+  @media (min-width:600px){
+    .fchip{font-size:12px}
+    .endgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (min-width:760px){
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .ep-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .layers{gap:9px}
+    .layer .ly-q{font-size:11.5px}
+  }
+  @media (min-width:860px){
+    .tabs{grid-template-columns:repeat(3,186px);justify-content:start}
+    .arch-desc{max-width:780px}
+  }
+  @media (min-width:1080px){
+    .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .ep-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
 </style>
 </head>
 <body>
@@ -1465,6 +1704,23 @@
         <p class="head-note">이 수첩은 교문 앞에서 주웠다.<br>주인을 찾습니다.</p>
       </div>
     </header>
+
+    <nav class="tabs" role="tablist" aria-label="수첩 갈래">
+      <button class="tab is-on" type="button" role="tab" id="tab-map" data-tab="map" aria-selected="true" aria-controls="view-map">
+        <span class="tab-ico" aria-hidden="true">🗺️</span>
+        <span class="tab-txt">비밀 지도</span>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-ency" data-tab="ency" aria-selected="false" aria-controls="view-ency">
+        <span class="tab-ico" aria-hidden="true">📖</span>
+        <span class="tab-txt">1997 백과<span class="tab-num">7</span></span>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-road" data-tab="road" aria-selected="false" aria-controls="view-road">
+        <span class="tab-ico" aria-hidden="true">🎬</span>
+        <span class="tab-txt">50편 로드맵<span class="tab-num">50</span></span>
+      </button>
+    </nav>
+
+    <div class="view" id="view-map" role="tabpanel" aria-labelledby="tab-map">
 
     <section class="watchbar" aria-label="1화 영상 보기">
       <div class="wb-head">
@@ -1726,6 +1982,107 @@
       <ul class="stills" id="stills"></ul>
       <p class="extranote" style="margin-top:10px">📍 로케 노트 — 03 미소의집 즉석떡볶이의 모티브는 서문여고 정문 골목(방배동 동광로12가길)의 실제 가게 ‘미소의집 즉석떡볶이’. 가스버너에 냄비를 올려 끓여 내던 그 집의 냄새를, 1997년 은성여고 앞으로 옮겨 왔다.</p>
     </section>
+
+    </div><!-- /view-map -->
+
+    <!-- ============ 1997 백과 ============ -->
+    <div class="view" id="view-ency" role="tabpanel" aria-labelledby="tab-ency" hidden>
+      <div class="arch-head">
+        <p class="arch-kicker">1997 ARCHIVE · 고증 자료집</p>
+        <h2 class="arch-title">1997 백과 <small>7갈래 · 카드를 눌러 펼치기</small></h2>
+        <p class="arch-desc">방배동·서문여고 리서치와 50편 스토리 바이블의 고증을 갈래별로 접어 두었다. 위 칩으로 갈래를 좁히거나, 찾는 말을 쳐서 바로 꺼내 보세요.</p>
+        <p class="arch-legend">
+          <span><span class="badge ok">확인</span> 공식·언론</span>
+          <span><span class="badge mem">기억</span> 동문 증언·관행</span>
+          <span><span class="badge warn">미확인</span> 사실로 쓰지 말 것</span>
+          <span><span class="badge no">금지</span> 틀리기 쉬운 것</span>
+        </p>
+      </div>
+      <div class="chiprail" id="encyChips" role="group" aria-label="백과 갈래 고르기"></div>
+      <div class="searchbox">
+        <input id="encySearch" type="search" autocomplete="off" placeholder="백과에서 찾기 — 사리, 두발, 철권, 가나…" aria-label="1997 백과에서 찾기" />
+      </div>
+      <div class="cards" id="encyCards"></div>
+      <p class="empty" id="encyEmpty" hidden>이 갈래에서는 찾지 못했어요. 다른 낱말로 한 번 더 찾아보세요.</p>
+      <p class="arch-foot">출처 · 1997_bangbae_seomun_research.md / 1997_50ep_story_bible.md / 1997_ep3_and_arcs_research.md<br>연도·가격·실명은 위 등급을 확인하고 대사에 넣는다 — 확인 안 된 것은 사실로 말하지 않는다.</p>
+    </div>
+
+    <!-- ============ 50편 로드맵 ============ -->
+    <div class="view" id="view-road" role="tabpanel" aria-labelledby="tab-road" hidden>
+      <div class="arch-head">
+        <p class="arch-kicker">50 EPISODES · 1997.10.30 ~ 1999.02</p>
+        <h2 class="arch-title">50편 로드맵 <small>S1~S4 · 한 화 60초</small></h2>
+        <p class="arch-desc">1화부터 50화까지 — 제목 · 3초 훅 · 소품/CF · 핵심 포인트. 시즌 칩으로 좁혀 볼 수 있다.</p>
+      </div>
+
+      <div class="layers" aria-label="486 삼층 구조">
+        <div class="layer">
+          <b>1층 · 8화</b>
+          <p class="ly-q">486은 누가 보냈나</p>
+          <p class="ly-a">강태오</p>
+        </div>
+        <div class="layer">
+          <b>2층 · 44화</b>
+          <p class="ly-q">0점 전학생의 정체</p>
+          <p class="ly-a">실력을 숨긴 공녀</p>
+        </div>
+        <div class="layer">
+          <b>3층 · 45화</b>
+          <p class="ly-q">왜 486만 보냈나</p>
+          <p class="ly-a">사랑이 아닌 약속</p>
+        </div>
+      </div>
+
+      <div class="chiprail" id="roadChips" role="group" aria-label="시즌 고르기"></div>
+      <div class="ep-list" id="roadList"></div>
+
+      <h2 class="notes-title" style="margin-top:20px">🎬 결말 3안</h2>
+      <p class="extranote">공통 전제 — 50화 마지막 1초에 삐비 <b>486</b>이 울리고, 발신자는 화면에 보이지 않는다.</p>
+      <div class="endgrid">
+        <article class="endcard rec">
+          <div class="end-top">
+            <span class="end-let">A</span>
+            <span class="end-name">「열쇠」 · 태오 엔딩</span>
+            <span class="end-badge">추천 본편</span>
+          </div>
+          <p class="end-p">세라는 공주가 아니라 <b>열쇠를 가진 사람</b>으로 남는다. 왕관 브로치와 공구함 열쇠가 마지막에 같은 손에 들린다.</p>
+          <ul class="end-lines">
+            <li>졸업식 → 정비소 앞 → 목장갑을 벗은 손, 세라가 열쇠를 건넨다</li>
+            <li>“이거, 원래 주인 있어요” — 20화 대사 콜백</li>
+            <li>마지막 3초, 486 대신 두 사람의 그림자가 겹친다</li>
+            <li>리스크: 신데렐라 역전 → 마지막 대사를 ‘공주’가 아닌 ‘열쇠’로</li>
+          </ul>
+        </article>
+        <article class="endcard">
+          <div class="end-top">
+            <span class="end-let">B</span>
+            <span class="end-name">「3년 후」 · 열린 결말</span>
+            <span class="end-badge">시즌2 문</span>
+          </div>
+          <p class="end-p">세라는 떠나고, 2002년 같은 공중전화 부스 앞에서 재회. 태오는 그때까지 삐비를 버리지 않았다.</p>
+          <ul class="end-lines">
+            <li>졸업식 → 비행기 → 삐비 대신 PC통신·이메일</li>
+            <li>2002년 부스 앞, 세라가 486을 찍는다</li>
+            <li>마지막 3초 — 부스 옆 ‘공중전화 철거 예정’ 안내</li>
+            <li>리스크: 열린 결말 불호 → 엔딩 카드에 “시즌2에서 답” 명시</li>
+          </ul>
+        </article>
+        <article class="endcard">
+          <div class="end-top">
+            <span class="end-let">C</span>
+            <span class="end-name">「기록」 · 도현·진우</span>
+            <span class="end-badge">외전 권장</span>
+          </div>
+          <p class="end-p">《별은 내 가슴에》가 <b>시청자 요구로 결말을 바꾼</b> 1997년의 사실을 메타로. 49화 엔딩에서 댓글·투표로 최종 상대를 정한다.</p>
+          <ul class="end-lines">
+            <li>도현이면 라디오 부스 — “내 눈엔, 아직도 백설기인데.”</li>
+            <li>진우면 도서관 — “기록해 뒀어요. 1997년 10월 30일부터.”</li>
+            <li>본편 정서가 흔들리므로 외전 3편으로 분리</li>
+          </ul>
+        </article>
+      </div>
+      <p class="road-foot"><b>추천 조합</b> — 본편은 A안으로 완결하고, A안 마지막 3초에 B안의 씨앗(2002년 부스)을 1초 심는다. C안은 50화 직후 외전 3편(유진·도현·진우)으로.<br><b>금지선</b> — 실명·실제 학교명·브랜드 로고 노출 금지 / CM송 금지(Content ID) / DDR·펌프·EZ2DJ는 1999년 이후 / ‘얼짱’은 2000년대 / 즉석떡볶이 가격 단정 금지.</p>
+    </div>
   </main>
 </div>
 
@@ -2618,6 +2975,470 @@
     render();
     live.textContent = "수첩을 새로 폈습니다. 스탬프를 모두 지웠습니다.";
   });
+
+  /* ---------------- 갈래 탭 ---------------- */
+  var TABS = document.querySelectorAll(".tab");
+  var VIEWS = { map: document.getElementById("view-map"), ency: document.getElementById("view-ency"), road: document.getElementById("view-road") };
+
+  function switchTab(name, silent){
+    if (!VIEWS[name]) name = "map";
+    for (var i=0;i<TABS.length;i++){
+      var on = TABS[i].getAttribute("data-tab") === name;
+      TABS[i].classList.toggle("is-on", on);
+      TABS[i].setAttribute("aria-selected", on ? "true" : "false");
+      TABS[i].setAttribute("tabindex", on ? "0" : "-1");
+    }
+    for (var k in VIEWS){ if (VIEWS.hasOwnProperty(k)) VIEWS[k].hidden = (k !== name); }
+    document.body.setAttribute("data-view", name);
+    try { sessionStorage.setItem("m1997:tab", name); } catch(e){}
+    if (!silent) window.scrollTo(0, 0);
+    live.textContent = name === "ency" ? "1997 백과를 펼쳤습니다." : name === "road" ? "50편 로드맵을 펼쳤습니다." : "비밀 지도로 돌아왔습니다.";
+  }
+  for (var ti=0; ti<TABS.length; ti++){
+    TABS[ti].addEventListener("click", function(){ switchTab(this.getAttribute("data-tab")); });
+  }
+  document.querySelector(".tabs").addEventListener("keydown", function(e){
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var idx = -1;
+    for (var i=0;i<TABS.length;i++){ if (TABS[i].classList.contains("is-on")) idx = i; }
+    if (idx < 0) return;
+    e.preventDefault();
+    var next = e.key === "ArrowRight" ? (idx + 1) % TABS.length : (idx + TABS.length - 1) % TABS.length;
+    switchTab(TABS[next].getAttribute("data-tab"), true);
+    TABS[next].focus();
+  });
+
+  /* ---------------- 1997 백과 데이터 ---------------- */
+  var BADGE = { ok: "확인", mem: "기억", warn: "미확인", no: "금지" };
+
+  var ENCY = [
+    { id: "play", no: "01", icon: "🎮", name: "놀이 문화", note: "그해의 놀이터", items: [
+      { t: "롤러스케이트장", tag: "18화", f: [
+        ["ok", "1972년 대구에 국내 첫 롤러장. 80년대 전성기에는 서울 100여 곳·전국 1,000여 곳이었다."],
+        ["ok", "정부가 ‘청소년 탈선 조장 유흥장’으로 분류했고 90년대 들어 쇠퇴. 90년대 말 인라인 유행이 잠시 부흥시켰다."],
+        ["mem", "1997년엔 ‘동네에 하나 남은’ 느낌이 정확. 유진은 “요즘 누가 롤러장 가?” 하면서도 데이트엔 간다."],
+        ["no", "“2시간 성인 1만 원”은 2017년 값 — 1997년 요금으로 쓰지 않는다. ‘동전 몇 개’로 처리."]
+      ], scene: "국수 먹고 2차로 롤러장. DJ 박스에 신청곡 메모, 뒤로 타는 오빠들, 엉덩방아가 웃음 포인트." },
+      { t: "아이스링크", tag: "46화", f: [
+        ["mem", "롯데월드 아이스링크 같은 실내 링크가 90년대 겨울 데이트 코스였다."],
+        ["warn", "‘데이트 필수’로 단정하지는 않는다 — 자료마다 온도가 다르다."]
+      ], scene: "46화 겨울 씬 — 손을 잡아 주는 척하다 같이 넘어진다." },
+      { t: "프리클라 (스티커사진)", tag: "21화", f: [
+        ["ok", "1995-07-25 일본 발매. 1997년 6월 누적 2만 2천 대, 그해 수십 개 사가 뛰어들어 시장 1,000억 원대."],
+        ["ok", "한 번 300~500엔 상당. 커튼을 치고 3-2-1, 4컷(기계에 따라 16컷)."],
+        ["mem", "부스 앞 줄, 인화지를 노트에 붙이는 ‘프리帳’ 문화."]
+      ], scene: "21화 메인. 4컷 중 3컷은 웃고 1컷은 굳은 표정 — 그 1컷이 복선. 좁은 커튼 안에서 어깨가 닿는다." },
+      { t: "오락실 — 철권3까지", tag: "22화", f: [
+        ["ok", "80~90년대 전성. 스트리트파이터(1991~92) 이후 격투게임 전성, 철권(1994)~철권3(1997)."],
+        ["ok", "게임비 50~100원→100원. 동전 교환기, 조이스틱 소리, 뒤에 서는 구경꾼(갤러리)."],
+        ["no", "DDR·펌프 잇 업·EZ2DJ는 1999년 이후 — 1997년 화면에 넣으면 안 된다."]
+      ], scene: "22화. 내기는 돈이 아니라 ‘빵’이나 ‘축제 무대 순서’. 태오가 대신 조이스틱을 잡고 “다음엔, 말로 해.”" },
+      { t: "노래방", tag: "24·36화", f: [
+        ["ok", "1991년 4월 부산 동아대 앞 오락실에서 시작(곡당 300원). 1991년 말 부산 200여 곳, 이듬해 등록 1만 개."],
+        ["ok", "1993년 청소년 출입 제한 해제, 1996년 전국 3만 5천 개. 1996년 이후는 시간제가 일반화."],
+        ["no", "‘곡당 300원’은 1991년 시작 값 — 1997년 요금으로 말하지 않는다."]
+      ], scene: "24화 축제 후 2차, 36화 도현의 노래. 반주기 화면·번호 입력이 디테일. 요금은 숫자 대신 ‘동전 몇 개’로." },
+      { t: "만화방", tag: "35·47화", f: [
+        ["mem", "80~90년대 청소년 놀이터. 담배 연기, 라면, 빈 그릇. 2000년대에 쇠퇴."]
+      ], scene: "35화 진우의 아지트, 47화 야자 후의 숨구멍." },
+      { t: "즉석떡볶이 & 사리 순서", tag: "10·28화", f: [
+        ["ok", "밀떡, 달짝지근하고 맵지 않다. 사리는 라면·쫄면·계란. 곁들임은 군만두·볶음밥·단무지·탄산수에 레몬."],
+        ["ok", "브라질에서 들여온 소프트아이스크림 기계 — 연유+우유 맛, 가운데 구멍 뚫린 모양. 단종 기계라 부품·수리가 없다(2017년 수리비 50만 원)."],
+        ["mem", "순서는 떡 먼저 → 어묵 → 라면 3분 → 쫄면 마지막 → 볶음밥은 국물 남길 때 → 마지막에 아이스크림."],
+        ["no", "3,000원은 2014~16년 값. 1997년 가격을 입에 올리지 않는다."]
+      ], scene: "10화 ‘사리 순서’ — 동네 규칙을 아는지가 서열이고, 그 서열이 기계 한 대로 뒤집힌다. 28화 기계가 멈추는 날이 감정 회수." },
+      { t: "독서실 · 도서관", tag: "14·47화", f: [
+        ["ok", "90년대 입시 문화의 핵심 공간 — 좌석표, 형광등, 칸막이."]
+      ], scene: "14화 텅 빈 학교, 47화 D-30. 칸막이 사이로 형광펜이 굴러 두 손 사이에서 멈춘다." }
+    ]},
+
+    { id: "fashion", no: "02", icon: "👗", name: "패션 & 날라리·학교 문화", note: "교복 개조와 뒷문 등교", items: [
+      { t: "교복 개조 — 무릎 위 15cm", tag: "29~31화", f: [
+        ["ok", "1997년 3월, 여중고생 사이 “미니스커트에 꼭 끼는 블라우스” 유행 (동아일보 1997-03-27)."],
+        ["ok", "정상 치마는 무릎 아래 5cm인데 무릎 위 15cm 이상으로 줄이는 학생도 많고, 블라우스는 한두 치수 작은 것을 산다. 교복사 주인 “짧게 수선해 달라는 학생이 부쩍 늘었다”."],
+        ["ok", "허리 부분을 말아 스커트를 올려 입는 눈속임 — 교사도 “잡아내기 쉽지 않다”고 말했다."]
+      ], scene: "4화·31화. 규정이 있어도 못 잡는 구조라, 세라는 ‘규정 준수’로 이긴다. 유진의 말아 올린 허리를 주임이 본다." },
+      { t: "강남 힙합 · 강북 복고", tag: "유진·태오", f: [
+        ["ok", "1997년 5월, 강남은 힙합(똥싼 바지·허리 36인치·긴 벨트·박스티·체크남방·큰 신발), 강북은 복고(나팔바지·무릎 스커트·꽃무늬 티·폭탄 머리) (동아일보 1997-05-13)."],
+        ["ok", "“압구정동에서 복고 입으면 돌 맞아요” — 당시 학생의 실제 말."],
+        ["mem", "방배동은 강남권이므로 유진은 힙합 쪽, 세라는 어느 쪽도 아니다."]
+      ], scene: "태오의 바지 한 컷, 세라의 긴 치마 대비. 유행을 따라가는 사람과 아닌 사람이 한 화면에." },
+      { t: "뒷문 등교 · “안 걸리면 돼요”", tag: "31화", f: [
+        ["ok", "MBC 뉴스 1997-05-25 실제 학생 발언 — “혼나죠, 학교에서는” / “아침에 빨리 가거나 뒷문으로 들어가거나” / “안 걸리면 돼요”."],
+        ["ok", "교육부가 헐렁한 바지·체형에 맞지 않는 신발·지나치게 긴 허리띠를 학생생활지도 단속 항목으로 발표해 반발이 있었다."]
+      ], scene: "유진의 대사로 그대로 쓸 수 있는, 출처 있는 실제 발언. 세라는 정문으로 걸어 들어온다." },
+      { t: "1997년 브랜드 — 잔스포츠·개스", tag: "2화", f: [
+        ["ok", "잔스포츠는 1997년 9월 이스트팩 열풍을 타고 국내 상륙 — 10월 말 배경과 정확히 겹친다. “그 가방 어디서 났어?”가 자연스러운 대사."],
+        ["ok", "이스트팩은 1995년부터 ‘거북이 가방’ 열풍, 이미 국민 책가방."],
+        ["ok", "개스는 97년엔 국산 진에 밀림 — 유진이 자랑하면 “그거 언니 때 옷”으로 받아칠 수 있다."],
+        ["ok", "1997년 인기 브랜드는 스톰(1위)·닉스·나이스클랍·보이런던·주크. 구두는 무크."]
+      ], scene: "2화 오빠들. 잔스포츠 하나가 ‘이 전학생은 뭐지’를 만든다. 로고는 최소 노출." },
+      { t: "두발 3cm", tag: "4화", f: [
+        ["mem", "3cm 규정, 월 1회 두발검사, 학생주임이 바리캉으로 교실에서 즉석 삭발."],
+        ["ok", "1997년 하이텔·나우누리 고등학생 모임이 두발·야자·교복 반대 서명운동(1천여 명)을 벌였다."]
+      ], scene: "4화. 밀고가 자기 머리로 돌아온다. 바리캉 소리를 먼저, 화면은 떨어지는 머리카락 한 컷." },
+      { t: "날라리 디테일 12가지", tag: "유진 일당", f: [
+        ["mem", "허리 말아 올린 치마 / 재킷 어깨 뽕 제거 / 바지통 38인치 / 신발 두 치수 크게 / 벨트 길게 늘어뜨림 / 무스로 세운 앞머리 / 딸기 립글로스 / 은색 귀걸이 / 삐비를 허리춤에 / 노트 표지 스티커 / 교무실 앞에서는 치마 편다 / 뒷문 등교."],
+        ["no", "‘얼짱’은 2000년대 유행어. 1997년 대사는 짱·간판·퀸카·킹카·날라리까지만."]
+      ], scene: "한 화에 1~2개만. 다 붙이면 코스프레가 되고, 하나만 정확하면 그해가 된다." }
+    ]},
+
+    { id: "music", no: "03", icon: "🎵", name: "유행했던 노래", note: "워크맨 선곡 리스트", items: [
+      { t: "H.O.T. 〈행복〉", tag: "1·9화", f: [
+        ["ok", "1997-07-05 2집 수록, 가요톱10 1997년 1위."]
+      ], scene: "1화 교실 소음 위에 아주 작게, 9화 단체 떼창. 실제 음원 대신 분위기만 닮은 오리지널." },
+      { t: "젝스키스 〈학원별곡〉·〈폼생폼사〉", tag: "23·24화", f: [
+        ["ok", "1997년 1집(4~5월), 11월 2집."]
+      ], scene: "축제 장기자랑 반주. 마이크 하울링 뒤 전교 떼창으로 무대를 살린다." },
+      { t: "지누션 〈말해줘〉", tag: "유진 등장", f: [
+        ["ok", "1997-03-01 1집, 1997년 3위."]
+      ], scene: "유진의 등장 BGM — 힙합·이어폰·큰 신발. 인물 소개를 노래가 대신한다." },
+      { t: "S.E.S. 〈I’m Your Girl〉", tag: "11/3 이후", f: [
+        ["ok", "1997-11-01 발매."],
+        ["no", "11월 3일 이전 화에서는 쓰지 않는다. 3화 날짜가 10.31~11.2면 사용 불가."]
+      ], scene: "라디오에 막 나온 곡 — “이 노래 뭐야?” 한 줄로 1997년 11월이 증명된다." },
+      { t: "터보 〈Goodbye Yesterday〉·〈Twist King〉", tag: "2·28화", f: [
+        ["ok", "1997년 2위·9위."]
+      ], scene: "분식집과 오토바이 질주. 도현의 오토바이 씬에 리듬을 준다." },
+      { t: "엄정화 〈배반의 장미〉", tag: "유진", f: [
+        ["ok", "1997년 4위."]
+      ], scene: "유진의 ‘어른스러움’ 과시. 세라는 그 노래를 모른다." },
+      { t: "워크맨과 테이프의 물리", tag: "3·37화", f: [
+        ["ok", "1997년 라인업은 WM-EX7(기념·고급기), WM-EX652/658 등. 금장은 판매용이 아닌 특별판 소량 — “아버지가 외국에서” 같은 설정으로만."],
+        ["ok", "C-60(양면 60분) 기준. 정품 4~5천 원, 노점 복제 1천 원. 녹음탭을 꺾으면 덮어쓰기 방지, 테이프로 막으면 다시 녹음."],
+        ["mem", "늘어진 테이프를 연필·볼펜으로 감아 되돌린다. 배터리를 아끼려 되감기 대신 그냥 쓰기도."]
+      ], scene: "3화 반전의 물리 법칙 — “이 테이프, A면 30분에서 끊쳐 있어요.” 37화 태오가 워크맨을 고쳐 준다." },
+      { t: "음악 저작권 규칙", tag: "전 화", f: [
+        ["ok", "실제 곡·CM송은 Content ID 대상 — 틀거나 부르지 않고 입모양+자막, 또는 자체 멜로디."],
+        ["ok", "축제·라디오 씬용 오리지널 트랙 2종을 미리 만들어 두면 50화를 커버할 수 있다."]
+      ], scene: "곡명은 대사로만. 들리는 소리는 분위기만 닮은 오리지널." }
+    ]},
+
+    { id: "cf", no: "04", icon: "🎬", name: "영화 · CF · 명대사", note: "그해의 화면과 대사", items: [
+      { t: "가나초콜릿 「얼굴 묻기」", tag: "12화", f: [
+        ["ok", "1990년 CF, 모델 이미연(롯데 공식 연혁·중앙일보·매경). 1986 채시라 → 1990 이미연 → 1992 음정희 → 1995 이본."],
+        ["ok", "15초. 트렌치코트 자켓에 얼굴을 묻었다 내밀며 수줍게 초콜릿을 든다. 남성 얼굴은 거의 안 나온다(시청자 대입 장치)."],
+        ["warn", "‘귀에 머리카락 넘기기’는 문서로 확인되지 않은 기억 혼합 — 얼굴 묻기 하나만 정확히."],
+        ["ok", "CM송 “난 사랑해요 이 세상 슬픔까지도…”는 작곡가 양진석이 대1 때 응모해 당선. → 부르지 않는다."],
+        ["no", "1988년으로 표기하는 것은 ‘응팔’ 여파의 오기. 화면에 연도를 박지 않는다. 1997년 모델은 이본."]
+      ], scene: "12화 교문 앞. 은박지+인쇄 종이 포장이라 손톱·볼펜으로 글씨를 새길 수 있다 → ‘은박지에 눌러 쓴 486’." },
+      { t: "레쓰비 「저 이번에 내려요」", tag: "20화", f: [
+        ["ok", "1997년 전지현(17세)·류시원 CF, 1998년 2편."]
+      ], scene: "버스, 이어폰 한쪽씩. 태오가 세라보다 한 정류장 먼저 내리고, 창밖에 서서 버스를 본다 — 오마주의 역방향." },
+      { t: "《행복은 성적순이 아니잖아요》", tag: "11화", f: [
+        ["ok", "1989-07-29 개봉, 103분, 강우석 감독(두 번째 작품), 이미연·김보성·김민종. 음악 김창완. 서울 15만 5천 관객."],
+        ["ok", "전교 6등 은주가 7등으로 떨어진 뒤 옥상 투신. 유서 마지막 줄 “행복은 결코 성적순이 아니잖아요.” 여고생 유서 실화와 고교생 설문이 바탕."],
+        ["ok", "한국영상자료원 ‘한국 영화 명대사 100선’ 등재. 청춘영화의 얼굴을 한 사회고발물."],
+        ["mem", "1997년 고1·고2는 개봉 때 4~5살 — 비디오테이프 대여로 봤다. “비디오로 봤어”가 정확한 표현."],
+        ["no", "자살을 화면으로 묘사하지 않는다. 대사·게시판까지만."]
+      ], scene: "11화. 아는 사람은 등골이 서늘하고 모르는 사람은 검색하게 되는 대사 — “그거… 유서에 쓴 말인데요.”" },
+      { t: "《별은 내 가슴에》", tag: "36·49화", f: [
+        ["ok", "MBC 1997.3.10~4.29, 16부작, 최진실·안재욱·차인표·전도연. 평균 40.2%, 최고 49.3%."],
+        ["ok", "방영 중 시청자 요구로 결말이 바뀐 드라마 — 49화 ‘선택’ 구조의 근거. “1997년에도 시청자가 결말을 바꿨다”는 메타 농담이 된다."]
+      ], scene: "36화 라디오 부스 고백의 구도. 실제 곡·CM송은 쓰지 않는다." },
+      { t: "《스타트》", tag: "1화", f: [
+        ["ok", "KBS2 1996.10.15~1997.10.7, 49부작. 연희고 농구부·치어리딩, 교복 자율화 세대 설정."]
+      ], scene: "1화 시점(10.30)에 막 종영 → 교실 뒤편 대화 “어제 스타트 봤어?” 방금 끝난 드라마가 시대를 표시한다." },
+      { t: "빼빼로데이", tag: "13화", f: [
+        ["ok", "빼빼로는 1983년 출시. 1996-11-13 연합뉴스 첫 보도, 1997년 롯데가 처음 무료 증정에 나섰다."],
+        ["mem", "1993년 부산 여중 시작설."]
+      ], scene: "13화. ‘1997년에 롯데가 처음 나섰다’가 드라마의 시간과 정확히 겹친다 — 우리 학교에 상륙한 날." },
+      { t: "90년대 남녀 설렘 대사", tag: "설렘 화", f: [
+        ["mem", "우산 — “비 안 맞는 쪽이 하나면 되죠.” / 이어폰 — “이 노래 알아요?” “몰라요. 근데 좋아요.”"],
+        ["mem", "공중전화 줄 — “50원인데요.” “다음에 갚아요.” / 사물함 쪽지 — “오늘 4시, 은행나무.” (서명 없음)"],
+        ["mem", "교복 단추 — “안 자르면, 못 주는데.” “그럼, 안 주는 걸로.” / 졸업식 꽃다발과 두 번째 단추."],
+        ["mem", "한 에피소드 = 한 소품 + 한 손 + 한 번의 침묵. 대사는 2줄 이내."]
+      ], scene: "설렘 화 오프닝·엔딩 3초 컷으로 그대로 쓸 수 있는 그림들. 말보다 손이 먼저 움직인다." },
+      { t: "1997년 CF 유행어", tag: "교실 1컷", f: [
+        ["ok", "밀키스 1989년 출시·주윤발 “사랑해요 밀키스”(실제로는 ‘쌀랑해요’로 들림). 델몬트 “따봉”(1989)은 전국 유행어."],
+        ["ok", "깜찍이 소다 1997년 해태음료 출시 — 그해 신제품이라 매점 씬에 딱 맞는다."],
+        ["ok", "1997년 실제 껌 CF — 월드껌 「승리를 부르는 껌」, 이빨빠진드라큘라 「학교편」, 자일리톨F껌 「치아를 사랑하세요」, 롯데껌 「향기롭게 웃어요」 (KOBAC 1997)."]
+      ], scene: "교실 책상 위 껌 종이 한 컷으로 시대가 증명된다. 유행어는 한 화에 한 번만." }
+    ]},
+
+    { id: "bangbae", no: "05", icon: "📍", name: "방배동 & 실사 로케", note: "미소의집과 서문여고", items: [
+      { t: "미소의집 (서문여고 앞)", tag: "모티브", f: [
+        ["ok", "서울 서초구 동광로12가길 28(방배4동 1458). 서문여중·서문여고와 같은 골목권, 교문에서 도보 9분·600m."],
+        ["ok", "간판에 ‘효리 단골집’이 붙어 있었다. 2022년 무렵 이후 폐점."],
+        ["ok", "JTBC 잘먹겠습니다(2016) — 양정원 “이효리씨가 자주 갔다는 곳”, 이원일 “남자 고등학생 사이에서 서문여고 앞 이 떡볶이집이 유명했어요”."],
+        ["mem", "서문여고 동문(이효리와 동기) 증언 — 미소의집 아들이 초등 동창, 브라질 아이스크림을 국물 흘리며 먹었다."],
+        ["warn", "이효리 본인이 ‘미소의집’을 직접 언급한 기록은 찾지 못했다."],
+        ["no", "캐논은 이미 ‘할머니 떡볶이집’ — 이름은 쓰지 않고 소품·동선·대사만 가져온다. 할머니는 계산대, 무뚝뚝한 아들은 홀로 나누면 두 캐릭터가 다 산다."]
+      ], scene: "5월 2일 축제, 그 집 앞. 브라질 아이스크림 기계 소리가 캐릭터다 — 28화에서 기계가 멈추면 동네의 끝이 된다." },
+      { t: "반포 ‘미소의집’ — 동명이점", tag: "함정", f: [
+        ["ok", "반포동 ‘미소의집’(신반포로 27-6, 한신종합상가 지하 2층, 1981년 개업)은 지금도 영업 중. 세화여고·세화고 앞 라인, 성시경 단골집으로 유명."],
+        ["warn", "방배점과 같은 집안·브랜드인지는 확인되지 않는다. 두 집 모두 ‘브라질 아이스크림 기계’ 이야기가 있어 혼동하기 쉽다."]
+      ], scene: "방배와 반포를 섞으면 동문이 바로 안다. ‘같은 이름, 다른 동네’로 구분해 둔다." },
+      { t: "학교 지리 — 서문은 방배, 세화는 반포", tag: "동선", f: [
+        ["ok", "서문여고는 서초구 동광로12길 84(방배4동 1514), 1973년 개교. 서문여중은 담장 이웃."],
+        ["ok", "세화여고는 신반포로 56-7(반포동), 1978년 개교 — 같은 서초구지만 생활권이 다르다."],
+        ["no", "은광여고는 강남 도곡동. ‘서문여고 옆 학교’로 쓰면 틀린다."],
+        ["ok", "서문여고 동선 — 이수역(4호선) 도보 10분·700m, 마을버스 서초13·14(정류장 이름이 ‘서문여고’). 1997년 이수역은 4호선만(7호선은 2000년 개통)."]
+      ], scene: "두 학교를 라이벌로 쓰려면 ‘같은 구, 다른 동네’ 구도가 정확하다. 세라의 전학 전 학교를 반포로 두면 한 줄로 서열이 생긴다." },
+      { t: "1997년 서문여고 · 그 선배", tag: "익명 처리", f: [
+        ["ok", "이효리는 1979-02-19생, 1997년 서문여고 3학년. 고2 때 전학, 재학 중 기획사 명함을 자주 받았다. 담임 증언 “야단치려 하면 애교로 넘어가 못 혼냈다”."],
+        ["ok", "성시경(세화고)이 이효리를 보려고 버스 정류장에서 기다렸다는 일화(본인 증언). 이미연은 세화여고 1990년 졸업, ‘반포미녀’."],
+        ["no", "실명·실제 일화를 그대로 옮기면 명예·초상 문제. ‘선배’로만 익명 처리하고 제목·자막에도 실명 금지."]
+      ], scene: "‘방배동 퀸카’ 유진의 원형은 1997년 그 학교에 실제로 있던 ‘그 선배’다. 이름을 빼는 순간 인물이 아니라 시대가 된다." },
+      { t: "하굣길 동선 소품", tag: "3·12화", f: [
+        ["mem", "교문 앞 모퉁이의 길쭉한 작은 서점 — 참고서 핑계로 돈을 타서 헌책을 사고 떡볶이를 먹었다. 시집을 많이 샀다."],
+        ["warn", "교문 앞 햄버거집에 정우성이 알바했다는 얘기 — 이름이 ‘인디언’과 ‘맥시칸’ 두 갈래(카더라)."],
+        ["mem", "모던하우스 — 지하 카페형 떡볶이집. DJ가 있고 ‘짜장떡볶이’가 충격이었다는 증언."],
+        ["ok", "방배 카페골목(중앙로)은 1978년 ‘장미의 숲’에서 시작, 80년대 전성기, 90년대 쇠락 → 아귀찜 골목. 문구점 ‘팬시뱅크’는 24시간 영업하던 시절이 있다."]
+      ], scene: "극중 상점 이름은 전부 가공(‘은행나무 문방구’ 등)으로 바꾸고 동선만 재현하는 것이 안전하다. 5화 ‘헌 시집’ 씬." },
+      { t: "1997년 방배동의 온도", tag: "시간", f: [
+        ["ok", "1997년 삐비 가입자 1,500만 명 전성기. 쉬는 시간 공중전화 앞 장사진, 여중 한 반 20명 중 3분의 1 이상이 삐비."],
+        ["ok", "수능(1998학년도) 1997-11-19(수), IMF 구제금융 신청 11-21, 대선 12-18."]
+      ], scene: "1화 시점이 10.30이면 수능 D-20 — ‘성적’ 담론이 최고조인 3주라 《행복은…》 오마주가 가장 세게 꽂힌다." }
+    ]},
+
+    { id: "school", no: "06", icon: "🏫", name: "학교 & 통신", note: "삐삐와 공중전화의 시대", items: [
+      { t: "삐삐 암호표", tag: "1·8·9화", f: [
+        ["ok", "486=사랑해(‘사랑해’ 글자 획수설), 8282=빨리빨리, 1004=천사, 1010235=열렬히 사모, 7942=친구사이, 505=SOS."],
+        ["ok", "1997년 삐비 가입자 1,500만 명. 여중 한 반 20명 중 1/3 이상."],
+        ["no", "486을 ‘컴퓨터’로만 설명하지 않는다 — 1997년엔 ‘사랑해’가 더 강한 의미(둘 다 가능)."]
+      ], scene: "액정 클로즈업 0.5초. 세라가 “486은 획수예요”라고 짚는 9화가 이 시리즈의 중심." },
+      { t: "공중전화", tag: "5·19·49화", f: [
+        ["ok", "1997년 9월 1일부터 1도수 50원(직전 40원), 시내 3분. 전화카드는 3,000·5,000·10,000원권."],
+        ["ok", "공중전화도 고유번호가 있어 발신번호가 표시된다 — 발신번호 역관광의 기술적 근거."]
+      ], scene: "“50원짜리 하나로 3분”. 49화는 1화의 역방향 — 세라가 처음 486을 보낸다." },
+      { t: "PC통신", tag: "9화", f: [
+        ["ok", "하이텔·천리안·나우누리. 인사는 ‘방가방가/하이루’, ‘즐’, ‘당근이지’. 14.4k 모뎀 접속음."]
+      ], scene: "9화 루머 화 — 글쓴이 ID yujin486. 세라의 답글 “486은 획수예요.”" },
+      { t: "하루 시간표", tag: "26·38·47화", f: [
+        ["ok", "오전 7시 등교, 야자 밤 10~11시. 하루 보충 2시간 + 자율 3~4시간."],
+        ["ok", "IMF 직후 12월부터 난방비 부족으로 난로 없는 수업, 급식 축소, 도시락 못 싸오는 학생 증가."]
+      ], scene: "38화 고3 교실, 47화 D-30, 26화 난방 없는 교실 — 입김이 하얗다." },
+      { t: "수능 두 해", tag: "14·48화", f: [
+        ["ok", "1998학년도 수능 1997-11-19(수), 성적 통지 12-20."],
+        ["ok", "1999학년도 수능 1998-11-18(수), 08:40~17:30, 4교시 230문항, 6차 교육과정 첫 수능, 성적 통지 12-18."],
+        ["ok", "“작년보다 하루 빨라졌대”는 실제 사실이다."]
+      ], scene: "14화 텅 빈 교실(수능일), 48화 시험장 앞. 49화 책상엔 12월 18일 통지된 성적표." },
+      { t: "시대 사건 3개", tag: "S2·S3", f: [
+        ["ok", "IMF 구제금융 신청 1997-11-21, 합의 조인 12-3. 대선 12-18(김대중 당선 12-19 보도). 금 모으기 운동."],
+        ["ok", "1997-10-07 《스타트》 종영, 11-01 S.E.S. 〈I’m Your Girl〉 발매."]
+      ], scene: "IMF는 S2에서 TV 속보 1컷 + 교실 정적 2초로만 스치고, S3 26화에서 본격화." },
+      { t: "그때의 말", tag: "대사", f: [
+        ["ok", "킹카·퀸카(트럼프 카드), 짱(90년대 중후반), 날라리."],
+        ["no", "‘얼짱’은 2000년대, PC방 대중화는 1998 이후, 자일리톨껌 대중화는 2000년."]
+      ], scene: "세라가 모르는 말을 하나씩 배우는 것이 적응기의 웃음 포인트." }
+    ]},
+
+    { id: "ban", no: "07", icon: "⛔", name: "틀리기 쉬운 고증", note: "쓰기 전에 한 번 더", items: [
+      { t: "쓰면 바로 티나는 것", tag: "금지", f: [
+        ["no", "가나초콜릿 CF를 1988년으로 명시 — 공식 기록은 1990년."],
+        ["no", "1997년 가나 모델을 이미연으로 — 1995년부터 이본."],
+        ["no", "‘귀에 머리카락 넘기기’를 CF 실제 장면으로 단정."],
+        ["no", "즉석떡볶이 3,000원을 1997년 값으로 — 2014~16년 값."],
+        ["no", "이효리·이미연·이지연 실명을 대사·자막에."],
+        ["no", "미소의집·서문여고·세화여고 실명 노출 — 캐논은 은성여고·할머니 떡볶이집."],
+        ["no", "서문여고를 반포로, 세화여고를 방배로. 은광여고를 ‘서문여고 옆 학교’로."]
+      ], scene: "이 7줄이 50편 전체의 사고를 막는다. 자막에 연도·가격·실명을 쓰기 전에 여기로 돌아온다." },
+      { t: "시대에 없는 물건", tag: "금지", f: [
+        ["no", "DDR·펌프 잇 업·EZ2DJ — 1999년 이후. 오락실 씬은 철권3까지."],
+        ["no", "PC방 대중화는 1998 이후, 스마트폰·문자·카톡은 당연히 없다."],
+        ["no", "롤러장 ‘2시간 1만 원’(2017), 노래방 ‘곡당 300원’(1991 시작값)을 1997년 요금으로."]
+      ], scene: "오락실·롤러장·노래방은 요금을 숫자로 말하지 않고 ‘동전 몇 개’로 처리." },
+      { t: "폭력·자살·저작권의 선", tag: "원칙", f: [
+        ["no", "때리는 장면·흉기·자해 묘사 — 소리, 그림자, 결과(떨어진 지폐)로 대신."],
+        ["no", "자살 묘사 — 《행복은…》 오마주는 대사·게시판까지만."],
+        ["warn", "로고·상표는 최소 노출, 실제 광고 음악 금지. 가사 인용은 한 줄 이내."]
+      ], scene: "긴장은 증거·규정·소문·시간표로 만든다. 가해자의 완전 파멸 대신 공개 망신과 관계 정리." }
+    ]}
+  ];
+
+  var encyCards = document.getElementById("encyCards");
+  var encyChips = document.getElementById("encyChips");
+  var encySearch = document.getElementById("encySearch");
+  var encyEmpty = document.getElementById("encyEmpty");
+  var activeCat = "all";
+
+  function buildEncy(){
+    var total = 0;
+    var html = "";
+    ENCY.forEach(function(cat){
+      total += cat.items.length;
+      html += '<section class="cat" data-cat="' + cat.id + '" id="cat-' + cat.id + '">';
+      html += '<header class="cat-head"><span class="cat-no">' + cat.no + '</span><h3>' + cat.icon + ' ' + cat.name + '</h3><span class="cat-count">' + cat.items.length + '장</span></header>';
+      cat.items.forEach(function(it){
+        html += '<details class="entry"><summary><span class="entry-title">' + it.t + '</span>' + (it.tag ? '<span class="entry-tag">' + it.tag + '</span>' : '') + '<span class="entry-plus" aria-hidden="true">+</span></summary><div class="entry-body"><ul class="facts">';
+        it.f.forEach(function(f){
+          html += '<li><span class="badge ' + f[0] + '">' + BADGE[f[0]] + '</span><span>' + f[1] + '</span></li>';
+        });
+        html += '</ul>';
+        if (it.scene) html += '<p class="scene"><b>씬에 쓰기</b>' + it.scene + '</p>';
+        html += '</div></details>';
+      });
+      html += '</section>';
+    });
+    encyCards.innerHTML = html;
+
+    var chips = '<button class="fchip is-on" type="button" data-cat="all" aria-pressed="true">전체 <b>' + total + '</b></button>';
+    ENCY.forEach(function(cat){
+      chips += '<button class="fchip" type="button" data-cat="' + cat.id + '" aria-pressed="false">' + cat.icon + ' ' + cat.name + ' <b>' + cat.items.length + '</b></button>';
+    });
+    encyChips.innerHTML = chips;
+  }
+
+  function applyEncy(){
+    var q = (encySearch.value || "").trim().toLowerCase();
+    var sections = encyCards.querySelectorAll(".cat");
+    var shown = 0;
+    for (var i=0;i<sections.length;i++){
+      var sec = sections[i];
+      var catOk = (activeCat === "all" || sec.getAttribute("data-cat") === activeCat);
+      var entries = sec.querySelectorAll(".entry");
+      var vis = 0;
+      for (var j=0;j<entries.length;j++){
+        var en = entries[j];
+        var hit = !q || en.textContent.toLowerCase().indexOf(q) >= 0;
+        en.hidden = !(catOk && hit);
+        if (!en.hidden){ vis++; if (q) en.open = true; }
+        else if (q) en.open = false;
+      }
+      sec.hidden = (vis === 0);
+      shown += vis;
+    }
+    encyEmpty.hidden = (shown !== 0);
+  }
+
+  encyChips.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".fchip") : null;
+    if (!b) return;
+    activeCat = b.getAttribute("data-cat");
+    var chips = encyChips.querySelectorAll(".fchip");
+    for (var i=0;i<chips.length;i++){
+      var on = chips[i] === b;
+      chips[i].classList.toggle("is-on", on);
+      chips[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    applyEncy();
+  });
+
+  var searchTimer = null;
+  encySearch.addEventListener("input", function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyEncy, 120);
+  });
+
+  buildEncy();
+
+  /* ---------------- 50편 로드맵 데이터 ---------------- */
+  var SEASONS = [
+    { s: 1, label: "S1 적응기", range: "1~12화 · 1997.10.30~11.10" },
+    { s: 2, label: "S2 설렘", range: "13~25화 · 1997.11.11~12.31" },
+    { s: 3, label: "S3 IMF·갈등", range: "26~38화 · 1998.1~7" },
+    { s: 4, label: "S4 정체·결말", range: "39~50화 · 1998.8~1999.2" }
+  ];
+
+  /* [화, 시즌, 날짜, 제목, 3초 훅, 소품/CF, 핵심 포인트, 별표] */
+  var EPS = [
+    [1,1,"10.30 목","우유 테러","교실 문이 열리고 우유팩이 바닥에서 터진다. 흰 물결이 낡은 구두까지 번진다.","급식 우유팩 · 캠코더 UI ●REC 1997.10.30 · 지각생 명단","유진의 첫 인사가 우유. 세라는 닦지 않고 한 발 물러나 걷는다(품위). 별명 빵떡, 액정 486.",""],
+    [2,1,"10.31 금","오빠들","분식집 앞, 오토바이 브레이크가 끼이익. 어디선가 “빵떡!” 부르는 소리.","잔스포츠 백팩(1997.9 상륙) · 소니 워크맨 · 위생장갑·목장갑","오빠 3인방이 각자 방식으로 챙긴다. “제 뒤에 서지 마세요.” 유진이 가방에 워크맨을 밀어 넣는다.",""],
+    [3,1,"11.1 토","A면에 남은 목소리","교무실 카세트 데크에 테이프를 넣는 손. 딸깍 — 테이프 도는 소리 3초.","C-60 테이프 · 녹음탭 · A면 30분 · 교내 방송 · S.E.S. 〈I’m Your Girl〉","스피커에서 유진 자신의 짝사랑 사연. “A면 30분에서 끊쳐 있어요.” “사연, 좋았어요.”","★ 사연"],
+    [4,1,"11.3 월","3cm","바리캉 찌직. 화면엔 머리카락 한 줌이 떨어진다.","두발 3cm · 월 1회 두발검사 · 바리캉 · 머리핀","밀고가 자기 머리로. 태오가 말없이 핀을 꽂고 지나간다 — 손 캐릭터 반복.",""],
+    [5,1,"11.4 화","A면과 B면","라디오 DJ 멘트가 끊기고 “…은성여고 앞”만 남는다.","라디오 사연 · 공중전화 50원(1997.9.1~) · 3천원 전화카드","목소리를 태오로 오인(실은 도현). 도현이 준 영수증에 찍힌 486.",""],
+    [6,1,"11.5 수","안경","안경알이 지직 깨지고 화면이 흐려진다. 소리만 남는다.","뿔테안경 · 시력검사표 · 교실 형광등","유진이 처음 세라의 맨얼굴을 본다(관객은 못 봄). “…뭐야, 얘.” — 2층 단서.",""],
+    [7,1,"11.6 목","8282","시험 중 반 전체 삐비가 동시에 울린다. 30개의 액정이 한꺼번에.","삐비 커닝 · OMR 답안지 · 감독의 시계","답을 보낸 척하다 틀린 답을 보내 유진만 틀린다. “빨리 와야 할걸.”",""],
+    [8,1,"11.7 금","486","정비소, 기름 묻은 목장갑이 워크맨을 집어 든다. 라디오에서 호출음.","정비소 · 공구함 · 목장갑 · 삐비 1,500만","486의 주인이 태오. “왜요?”에 대답이 없다. 손등 화상 흉터 0.5초.","★ 회수"],
+    [9,1,"11.8 토","통신","모뎀 접속음 삐이이이— 화면이 파랗게 뜬다.","하이텔·천리안·나우누리 · ‘방가방가’ · 14.4k 모뎀","루머 글쓴이 ID yujin486. 세라의 답글 “486은 획수예요.”",""],
+    [10,1,"11.9 일","사리 순서","라면 사리를 국물에 전부 부어 넣는 손. 옆에서 “야!”","즉석떡볶이 · 군만두 · 볶음밥 · 단무지 · 브라질 아이스크림 기계","동네 규칙을 아는지가 서열. 할머니가 세라에게 먼저 뽑아 준다. “부품이 없어서…”",""],
+    [11,1,"11.10 월","7등","게시판의 성적표가 뒤집히며 7이 크게 보인다.","《행복은 성적순이 아니잖아요》 비디오 · 성적표 · 은박지 486","진우 1등→7등. “그거… 유서에 쓴 말인데요.” 반 정적. 은박지엔 486.",""],
+    [12,1,"11.10 밤","얼굴 묻기","교문 앞, 유진이 옆 친구 코트 깃에 얼굴을 묻는다. 남고생들 환호.","가나초콜릿 얼굴 묻기(1990 CF) · 교문 앞 30m 대기 구역","초콜릿을 내밀지만 태오는 세라 쪽을 본다. 남은 초콜릿. “내일은 빼빼로데이.”",""],
+
+    [13,2,"11.11 화","11월 11일","책상 위 빼빼로 탑이 무너진다. 우수수.","빼빼로데이(1997 롯데 첫 증정) · 손글씨 이름표","세라는 받은 것을 다 나눠 주고 하나만 남긴다. 뚜껑 안쪽에 볼펜으로 눌린 486.",""],
+    [14,2,"11.19 수","텅 빈 학교","창밖으로 응원 나팔. 안을 보면 교실엔 둘뿐.","1998학년도 수능 · 4B 연필 · 시험장 앞 응원 · 텅 빈 급식실","태오가 세라의 발음을 듣고 “너… 어디서 왔어?” 1cm 접근. TV 속보 예고.",""],
+    [15,2,"11.22 토","경주행 버스","버스 맨 뒷자리, 창밖으로 손을 흔드는 사람들. 노래 떼창.","수학여행 · 사진관에서 빌린 카메라 · 교복 위 사복","진우가 계산한 좌석표를 유진이 바꾼다. 세라는 창가, 태오는 통로. 같은 방 배정.",""],
+    [16,2,"11.22 밤","여관방","소등 후 복도 발소리, 문고리가 드르칵 돌아간다.","여관 다인실 · 야외전축 고고타임 · 화투 · “불이야~” 장난","유진이 가방을 뒤진다(왕관 손수건). 세라가 잠든 척하다 손목을 잡는다. 복도 쪽지 486.",""],
+    [17,2,"11.23 일","토함산 일출","새벽 3시, 기상종이 울리고 어둠 속에서 수백 명이 일어난다.","토함산 일출 · 캠프파이어 · 장기자랑 · 축 경주 기념품","반주가 꺼지고 세라가 아카펠라. 전교가 따라 부른다. 불꽃이 꺼질 때 태오가 손을 잡는다(3초).",""],
+    [18,2,"11.25 화","현상","사진관 현상 봉투를 뜯는 손. 흐릿한 사진이 쏟아진다.","필름 카메라 · 현상·인화 · 사진첩 · 역광 실패 컷","사진 속 위치가 서열을 드러낸다 — 태오는 유진 옆이 아니라 세라 뒤에. 뒷면에 486.",""],
+    [19,2,"11.27 목","음성사서함","공중전화 부스, 번호를 누르는 손가락. 700.","삐비 음성사서함(700) · 비밀번호 공유 · 전화카드","목소리를 태오로 믿는다(실은 도현의 장난). 세라가 처음 남긴다 — “저… 누구세요?”",""],
+    [20,2,"12.1 월","저 이번에 내려요","버스가 서고, 여자가 일어나 나지막이 “저 이번에 내려요.”","레쓰비 CF(1997) · 이어폰 한쪽 · 버스 손잡이","같은 노래 30초. 태오가 한 정류장 먼저 내린다. 창밖에 서서 버스를 보는 태오.","★ 설렘"],
+    [21,2,"12.6 토","프리클라","커튼이 닫히고 기계가 3, 2, 1을 센다.","스티커사진(1997 최전성기 2만 2천 대) · 4컷 · 프리帳","3컷은 웃고 1컷은 굳은 표정. 좁은 커튼 안에서 어깨가 닿는다. 한 칸에 태오가 프레임 밖에서.","★ 설렘"],
+    [22,2,"12.8 월","철권","오락실 동전이 투입구로 짤랑. 캐릭터 선택 창.","철권3(1997) · 동전 교환기 · 갤러리 · 조이스틱","성재가 판을 건다. 내기는 돈이 아니라 축제 무대 순서. “다음엔, 말로 해.”",""],
+    [23,2,"12.15 월","축제 D-7","게시판의 순서표. 세라 이름이 없는데 무대 순서엔 있다.","현수막·풍선 · 젝스키스 〈학원별곡〉 · 마이크 하울링","유진의 ‘깜짝 무대’. 진우가 순서표를 찍어 둔다. 조명이 켜지고 세라가 피아노 앞에.",""],
+    [24,2,"12.19 금","무대","하울링. 스피커가 꺼지고 500명이 조용해진다.","축제 무대 · 전교 떼창 · 무대 뒤 케이블","유행가가 아니라 자기가 만든 곡. 박수로 박자를 맞춘다. 어둠 속에서 케이블을 잡은 태오.",""],
+    [25,2,"12.24 수","첫눈","교실 TV에 개표 방송 자막, 창밖에 첫눈이 내리기 시작한다.","1997-12-18 대선 개표 · 삐비 폭주 · 크리스마스 카드 · 첫눈","카드를 주려다 못 준다. 유진 “너, 뭐야?” 교문 앞 검은 세단, 운전기사가 문을 연다.","★ S2 피날레"],
+
+    [26,3,"1.12 월","난방 없는 교실","입김이 하얗게 나온다. 장갑 낀 손이 연필을 쥐고 필기한다.","IMF(11.21 신청·12.3 조인) · 난방비 · 라디오 뉴스 1컷","유진의 책상 위 도시락이 비어 있다. 세라가 말없이 반찬을 얹고 간다. 미워하는 얼굴이 아니다.",""],
+    [27,3,"1.19 월","아버지의 회사","교무실 문이 열리고 유진이 울면서 나온다. 복도 아이들이 눈을 피한다.","구조조정 · 금 모으기 · 신문 1면 · 교복 수선","세라는 위로하지 않는다(존중). 유진의 삐비에 486 — 처음으로 그 숫자를 오래 본다.",""],
+    [28,3,"1.26 월","알바","떡볶이집 유리문에 붙은 종이 — “홀 도와주실 분”. 세라가 앞치마를 두른다.","즉석떡볶이 · 단무지 · 브라질 아이스크림 기계 · 구인","유진이 계산대에 돈을 두고 간다(단무지 값). 기계가 멈추고, 두드리자 돌아간다.",""],
+    [29,3,"2.2 월","삥","화장실 칸에서 지폐를 꺼내는 떨리는 손. 문밖에 그림자가 길게.","일진회·금품 갈취(1997 기사) · 교문 앞 호출 · 단체 호출","세라는 싸우지 않는다 — 지폐를 받아 반환 대장에 적는다. 공중전화에서 112.",""],
+    [30,3,"2.9 월","화장실","담배 연기 사이로 문이 열리고 세라가 서 있다. 연기가 갈라진다.","화장실 아지트 · 꽁초 · 거울 · 허리춤 삐비","“여기, 선생님 오세요” 한마디. 유진이 따라 나와 안경을 벗긴다 — 얼굴이 다 보인다.",""],
+    [31,3,"2.16 월","교복 개조","허리를 말아 올리는 손. 그 순간 교무실 문이 열린다.","1997 교복 개조(무릎 위 15cm) · “안 걸리면 돼요”","세라의 치마는 규정 길이 그대로. 유진의 자리가 벌어진다. 세라가 뒤에서 여며 주고 지나간다.","★ 사이다"],
+    [32,3,"3.2 월","0점의 이유","시험지가 뒤집힌다. 이름만 있고 답이 없다. 감독이 다시 뒤집는다.","OMR · 4B 연필 · 백지 답안","정체를 숨기려 일부러 백지. 이번엔 영어 지문을 소리 내 읽는다 — 발음이 다르다. 태오가 손을 멈춘다.",""],
+    [33,3,"3.16 월","전교 1등","게시판에 ‘한세라’ 석차가 뜨고 복도가 술렁인다.","모의고사 전국 석차 · 교무실 전화","“0점이 어떻게.” “원래 잘했으면 왜 0점이야?” 교무실 전화 “...외국에서 전화 왔는데요.”",""],
+    [34,3,"4.6 월","오빠들의 균열","분식집 테이블, 셋이 마주 앉아 아무도 말하지 않는다. 컵만 놓인다.","오토바이·목장갑·동전 · 즉석떡볶이","“제 일에 오빠들 싸우지 마세요.” 그 말이 더 아프다. 밖에서 오토바이 시동이 안 걸린다.",""],
+    [35,3,"4.20 월","진우의 기록","공책이 넘어간다. 날짜·시간·장소가 빼곡하다.","분실물 대장 · 동전 정리 · 만화방 · 도서관 열람표","기록이 신고 자료가 될 수 있다. “그러면 유진이 끝이에요.” 마지막 줄에 ‘유진네 회사’.",""],
+    [36,3,"5.11 월","도현의 진심","라디오 부스, 도현이 마이크 앞에서 말을 잃는다. 치익 잡음만.","라디오 사연 · 《별은 내 가슴에》 콘서트 프러포즈 구도","“그럼 오빠는 계속 웃을게.” 오리지널 멜로디가 흐른다. 서브남주 정리.",""],
+    [37,3,"5.25 월","태오의 손","목장갑이 벗겨지고 손등의 화상 흉터가 보인다.","정비소 · 공구함 · 486 각인","“이거, 원래 주인 있어요.” 세라는 그 말을 오해한다. 공구함 안쪽에 486.",""],
+    [38,3,"7.20 월","3학년","교실 문에 3-3 반 번호가 붙는다. 새 참고서 더미.","고3 교실 · 야자 · 여름 보충수업","귀국 통보 — “이번 학기까지.” 복도에서 유진이 먼저 묻는다. “너, 이번 학기 끝나면 가는 거야?”","★ S3 피날레"],
+
+    [39,4,"8.10 월","국제전화","공중전화 부스에 동전이 떨어지는 소리, 이어서 낯선 영어.","국제전화 · 전화카드 · 부스 광고","세라가 영어로 짧게 말하고 끊는다. 태오는 아무것도 묻지 않는다. 카드 앞면에 왕관 무늬.",""],
+    [40,4,"8.24 월","검은 세단","교문 앞, 검은 세단의 뒷문이 열리고 운전기사가 서 있다.","교문 앞 세단 · 30m 대기 구역 · 여름방학 끝 등교","세라가 타지 않는다. 유진이 멀리서 본다 — 손목의 가느다란 금팔찌 1초.",""],
+    [41,4,"9.7 월","손수건","바람에 손수건이 날아가 태오의 발치에 떨어진다.","왕실 문양 손수건 · 교복 주머니","태오가 문양을 오래 본다. “어머니가 갖고 있던 거랑 똑같네요.” — 45화 직행.",""],
+    [42,4,"9.21 월","소문","칠판에 분필로 크게 ‘공주’. 지우지 않고 수업이 시작된다.","칠판 낙서 · 삐비 단체 호출 · PC통신 게시판","부정하지 않고 출처를 밝힌다 — “정다래가 어제 6시에 치킨집에서 말했어요.” 유진의 빨간 카드.","★ 사이다"],
+    [43,4,"9.28 월","유진의 사연","유진의 가방에서 카세트 테이프가 나온다. 라벨에 볼펜 자국.","3화 테이프 콜백 · 라디오 사연 · 이어폰","미움의 이유는 짝사랑과 두려움. 유진이 처음으로 운다. “네가… 진짜 공주면, 나는 뭐가 돼?”","★ 감정"],
+    [44,4,"10.17 토","공개","무대 조명이 켜지고 안경이 벗겨진다. 500명이 숨을 멈춘다.","왕관 브로치 · 《궁》·《꽃보다 남자》의 공개 구도","소문이 아니라 본인의 말로. “저, 여기서 1년만 다니려고 했어요.” 유진이 먼저 박수, 태오는 끄덕인다.","★ 공개"],
+    [45,4,"10.26 월","486의 진실","공구함 열쇠가 돌아가고 뚜껑이 열린다. 안쪽에 486 각인.","공구함 · 열쇠고리 · 편지 · 정비소","486은 사랑이 아니라 ‘네가 그 집 아이인지’ 확인하는 신호. “처음부터 알고 있었어요?” “네.” 편지 마지막 줄이 지워져 있다.","★ 회수"],
+    [46,4,"11.2 월","약속","두 사람 사이 1미터. 아무도 말하지 않고 낙엽만 떨어진다.","첫눈의 반복 · 워크맨 이어폰 한쪽 · 정류장","노래가 끝날 때까지 침묵. “가지 마.” — 486이 처음으로 ‘말’이 된다.",""],
+    [47,4,"11.9 월","D-30","책상 위 참고서 탑이 흔들린다. 창밖엔 낙엽.","야자 · 참고서 · 커피우유 · 만화방·독서실","유학과 시험 사이에서 흔들린다. 오빠 3인방의 각자 응원. 태오가 삐비에 486을 찍는다.",""],
+    [48,4,"11.18 수","11월 18일","시험장 앞, 4B 연필을 쥔 손이 떨린다.","1999학년도 수능(08:40~17:30, 230문항) · 6차 교육과정 첫 수능","“작년보다 하루 빨라졌대.” 이름을 쓰다 멈춘다. 밖에서 기다리던 태오가 헬멧을 건넨다.",""],
+    [49,4,"12.21 월","답","삐비 입력음. 세라의 손가락이 4, 8, 6을 누른다.","12월 18일 통지된 성적표 · 공중전화 · 1화의 역방향","처음으로 세라가 486을 보낸다. “이번엔, 제가 보냈어요.” — 1화와 완전 대칭.","★ 회수"],
+    [50,4,"2월","1999년 2월, 졸업","졸업식, 교복 두 번째 단추를 만지는 손. 꽃다발이 화면을 가른다.","졸업식 · 교복 단추 · 《질투》 원형 카메라 엔딩 · ●REC 1999.02","유진과의 작별은 인사. 마지막 1초에 삐비 486 — 발신자는 화면에 안 보인다. 결말 3안 분기.","★ 피날레"]
+  ];
+
+  var roadChips = document.getElementById("roadChips");
+  var roadList = document.getElementById("roadList");
+  var roadSeason = "all";
+
+  function buildRoadChips(){
+    var html = '<button class="fchip is-on" type="button" data-s="all" aria-pressed="true">전체 <b>50</b></button>';
+    SEASONS.forEach(function(sn){
+      var n = EPS.filter(function(e){ return e[1] === sn.s; }).length;
+      html += '<button class="fchip" type="button" data-s="' + sn.s + '" aria-pressed="false">' + sn.label + ' <b>' + n + '</b></button>';
+    });
+    roadChips.innerHTML = html;
+  }
+
+  function renderRoad(){
+    var html = "";
+    SEASONS.forEach(function(sn){
+      if (roadSeason !== "all" && String(sn.s) !== String(roadSeason)) return;
+      html += '<div class="season-head"><span class="sdot" style="background:' + (sn.s === 1 ? '#bf4530' : sn.s === 2 ? '#d8a63c' : sn.s === 3 ? '#2c6b67' : '#4a5471') + '"></span><h3>' + sn.label + '</h3><span class="sline"></span><span class="srange">' + sn.range + '</span></div>';
+      EPS.forEach(function(e){
+        if (e[1] !== sn.s) return;
+        html += '<article class="epcard' + (e[7] ? ' star' : '') + '" data-s="' + e[1] + '">';
+        html += '<div class="ep-top"><span class="ep-no">EP ' + (e[0] < 10 ? '0' + e[0] : e[0]) + '</span><h4 class="ep-title">' + e[3] + '</h4>' + (e[7] ? '<span class="ep-star">' + e[7] + '</span>' : '') + '<span class="ep-date">' + e[2] + '</span></div>';
+        html += '<dl>';
+        html += '<div class="ep-row"><dt>3초 훅</dt><dd>' + e[4] + '</dd></div>';
+        html += '<div class="ep-row"><dt>소품</dt><dd>' + e[5] + '</dd></div>';
+        html += '<div class="ep-row dim"><dt>포인트</dt><dd>' + e[6] + '</dd></div>';
+        html += '</dl></article>';
+      });
+    });
+    roadList.innerHTML = html;
+  }
+
+  roadChips.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".fchip") : null;
+    if (!b) return;
+    roadSeason = b.getAttribute("data-s");
+    var chips = roadChips.querySelectorAll(".fchip");
+    for (var i=0;i<chips.length;i++){
+      var on = chips[i] === b;
+      chips[i].classList.toggle("is-on", on);
+      chips[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    renderRoad();
+  });
+
+  buildRoadChips();
+  renderRoad();
+
+  var savedTab = null;
+  try { savedTab = sessionStorage.getItem("m1997:tab"); } catch(e){}
+  switchTab(savedTab || "map", true);
 
   /* ---------------- boot ---------------- */
   var book = document.getElementById("book");
