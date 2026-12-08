@@ -219,7 +219,7 @@
   }
   @media (prefers-color-scheme: dark){ .map-note{color:rgba(240,228,200,.6)} }
   .note-a{left:8%;top:35%;transform:rotate(-7deg);max-width:34%}
-  .note-b{right:5%;bottom:15%;transform:rotate(5deg);text-align:right;max-width:36%}
+  .note-b{left:56%;top:4%;transform:rotate(-6deg);text-align:left;max-width:32%}
   .note-c{left:8%;bottom:9%;transform:rotate(-4deg);max-width:30%;color:rgba(191,69,48,.8);font-size:12px}
   @media (max-width:359px){ .map-note{display:none} }
 
@@ -1791,6 +1791,18 @@
   .rlabel b{color:var(--ink);font-weight:700}
   .rlabel.main{background:var(--red);border-color:var(--red);color:#fff3e2;font-size:8.5px}
   .rlabel.main b{color:#fff}
+  .rgroup{stroke:var(--ink-soft);stroke-opacity:.34;stroke-width:1.2;stroke-dasharray:3 4;stroke-linecap:round;fill:none;transition:opacity .2s ease}
+  .relmap[data-focus] .rgroup{stroke-opacity:.1}
+  .rgroup-badge{
+    position:absolute;left:50%;top:94%;transform:translate(-50%,-50%);z-index:2;
+    display:inline-flex;align-items:baseline;gap:4px;padding:2px 9px;border-radius:999px;
+    background:var(--paper-2);border:1px dashed rgba(27,36,64,.3);
+    font-family:Galmuri11,monospace;font-size:7.5px;letter-spacing:.01em;color:var(--ink-soft);
+    box-shadow:0 1px 3px rgba(60,45,15,.1);white-space:nowrap;pointer-events:none;
+    transition:opacity .2s ease;
+  }
+  .rgroup-badge b{font-family:Hahmlet,serif;font-size:10px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .relmap[data-focus] .rgroup-badge{opacity:.45}
   .relmap[data-focus] .rlabel{opacity:.24}
   .relmap[data-focus] .rlabel.on{opacity:1}
 
@@ -1899,6 +1911,24 @@
   .char-kicker{font-family:Galmuri11,monospace;font-size:8px;letter-spacing:.12em;color:var(--red)}
   .charhead-txt h2{font-family:Hahmlet,serif;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:2px 0 3px}
   .char-role{font-size:11px;line-height:1.45;color:var(--ink-soft);letter-spacing:-.02em}
+  .notetabs-cap{font-family:Galmuri11,monospace;font-size:8px;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:5px}
+  .notetabs{display:flex;gap:4px;overflow-x:auto;padding:0 36px 9px 0;margin-bottom:9px;border-bottom:1px dashed var(--line);scrollbar-width:none}
+  .notetabs::-webkit-scrollbar{display:none}
+  .ntab{
+    flex:0 0 auto;font-size:10.5px;font-weight:700;letter-spacing:-.02em;
+    border:1px solid var(--line);background:var(--paper-2);color:var(--ink-soft);
+    border-radius:999px;padding:4px 10px;cursor:pointer;
+    transition:background .16s ease,color .16s ease,border-color .16s ease;
+  }
+  .ntab[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff5e7}
+  .ntab:focus-visible{outline:2px solid var(--red-2);outline-offset:2px}
+  .linknote{
+    display:inline-flex;align-items:center;gap:6px;margin-top:13px;
+    border:1px solid var(--red);background:rgba(191,69,48,.08);color:var(--red);
+    font-size:12px;font-weight:700;letter-spacing:-.02em;border-radius:999px;padding:7px 14px;cursor:pointer;
+  }
+  .linknote:hover{background:rgba(191,69,48,.15)}
+  .linknote:focus-visible{outline:2px solid var(--red-2);outline-offset:2px}
   @media (min-width:760px){
     .subrow{grid-template-columns:120px minmax(0,1fr);gap:12px}
     .subrow dd{max-width:70ch}
@@ -2020,7 +2050,7 @@
           </svg>
 
           <p class="map-note note-a">은행나무<br>아래…</p>
-          <p class="map-note note-b">이 길로 내려오면<br>미소의집</p>
+          <p class="map-note note-b">골목 끝,<br>세라의 대문</p>
           <p class="map-note note-c">12월 축제?</p>
 
           <!-- 01 교문 -->
@@ -2110,23 +2140,27 @@
             <span class="stamp" aria-hidden="true"></span>
           </button>
 
-          <!-- 05 유진의 노트 -->
-          <button class="spot" type="button" data-id="note" style="left:79%;top:19%" aria-label="유진의 비밀 노트 열기">
+          <!-- 05 세라의 집 -->
+          <button class="spot" type="button" data-id="serahome" style="left:79%;top:19%" aria-label="세라의 집 열기 — 골목 끝 대문">
             <span class="sticker">
               <svg class="ico" viewBox="0 0 64 64" fill="none" stroke="#1b2440" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="15" y="10" width="34" height="42" rx="3.5" fill="#f0e2c6" stroke-width="2.2"/>
-                <path d="M22 10v42" stroke-width="1.6" stroke-opacity=".55"/>
-                <path d="M27 20h16M27 26h13M27 32h16" stroke-width="1.4" stroke-opacity=".5"/>
-                <path d="M15 14h-3.5v34H15" stroke-width="1.8" fill="#d9c9a6" fill-opacity=".7"/>
-                <path d="M41 10V4.5l7 3.2-7 3.3" stroke="#bf4530" stroke-width="1.7" fill="#e08b76" fill-opacity=".8"/>
-                <rect x="27" y="38" width="11" height="9" rx="1.6" fill="#e8c774" stroke-width="1.7"/>
-                <path d="M29.5 38v-2.6c0-1.9 1.3-3.2 3-3.2s3 1.3 3 3.2V38" stroke-width="1.7"/>
-                <circle cx="32.5" cy="42" r="1.1" fill="#1b2440" stroke="none"/>
+                <circle cx="50" cy="17" r="11" fill="#f2d98c" fill-opacity=".28" stroke="none"/>
+                <path d="M50 13v9" stroke-width="1.9"/>
+                <path d="M46.6 13.4h6.8l-1.4 3.6h-4z" fill="#f7e6b6" stroke-width="1.9"/>
+                <path d="M50 22.4V54" stroke-width="2"/>
+                <path d="M47.4 54h5.2" stroke-width="2.2"/>
+                <rect x="11" y="21" width="32" height="33" rx="2.5" fill="#d5e3d2" stroke-width="2.2"/>
+                <path d="M18 23v29M25 23v29M32 23v29M39 23v29" stroke-width="1.5" stroke-opacity=".7"/>
+                <path d="M13 32h28M13 44h28" stroke-width="1.6" stroke-opacity=".8"/>
+                <path d="M22 33.5c0-3.2 1.6-5 3.7-5s3.7 1.8 3.7 5" stroke-width="1.6"/>
+                <path d="M21 34.4h11.6l1.4 9.6c.13.9-.55 1.7-1.46 1.7H21.06c-.91 0-1.6-.8-1.46-1.7z" fill="#2c3138" stroke="#1b2440" stroke-width="1.5"/>
+                <path d="M24.6 39.4h4.4" stroke="#e8e2d0" stroke-width="1.2"/>
+                <path d="M6 54h52" stroke-width="2.2"/>
               </svg>
               <span class="tape"></span>
             </span>
             <span class="ring"></span>
-            <span class="tag">유진의 노트</span>
+            <span class="tag">세라의 집</span>
             <span class="stamp" aria-hidden="true"></span>
           </button>
         </div>
@@ -2216,7 +2250,7 @@
       <div class="arch-head">
         <p class="arch-kicker">CHARACTERS · 1997 은성여고</p>
         <h2 class="arch-title">인물 · 관계도 <small>5명 · 이 수첩의 주인은 한세라</small></h2>
-        <p class="arch-desc">관계도 한가운데에 선 사람이 <b>한세라</b>다. 얼굴을 누르면 그 사람만의 <b>비밀노트</b>가 열리고, 아래 카드가 같이 켜진다. <b>486</b>의 정답과 정체는 스포일러 버튼 뒤에 가려 두었다.</p>
+        <p class="arch-desc">관계도 한가운데에 선 사람이 <b>한세라</b>다. 얼굴을 누르면 그 사람만의 <b>비밀노트</b>가 열리고, 아래 카드가 같이 켜진다. 태오·도현·진우는 점선으로 묶인 <b>킹카 3인방</b> — 3년째 같은 자리다. <b>486</b>의 정답과 정체는 스포일러 버튼 뒤에 가려 두었다.</p>
         <div class="chbar">
           <button class="spbtn" id="spBtn" type="button" aria-pressed="false" aria-controls="view-chars">🙈 스포일러 보기</button>
           <span class="chbar-hint">486의 정답 · 공주 정체는 가려 두었습니다</span>
@@ -2232,6 +2266,7 @@
         </div>
         <div class="relmap" id="relmap">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="rgroup" d="M17 9 H10 Q4 9 4 15 V88 Q4 94 10 94 H87" vector-effect="non-scaling-stroke"/>
             <path class="rline" data-a="sera" data-b="jinwoo" vector-effect="non-scaling-stroke" d="M50 50 L18 21"/>
             <path class="rline" data-a="sera" data-b="yujin" vector-effect="non-scaling-stroke" d="M50 50 L82 21"/>
             <path class="rline" data-a="sera" data-b="dohyeon" vector-effect="non-scaling-stroke" d="M50 50 L18 79"/>
@@ -2281,10 +2316,12 @@
             <span class="rn-name">강태오</span>
             <span class="rn-role">정비소 · 486의 정답</span>
           </button>
+
+          <span class="rgroup-badge" aria-hidden="true"><b>킹카 3인방</b><small>3년째 같은 자리</small></span>
         </div>
         <p class="relfoot">
           <b>굵은 선</b> 486 · 약속 → 진심 &nbsp;/&nbsp; <b>점선</b> 한쪽만 향하는 마음 &nbsp;/&nbsp;
-          오빠 셋(태오·도현·진우)은 3년째 같은 자리 — 세라가 그 자리에 하나 더 앉았다.
+          <b>둥근 점선</b> 킹카 3인방(태오·도현·진우) — 3년째 같은 자리, 세라가 그 자리에 하나 더 앉았다.
         </p>
       </section>
 
@@ -2365,7 +2402,7 @@
             <h3 class="ch-name">차유진</h3>
             <p class="ch-role">은성여고 퀸카 · 서열 1위 · <b>태오를 좋아함</b></p>
             <p class="ch-desc">견제하고 질투한다. 26화 이후 사람이 되고, 43화에 미움의 이유가 짝사랑과 두려움임이 드러난다.</p>
-            <ul class="ch-tags"><li>#딸기 립글로스</li><li>#비밀 노트</li><li>#3화 테이프</li><li>#30m 대기 구역</li></ul>
+            <ul class="ch-tags"><li>#딸기 립글로스</li><li>#워크맨 누명</li><li>#퀸카</li><li>#30m 대기 구역</li></ul>
             <blockquote class="ch-quote">“네가… 진짜 공주면, 나는 뭐가 돼?”</blockquote>
             <button class="ch-note" type="button" data-char="yujin">📓 유진의 비밀노트</button>
           </div>
@@ -2383,7 +2420,7 @@
         </dl>
       </section>
 
-      <p class="charfoot">📓 비밀노트는 비밀 지도 사이드바의 인물 칩, 관계도의 얼굴, 아래 카드 어디서 눌러도 같은 곳으로 열립니다.</p>
+      <p class="charfoot">📓 비밀노트는 5인 — 한세라 · 강태오 · 윤도현 · 한진우 · 차유진. 노트 위쪽 탭에서 바로 넘길 수 있고, 비밀 지도 사이드바의 인물 칩·관계도의 얼굴·아래 카드 어디서 눌러도 같은 곳으로 열립니다.</p>
     </div>
 
     <!-- ============ 1997 백과 ============ -->
@@ -2539,6 +2576,14 @@
   <div class="backdrop" data-close></div>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="charName">
     <button class="x" type="button" data-close aria-label="닫기">✕</button>
+    <p class="notetabs-cap">5인의 비밀노트 · 한 사람씩 넘겨보기</p>
+    <div class="notetabs" id="charTabs" role="tablist" aria-label="5인의 비밀노트">
+      <button class="ntab" type="button" role="tab" data-char="sera" aria-selected="true">한세라</button>
+      <button class="ntab" type="button" role="tab" data-char="taeoh" aria-selected="false">강태오</button>
+      <button class="ntab" type="button" role="tab" data-char="dohyeon" aria-selected="false">윤도현</button>
+      <button class="ntab" type="button" role="tab" data-char="jinwoo" aria-selected="false">한진우</button>
+      <button class="ntab" type="button" role="tab" data-char="yujin" aria-selected="false">차유진</button>
+    </div>
     <div class="charhead">
       <img class="charface" id="charPhoto" src="stills/char_sera.jpg" alt="" />
       <div class="charhead-txt">
@@ -2550,7 +2595,7 @@
     <div class="note-body" id="charBody"></div>
     <div class="lines" id="charLines"></div>
     <p class="memo" id="charMemo"></p>
-    <p class="charfoot">📓 같은 노트는 관계도의 얼굴, 인물 카드, 비밀 지도의 인물 칩에서도 열립니다.</p>
+    <p class="charfoot">📓 5인의 노트 — 위 탭에서 한 사람씩 넘길 수 있습니다.</p>
   </div>
 </div>
 
@@ -2588,7 +2633,7 @@
       <li><b>손수건 끝의 문양</b>은 장식이 아니다. 그건 원래, 교복에 달 수 없는 것이다.</li>
     </ol>
     <p class="reward-last">그 부스에서 세라가 걸려던 번호는,<br>어쩌면 이십 년 전 엄마가<br>같은 자리에서 눌렀던 번호였을지도.</p>
-    <p class="reward-next">12월, 축제. 검은 세단이 교문 앞에 선다.<br>3화 예고(12월 20일 공개) — 삐삐 장난 호출, 빗속의 교문, 그리고 태오의 우산.</p>
+    <p class="reward-next">3화 예고(12월 20일 공개) — 워크맨 도둑 누명, 대문 손잡이에 걸린 검은 봉지, 그리고 라디오에서 흘러나온 한 문장.<br>4화는 12월 27일(일) 공개.</p>
     <button class="reward-done" type="button" data-close>수첩 덮기</button>
   </div>
 </div>
@@ -2736,23 +2781,19 @@
       lines: []
     },
     {
-      id: "note", no: "05", name: "유진의 비밀 노트",
-      sub: "빵떡 주제에…?",
-      date: "1997. 10. 30. ~ 11. 15. · 찢긴 한 장",
+      id: "serahome", no: "05", name: "세라의 집",
+      sub: "골목 끝, 문손잡이에 걸린 봉지",
+      date: "1997. 11. 1. 토 · 밤 10시 무렵",
       body:
-        '<p>지도 귀퉁이에 끼워져 있던 종이 한 장. 유진의 노트에서 찢겨 나온 페이지다.</p>' +
-        '<div class="diary">' +
-          '<p><b>10월 30일</b>전학생. 이름 세라. 안경. 빵떡. 웃기지도 않아.</p>' +
-          '<p><b>11월 3일</b>강태오가 교문 앞에서 걔를 봤다. 걔가 아니라, 걔 발밑을.</p>' +
-          '<p><b>11월 6일</b>저 애 구두. 시장 것 아니야. 우리 엄마가 아는 브랜드야.</p>' +
-          '<p><b>11월 10일</b>오빠들이 걔를 부른다. ‘세라’. 그 이름을 아무도 그렇게 부르지 않았는데.</p>' +
-          '<p><b>11월 15일</b>12월 축제. 검은 차가 온다더라. 누가 오는지는 아무도 말 안 해 줬어.</p>' +
-        '</div>' +
-        '<p>유진이 세라를 미워한 건 예쁘지 않아서가 아니었다. 자기 자리가 흔들리는 걸, 누구보다 먼저 알아차렸기 때문이다.</p>' +
-        '<p class="teaser">3화 예고(12월 20일 공개) — 삐삐 장난 호출, 빗속의 교문, 그리고 태오의 우산.</p>',
-      memo: "‘빵떡 주제에…?’ 밑줄이 세 번 그어져 있다.",
+        '<p>골목이 끝나는 자리, 초록으로 칠한 철제 대문. 문패도 초인종도 없다. 세라는 이 집 2층 방 하나를 빌려 혼자 지낸다 — 교문까지 걸어서 십 분.</p>' +
+        '<p>대문은 잠그지 않는다. 방문만 안에서 잠근다. 그 안에 엄마의 손수건이 있고, 스탠드와 라디오가 있다.</p>' +
+        '<p class="say">문손잡이에 검은 봉지가 걸려 있었다. 순대. 아직 따뜻했다. 골목 어귀에서 오토바이 소리가 멀어졌다.</p>' +
+        '<p>낮에는 가방에서 워크맨이 나왔다. 세라 것이 아닌데, 아무도 묻지 않았다. 밤 열 시, 라디오에서 사연 하나가 흘러나왔다 — “자꾸 여자로 보입니다.” 세라는 볼륨을 조금 낮추었다.</p>' +
+        '<p class="teaser">3화(12월 20일 공개) — 가방에서 나온 워크맨, 대문 앞 검은 봉지, 라디오에 남은 한 문장. 4화는 12월 27일(일).</p>' +
+        '<button class="linknote" type="button" data-charnote="sera">📓 세라의 비밀노트 열기</button>',
+      memo: "봉지가 따뜻했던 이유를, 세라는 묻지 않았다.",
       lines: [
-        { who: "유진", what: "“저 애가 뭘 알아. 우리가 뭘 지키고 있는지도 모르면서.”" }
+        { who: "라디오", what: "“…자꾸, 여자로 보입니다.”" }
       ]
     }
   ];
@@ -2910,7 +2951,7 @@
       body:
         '<p>청바지 뒷주머니에 박힌 삼각형 마크 하나로 등굣길의 서열이 정해지던 시절. 유진의 자존심은 게스 청바지에 로고 티셔츠를 맞춰 입는 것이었다 — 교복이 없는 학교라 그 조합이 곧 성적표였다.</p>' +
         '<p>교실에서는 진짜와 짝퉁이 다퉜다. 로고의 각도, 실밥의 굵기, 삼각형 안쪽 여백으로 진위를 가리는 애들이 있었다. 아무도 본사에 물어보지는 않았다.</p>',
-      memo: "유진의 노트 11월 6일 — ‘저 애 구두. 우리 엄마가 아는 브랜드야.’"
+      memo: "유진은 진짜와 짝퉁을 3초에 갈랐다. 그 눈이 세라의 가방까지 갔다."
     },
     {
       id: "walkman", no: "③", name: "소니 워크맨 & 카세트", sub: "이어폰 한쪽씩, 연필로 감기",
@@ -3893,16 +3934,16 @@
       name: "한세라",
       role: "0점 전학생 · 빵떡 · 1997.10.30 전학",
       photo: "stills/char_sera.jpg",
-      date: "1997. 10. 30. ~ 11. 15.",
+      date: "1997. 10. 30. ~ 11. 1.",
       body:
         '<p>수첩 첫 장. 글씨가 아직 낯설다. 오늘부터 여기 적는다.</p>' +
         '<div class="diary">' +
           '<p><b>10월 30일</b>교문에서 우유가 터졌다. 닦지 않았다. 닦으면 지는 것 같아서. 가방 안쪽엔 엄마의 손수건 — 끝에 수놓인 문양은 여기서 절대 티내지 말라고 했다.</p>' +
           '<p><b>10월 30일 밤</b>삐삐가 울렸다. <b class="lcd-inline">486</b>. 발신번호 없음. 오늘 처음 본 숫자인데, 왜 자꾸 보게 되지.</p>' +
           '<p><b>10월 31일</b>분식집. 오빠 셋이 3년째 같은 자리라고 했다. 오늘은 자리가 하나 늘었다고. …그 말이 제일 무서웠다. 따뜻해서.</p>' +
-          '<p><b>11월 2일</b>손수건을 꺼내다 그 사람이 봤다. 문양을 오래 보더니 아무것도 묻지 않았다. 묻지 않는 쪽이 더 무서운 법인데.</p>' +
-          '<p><b>11월 6일</b>공중전화. 엄마 번호 세 자리까지 누르고 내려놨다. 3분 안에 뭐라고 해야 하지.</p>' +
-          '<p><b>11월 10일</b>486은 획수라고 했다. 사(4)·팔(8)·육(6). …누가 이걸 계산해서 보내는 걸까. 아니면, 계산하지 않고 그냥 아는 걸까.</p>' +
+          '<p><b>11월 1일</b>가방에서 워크맨이 나왔다. 내 것이 아닌데. 아무 말도 못 했다 — 변명은 더 큰 소리가 될 것 같아서.</p>' +
+          '<p><b>11월 1일 밤</b>대문 손잡이에 검은 봉지. 순대. 아직 따뜻했다. 골목 어귀에서 오토바이 소리가 멀어졌다. …모르는 척하기로 했다.</p>' +
+          '<p><b>11월 1일 밤 10시</b>라디오. 사연 하나가 흘러나왔다. “자꾸 여자로 보입니다.” 볼륨을 조금 낮추었다. 이런 데서 웃으면 안 되는데.</p>' +
         '</div>' +
         '<p class="teaser">세라의 노트는 이 수첩의 1번째 장 — 지도에 꽂힌 다섯 곳도 전부 여기서 시작됐다.</p>',
       memo: "닦지 않은 우유 자국이 마르는 동안, 첫 장이 시작됐다.",
@@ -3916,18 +3957,17 @@
       name: "강태오",
       role: "정비소 알바 · 목장갑 · 손등의 화상",
       photo: "stills/char_taeoh.jpg",
-      date: "1997. 10. 30. ~ 11. 8.",
+      date: "1997. 10. 30. ~ 11. 1.",
       body:
         '<p>수첩이 아니라 공구함 안쪽에 접어 둔 종이. 볼펜 자국이 손때로 번져 있다.</p>' +
         '<div class="diary">' +
           '<p><b>10월 30일</b>우유. 안 닦고 걸어갔다. 그게 맞는 거다.</p>' +
           '<p><b>10월 30일 밤</b>보냈다. <b class="lcd-inline">486</b>. 그 숫자는 내가 만든 게 아니다. 열쇠고리에 원래 새겨져 있던 것이다.</p>' +
           '<p><b>11월 1일</b>정비소. 손님 없음. 목장갑 낀 채로 워크맨을 만졌다. 내 것이 아닌데 자꾸 켜게 된다.</p>' +
-          '<p><b>11월 4일</b>두발검사. 바닥에 머리핀이 떨어져 있었다. 지나갔다가, 다시 돌아와서 주웠다. 돌려주지는 않았다.</p>' +
-          '<p><b>11월 8일</b>“왜요?” 그 말에 대답을 못 했다. 대답하면 전부 말해야 하니까. 손등 화상이 오늘따라 따갑다.</p>' +
+          '<p><b>11월 1일 밤</b>골목 끝 대문. 봉지 하나가 걸려 있었다. 문이 열리기 전에 돌아 나왔다. 누가 걸었는지는, 적지 않는다.</p>' +
         '</div>' +
         '<p>말은 한 번도 먼저 하지 않았다. 손은 매번 먼저 나갔다.</p>',
-      memo: "목장갑 안쪽이 젖어 있었다. 그날은 비가 왔다.",
+      memo: "목장갑 안쪽이 젖어 있었다. 그날 밤은 바람이 차가웠다.",
       lines: [
         { who: "태오", what: "“안 걸 거면, 내가 먼저 걸까.”" },
         { who: "태오", what: "“…이런 장난, 하지 마라.”" }
@@ -3938,14 +3978,13 @@
       name: "윤도현",
       role: "분식집 배달 · 웃는 선배 · 서브남주",
       photo: "stills/char_dohyeon.jpg",
-      date: "1997. 10. 31. ~ 11. 12.",
+      date: "1997. 10. 31. ~ 11. 1.",
       body:
-        '<p>라디오 부스에 두고 온 사연 초안. 접힌 자리가 네 번이다.</p>' +
+        '<p>라디오 부스에 두고 온 사연 초안. 접힌 자리가 세 번이다.</p>' +
         '<div class="diary">' +
           '<p><b>10월 31일</b>막내가 생겼다. 3년째 앉던 자리에 오늘 하나가 더. 태오가 발로 의자를 밀어 줬다. 저 녀석이 남한테 그런 걸 하는 걸 처음 봤다.</p>' +
-          '<p><b>11월 3일</b>사연 초안. 세 번 썼다 지웠다. “내 목소리가 아니라고 하면 어쩌지” — 그 한 줄에서 멈췄다.</p>' +
-          '<p><b>11월 5일</b>영수증에 <b class="lcd-inline">486</b>이 찍혀 있었다. 우리 가게 영수증에 그런 숫자가 왜 찍혀. …웃으면서 넘겼다.</p>' +
-          '<p><b>11월 12일</b>세라가 계산대에 단무지 값을 두고 갔다. 우리 집인데. 그런 걸 하는 애가 제일 무섭다.</p>' +
+          '<p><b>11월 1일</b>가방 검사. 워크맨이 나왔다. 다들 “내 거”라고 했고, 걔는 아무 말도 안 했다. 아무 말 안 하는 게 제일 시끄럽다는 걸, 저 자리 애들은 모른다.</p>' +
+          '<p><b>11월 1일 밤</b>라디오에서 “자꾸 여자로 보입니다.”라는 사연이 나왔다. 한 문장이 교실을 하루 종일 돌았다. 누가 보낸 건지는, 아무도 모른다.</p>' +
         '</div>' +
         '<p class="teaser">36화 — 부스 마이크 앞에서 말을 잃고, 치익 하는 잡음만 남는다.</p>',
       memo: "쟤 앞에서는 웃는 게 제일 편하다. 그게 제일 편해서, 제일 오래 웃게 된다.",
@@ -3959,14 +3998,13 @@
       name: "한진우",
       role: "전교 1등 · 분실물 대장 · 가지런한 동전",
       photo: "stills/char_jinwoo.jpg",
-      date: "1997. 10. 30. ~ 11. 10.",
+      date: "1997. 10. 30. ~ 11. 1.",
       body:
         '<p>표지에 ‘대장’이라고만 써 있다. 안쪽은 날짜·시간·장소·목격자 순.</p>' +
         '<div class="diary">' +
           '<p><b>10월 30일</b>우유. 08시 12분. 교문 안쪽 3미터. 목격 6명. …아무도 적지 않아서 내가 적는다.</p>' +
-          '<p><b>11월 3일</b>동전 정리. 10원 4개, 50원 2개. 오늘은 세라 것도 섞여 있었다. 3개는 주인을 찾았고, 3개는 못 찾았다.</p>' +
-          '<p><b>11월 7일</b>삐삐 커닝. 답안지 30장. 10시 41분. 틀린 답이 갔다. 유진만 틀렸다. …적어 두었다.</p>' +
-          '<p><b>11월 10일</b>7등. “행복은 성적순이 아니잖아요.” 그건 영화 대사다. 유서에 쓴 말이라고 세라가 말했다. 교실이 조용해졌다.</p>' +
+          '<p><b>10월 31일</b>동전 정리. 10원 4개, 50원 2개. 오늘은 세라 것도 섞여 있었다. 3개는 주인을 찾았고, 3개는 못 찾았다.</p>' +
+          '<p><b>11월 1일</b>가방 검사. 08시 41분. 3-3 교실. 워크맨 1대. …누가 넣었는지는 적지 않았다. 아직 모르니까.</p>' +
         '</div>' +
         '<p class="teaser">35화 — 이 기록이 신고 자료가 될 수 있다. “그러면 유진이 끝이에요.”</p>',
       memo: "기록은 아직 신고하지 않았다. 접어서 사물함 맨 아래.",
@@ -3980,16 +4018,14 @@
       name: "차유진",
       role: "퀸카 · 서열 1위 · 태오를 좋아함",
       photo: "stills/char_yujin.jpg",
-      date: "1997. 10. 30. ~ 11. 16. · 찢긴 한 장",
+      date: "1997. 10. 30. ~ 11. 1. · 찢긴 한 장",
       body:
-        '<p>지도 귀퉁이에 끼워져 있던 종이 한 장. 유진의 노트에서 찢겨 나온 페이지 — 비밀 지도의 <b>‘유진의 비밀 노트’</b>와 같은 장이다.</p>' +
+        '<p>세라의 수첩에 끼워 둔 다섯 장 중 하나. 유진의 노트에서 찢겨 나온 페이지다.</p>' +
         '<div class="diary">' +
           '<p><b>10월 30일</b>전학생. 이름 세라. 안경. 빵떡. 웃기지도 않아.</p>' +
-          '<p><b>11월 3일</b>강태오가 교문 앞에서 걔를 봤다. 걔가 아니라, 걔 발밑을.</p>' +
-          '<p><b>11월 6일</b>저 애 구두. 시장 것 아니야. 우리 엄마가 아는 브랜드야.</p>' +
-          '<p><b>11월 10일</b>오빠들이 걔를 부른다. ‘세라’. 그 이름을 아무도 그렇게 부르지 않았는데.</p>' +
-          '<p><b>11월 15일</b>12월 축제. 검은 차가 온다더라. 누가 오는지는 아무도 말 안 해 줬어.</p>' +
-          '<p><b>11월 16일</b>축제 준비. 걔가 무대에 서면, 다들 걔를 본다. …나는?</p>' +
+          '<p><b>10월 31일</b>오빠들이 걔를 부른다. ‘세라’. 그 이름을 아무도 그렇게 부르지 않았는데.</p>' +
+          '<p><b>11월 1일</b>워크맨. 다들 내 편인 줄 알았는데, 걔만 아무 말도 안 했다. 그게 제일 싫었다.</p>' +
+          '<p><b>11월 1일 밤</b>태오가 골목 쪽으로 걸어갔다. 우리 집 쪽이 아닌데. …왜 저 집인데.</p>' +
         '</div>' +
         '<p class="teaser">43화 — 미움의 이유는 짝사랑과 두려움. “네가… 진짜 공주면, 나는 뭐가 돼?”</p>',
       memo: "‘빵떡 주제에…?’ 밑줄이 세 번 그어져 있다.",
@@ -4057,6 +4093,12 @@
     });
 
     charFocus(id);
+    var tabs = document.querySelectorAll("#charTabs .ntab");
+    for (var ti=0; ti<tabs.length; ti++){
+      var isOn = tabs[ti].getAttribute("data-char") === id;
+      tabs[ti].setAttribute("aria-selected", isOn ? "true" : "false");
+      tabs[ti].classList.toggle("is-on", isOn);
+    }
     openModal(charModal);
     if (trigger) lastFocus = trigger;
     live.textContent = c.name + "의 비밀노트를 열었습니다.";
@@ -4089,6 +4131,21 @@
 
   document.querySelectorAll(".chip-btn").forEach(function(ch){
     ch.addEventListener("click", function(){ openCharNote(ch.getAttribute("data-char"), ch); });
+  });
+
+  var charTabsEl = document.getElementById("charTabs");
+  if (charTabsEl){
+    charTabsEl.addEventListener("click", function(e){
+      var b = e.target.closest ? e.target.closest(".ntab") : null;
+      if (!b) return;
+      openCharNote(b.getAttribute("data-char"), b);
+    });
+  }
+
+  document.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-charnote]") : null;
+    if (!b) return;
+    openCharNote(b.getAttribute("data-charnote"), b);
   });
 
   if (relReset){
