@@ -1733,7 +1733,7 @@
   .rellink[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
   .rellink:focus-visible{outline:2px solid var(--red-2);outline-offset:2px}
 
-  .relmap{position:relative;height:434px;max-width:540px;margin:0 auto}
+  .relmap{position:relative;height:486px;max-width:540px;margin:0 auto}
   .relmap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
   .rline{stroke:var(--ink-soft);stroke-opacity:.4;stroke-width:1.5;fill:none;transition:stroke-opacity .2s ease}
   .rline.main{stroke:var(--red);stroke-opacity:.9;stroke-width:2.6}
@@ -1824,12 +1824,13 @@
     background:var(--paper-3);cursor:pointer;aspect-ratio:4 / 5;align-self:start;width:100%;
   }
   .ch-photo img{width:100%;height:100%;object-fit:cover;display:block;object-position:50% 18%}
-  .ch-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;
-    background:linear-gradient(to top,rgba(16,20,34,.62),rgba(16,20,34,0));pointer-events:none}
+  .ch-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;
+    background:linear-gradient(to top,rgba(16,20,34,.88) 0%,rgba(16,20,34,.55) 34%,rgba(16,20,34,0) 100%);
+    pointer-events:none}
   .ch-photo-tag{
     position:absolute;left:4px;bottom:3px;z-index:1;
     font-family:Galmuri11,monospace;font-size:7px;letter-spacing:.02em;
-    color:#fff2d9;background:rgba(16,20,34,.5);border-radius:3px;padding:1px 3px;
+    color:#fff6e4;background:rgba(16,20,34,.62);border-radius:3px;padding:1px 4px;
   }
   .ch-photo:focus-visible{outline:2px solid var(--red-2);outline-offset:2px}
   .ch-body{min-width:0;display:grid;gap:4px;align-content:start}
@@ -1863,7 +1864,7 @@
     background:rgba(191,69,48,.06);letter-spacing:-.02em;word-break:keep-all;
   }
   .sp b{display:block;font-family:Galmuri11,monospace;font-size:7.5px;letter-spacing:.05em;color:var(--red);font-weight:400;margin-bottom:2px}
-  .view-chars.sp-on .sp{display:block}
+  #view-chars.sp-on .sp{display:block}
   .ch-note{
     justify-self:start;margin-top:2px;
     display:inline-flex;align-items:center;gap:4px;
@@ -1899,9 +1900,11 @@
   .charhead-txt h2{font-family:Hahmlet,serif;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:2px 0 3px}
   .char-role{font-size:11px;line-height:1.45;color:var(--ink-soft);letter-spacing:-.02em}
   @media (min-width:760px){
+    .subrow{grid-template-columns:120px minmax(0,1fr);gap:12px}
+    .subrow dd{max-width:70ch}
     .chargrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
     .chcard.hero{grid-column:1 / -1;grid-template-columns:150px minmax(0,1fr)}
-    .relmap{height:440px}
+    .relmap{height:470px}
   }
 </style>
 </head>
@@ -2229,25 +2232,25 @@
         </div>
         <div class="relmap" id="relmap">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <path class="rline" data-a="sera" data-b="jinwoo" vector-effect="non-scaling-stroke" d="M50 50 L18 24"/>
-            <path class="rline" data-a="sera" data-b="yujin" vector-effect="non-scaling-stroke" d="M50 50 L82 24"/>
-            <path class="rline" data-a="sera" data-b="dohyeon" vector-effect="non-scaling-stroke" d="M50 50 L18 78"/>
-            <path class="rline main" data-a="sera" data-b="taeoh" vector-effect="non-scaling-stroke" d="M50 50 L82 78"/>
-            <path class="rline one" data-a="yujin" data-b="taeoh" vector-effect="non-scaling-stroke" d="M82 24 L82 78"/>
-            <path class="rline one" data-a="peeps" data-b="yujin" vector-effect="non-scaling-stroke" d="M82 11 L82 24"/>
+            <path class="rline" data-a="sera" data-b="jinwoo" vector-effect="non-scaling-stroke" d="M50 50 L18 21"/>
+            <path class="rline" data-a="sera" data-b="yujin" vector-effect="non-scaling-stroke" d="M50 50 L82 21"/>
+            <path class="rline" data-a="sera" data-b="dohyeon" vector-effect="non-scaling-stroke" d="M50 50 L18 79"/>
+            <path class="rline main" data-a="sera" data-b="taeoh" vector-effect="non-scaling-stroke" d="M50 50 L82 79"/>
+            <path class="rline one" data-a="yujin" data-b="taeoh" vector-effect="non-scaling-stroke" d="M82 21 L82 79"/>
+            <path class="rline one" data-a="peeps" data-b="yujin" vector-effect="non-scaling-stroke" d="M82 10 L82 21"/>
           </svg>
 
-          <button class="rnode cluster" type="button" data-char="peeps" style="--x:82%;--y:9%" aria-label="유진 패거리 — 정다래·김보라·성재, 조연 목록으로">
+          <button class="rnode cluster" type="button" data-char="peeps" style="--x:82%;--y:8%" aria-label="유진 패거리 — 정다래·김보라·성재, 조연 목록으로">
             <span class="rn-cluster"><b>유진 패거리</b><small>정다래 · 김보라 · 성재</small></span>
           </button>
 
-          <button class="rnode" type="button" data-char="jinwoo" style="--x:18%;--y:24%" aria-label="한진우 — 비밀노트 열기">
+          <button class="rnode" type="button" data-char="jinwoo" style="--x:18%;--y:21%" aria-label="한진우 — 비밀노트 열기">
             <span class="rn-face"><img src="stills/char_jinwoo.jpg" alt="" loading="lazy" /></span>
             <span class="rn-name">한진우</span>
             <span class="rn-role">전교 1등 · 기록</span>
           </button>
 
-          <button class="rnode" type="button" data-char="yujin" style="--x:82%;--y:24%" aria-label="차유진 — 비밀노트 열기">
+          <button class="rnode" type="button" data-char="yujin" style="--x:82%;--y:21%" aria-label="차유진 — 비밀노트 열기">
             <span class="rn-face"><img src="stills/char_yujin.jpg" alt="" loading="lazy" /></span>
             <span class="rn-name">차유진</span>
             <span class="rn-role">퀸카 · 서열 1위</span>
@@ -2255,8 +2258,8 @@
 
           <span class="rlabel" data-a="sera" data-b="jinwoo" style="--x:30%;--y:33%">묵묵한 <b>기록</b></span>
           <span class="rlabel" data-a="sera" data-b="yujin" style="--x:70%;--y:33%"><b>질투</b> · 견제</span>
-          <span class="rlabel" data-a="peeps" data-b="yujin" style="--x:64%;--y:14%">소문 · 정보망</span>
-          <span class="rlabel" data-a="yujin" data-b="taeoh" style="--x:82%;--y:55%"><b>짝사랑</b></span>
+          <span class="rlabel" data-a="peeps" data-b="yujin" style="--x:58%;--y:15%">소문 · 정보망</span>
+          <span class="rlabel" data-a="yujin" data-b="taeoh" style="--x:82%;--y:52%"><b>짝사랑</b></span>
 
           <button class="rnode hero" type="button" data-char="sera" style="--x:50%;--y:50%" aria-label="한세라 — 주인공, 비밀노트 열기">
             <span class="rn-face"><img src="stills/char_sera.jpg" alt="" loading="lazy" /></span>
@@ -2264,16 +2267,16 @@
             <span class="rn-role">빵떡 공주 · 주인공</span>
           </button>
 
-          <span class="rlabel" data-a="sera" data-b="dohyeon" style="--x:31%;--y:66%">라디오 <b>사연</b></span>
-          <span class="rlabel main" data-a="sera" data-b="taeoh" style="--x:65%;--y:64%"><b>486</b> · 약속 → 진심</span>
+          <span class="rlabel" data-a="sera" data-b="dohyeon" style="--x:31%;--y:67%">라디오 <b>사연</b></span>
+          <span class="rlabel main" data-a="sera" data-b="taeoh" style="--x:65%;--y:67%"><b>486</b> · 약속 → 진심</span>
 
-          <button class="rnode" type="button" data-char="dohyeon" style="--x:18%;--y:78%" aria-label="윤도현 — 비밀노트 열기">
+          <button class="rnode" type="button" data-char="dohyeon" style="--x:18%;--y:79%" aria-label="윤도현 — 비밀노트 열기">
             <span class="rn-face"><img src="stills/char_dohyeon.jpg" alt="" loading="lazy" /></span>
             <span class="rn-name">윤도현</span>
             <span class="rn-role">분식집 · 서브남주</span>
           </button>
 
-          <button class="rnode" type="button" data-char="taeoh" style="--x:82%;--y:78%" aria-label="강태오 — 비밀노트 열기">
+          <button class="rnode" type="button" data-char="taeoh" style="--x:82%;--y:79%" aria-label="강태오 — 비밀노트 열기">
             <span class="rn-face"><img src="stills/char_taeoh.jpg" alt="" loading="lazy" /></span>
             <span class="rn-name">강태오</span>
             <span class="rn-role">정비소 · 486의 정답</span>
