@@ -74,6 +74,21 @@
   button{font:inherit;color:inherit}
   h1,h2,h3,p,ol,ul{margin:0}
 
+  /* ---------- 한글 줄바꿈: 단어 중간에서 끊기지 않게 ---------- */
+  body,button,input,textarea,select{word-break:keep-all;overflow-wrap:break-word}
+  .note-body,.note-body p,.note-body .say,.diary,.diary p,.line,.line .what,.memo,.teaser,
+  .charhead-txt,.charhead-txt h2,.char-role,.char-desc,.char-quote,.extranote,.charfoot,
+  .relfoot,.arch-desc,.arch-foot,.arch-legend,.chbar-hint,.cat-head h3,.entry-title,.facts li,
+  .scene,.ep-title,.ep-row dd,.end-p,.end-lines li,.road-foot,.layer .ly-q,.layer .ly-a,
+  .ch-role,.ch-desc,.sp,.subrow dd,.tag,.tr-title,.tr-scene,.pc-name,.pc-sub,.notes-title,
+  .toc-name,.rules p,.hintbox,.lcd-all,.stillcard .sc-cap,.lb-fig figcaption,.reward-next,
+  .reveal-lines li,.reward-last,.cover-q,.footnote,.count-txt,.relhead h3,.card-cap,
+  .ds-scene,.wb-title,.wb-caption,.wl-txt b,.wl-txt small,.notetabs-cap,.entry-tag,.end-lines b,
+  .subrow dt,.ch-tags li,.rn-name,.propcopy,.arch-title,.end-name,.reward-title{
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+
   /* ---------- stage & book ---------- */
   .stage{
     display:flex;
@@ -81,9 +96,19 @@
     align-items:flex-start;
     padding:12px 11px calc(104px + env(safe-area-inset-bottom));
     min-height:100dvh;
-    background:
-      radial-gradient(120% 70% at 50% -10%, rgba(255,255,255,.35), transparent 60%),
-      var(--desk);
+    background-color:#f7dde7;
+    background-image:
+      radial-gradient(110% 52% at 50% 0%, rgba(255,255,255,.6), rgba(255,255,255,0) 62%),
+      repeating-conic-gradient(#fbd7e3 0 25%, #dcefFA 0 50%);
+    background-size:auto, 34px 34px;
+  }
+  @media (prefers-color-scheme: dark){
+    .stage{
+      background-color:#241f2c;
+      background-image:
+        radial-gradient(110% 52% at 50% 0%, rgba(120,110,150,.28), rgba(0,0,0,0) 62%),
+        repeating-conic-gradient(#322a3c 0 25%, #262f3d 0 50%);
+    }
   }
   .book{
     position:relative;
@@ -158,18 +183,22 @@
     padding-top:2px;
   }
   .seal{
-    width:56px;height:56px;
+    width:58px;height:58px;
     display:grid;place-items:center;
-    border:2px solid var(--red);
+    border:2px solid #e3a81c;
     border-radius:50%;
-    color:var(--red);
-    font-family:Galmuri11,monospace;
-    font-size:10px;
-    line-height:1.2;
+    background:radial-gradient(circle at 34% 28%, #ffe98f, #f7c93c 62%, #edb92b 100%);
+    color:#c02b1c;
+    font-family:"Nanum Pen","Nanum Pen Script",cursive;
+    font-size:14px;
+    line-height:1.02;
     text-align:center;
     transform:rotate(-9deg);
-    opacity:.85;
-    box-shadow:inset 0 0 0 3px rgba(191,69,48,.14);
+    opacity:1;
+    box-shadow:0 0 0 3px #fffdf4, 0 4px 10px rgba(140,100,20,.26), inset 0 0 0 3px rgba(192,43,28,.22);
+  }
+  @media (prefers-color-scheme: dark){
+    .seal{box-shadow:0 0 0 3px #262d44, 0 4px 10px rgba(0,0,0,.4), inset 0 0 0 3px rgba(192,43,28,.28)}
   }
   .cover-btn{
     border:0;background:none;padding:2px;
@@ -332,11 +361,19 @@
   .map-col{min-width:0}
   .notes{margin-top:16px;min-width:0}
   .notes-title{
-    display:flex;align-items:center;gap:8px;
+    display:inline-flex;align-items:center;gap:7px;max-width:100%;
+    padding:3px 11px 4px 9px;
+    border-radius:999px;
+    border:1.5px solid rgba(242,168,192,.8);
+    background:rgba(255,253,246,.72);
+    box-shadow:0 2px 6px rgba(190,120,150,.16), inset 0 1px 0 rgba(255,255,255,.7);
     font-family:Hahmlet,serif;
     font-size:14px;font-weight:700;
     color:var(--ink);
-    margin-bottom:7px;
+    margin-bottom:9px;
+  }
+  @media (prefers-color-scheme: dark){
+    .notes-title{background:rgba(255,255,255,.06);border-color:rgba(242,168,192,.34);box-shadow:0 2px 6px rgba(0,0,0,.2)}
   }
   .notes-title::before{content:"";width:18px;height:2px;background:var(--red);border-radius:2px}
   .toc{list-style:none;padding:0}
@@ -646,20 +683,30 @@
 
   /* diary page */
   .diary{
+    position:relative;
     margin-top:11px;
-    padding:12px 13px;
-    background:rgba(255,255,255,.35);
+    padding:13px 14px 30px;
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 25px, rgba(27,36,64,.12) 25px 26px),
+      linear-gradient(180deg,#fffdf4,#fdf6e5);
     border:1px solid var(--line);
     border-radius:9px;
     font-family:"Nanum Pen","Nanum Pen Script",cursive;
     font-size:15px;
-    line-height:1.55;
+    line-height:26px;
     color:var(--ink);
     transform:rotate(-.4deg);
-    box-shadow:0 3px 10px rgba(70,50,20,.07);
+    box-shadow:0 3px 10px rgba(70,50,20,.07), inset 0 0 0 3px rgba(255,255,255,.5);
   }
-  @media (prefers-color-scheme: dark){ .diary{background:rgba(255,255,255,.04)} }
-  .diary p + p{margin-top:4px}
+  @media (prefers-color-scheme: dark){
+    .diary{
+      background:
+        repeating-linear-gradient(to bottom, transparent 0 25px, rgba(240,228,200,.14) 25px 26px),
+        linear-gradient(180deg,#2c3350,#262c41);
+      box-shadow:0 3px 10px rgba(0,0,0,.34), inset 0 0 0 3px rgba(255,255,255,.03);
+    }
+  }
+  .diary p + p{margin-top:0}
   .diary b{
     font-family:Galmuri11,monospace;
     font-size:10px;
@@ -667,7 +714,14 @@
     color:var(--red);
     margin-right:5px;
     font-weight:400;
+    padding:0 3px 1px;
+    border-radius:2px;
+    background:linear-gradient(180deg, transparent 32%, rgba(246,210,96,.8) 32%, rgba(246,210,96,.8) 92%, transparent 92%);
   }
+  @media (prefers-color-scheme: dark){
+    .diary b{background:linear-gradient(180deg, transparent 32%, rgba(216,166,60,.4) 32%, rgba(216,166,60,.4) 92%, transparent 92%)}
+  }
+  .diary b.lcd-inline{background:#bfe3b2;padding:0 5px;color:#173a1c}
   .teaser{
     margin-top:12px;
     font-size:12.5px;
@@ -1055,47 +1109,90 @@
     .book{max-width:960px}
   }
 
-  /* ---------- watch bar (실제 영상) ---------- */
+  /* ---------- video cassette (1화 보기) ---------- */
   .watchbar{
     position:relative;
     margin:0 0 14px;
-    padding:12px 12px 11px;
-    border-radius:12px;
-    background:
-      radial-gradient(120% 140% at 12% 0%, #2c3a63 0%, #1b2440 62%, #141b31 100%);
-    border:1px solid rgba(216,166,60,.45);
-    box-shadow:0 8px 20px rgba(40,30,10,.22), inset 0 0 0 1px rgba(216,166,60,.12);
+    padding:9px 9px 10px;
+    border-radius:11px;
+    background:linear-gradient(180deg,#3d3d47 0%,#26262d 42%,#16161b 100%);
+    border:1px solid #0c0c11;
+    box-shadow:0 10px 22px rgba(40,28,10,.26), inset 0 1px 0 rgba(255,255,255,.16), inset 0 -2px 0 rgba(0,0,0,.5);
     color:#f4e8c9;
-    overflow:hidden;
     display:grid;
     grid-template-columns:minmax(0,1fr);
     gap:9px;
   }
   .watchbar::before{
-    content:"";position:absolute;left:0;right:0;top:0;height:4px;
-    background:repeating-linear-gradient(90deg, rgba(216,166,60,.8) 0 7px, transparent 7px 14px);
-    opacity:.45;
+    content:"";position:absolute;left:10px;right:10px;bottom:4px;height:3px;
+    border-radius:2px;
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0 5px, transparent 5px 10px);
   }
-  .wb-head{display:flex;align-items:center;gap:9px;min-width:0}
-  .wb-play{
-    flex:0 0 auto;width:27px;height:27px;border-radius:50%;
-    display:grid;place-items:center;
-    background:linear-gradient(180deg,#f2cf7d,#d8a63c);color:#2b1f00;
-    font-size:9px;line-height:1;padding-left:1px;
+  .wb-head{position:relative;display:block;min-width:0}
+  .wb-strip{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    font-family:Galmuri11,monospace;font-size:7.5px;letter-spacing:.12em;
+    color:#fff4ec;
+    background:linear-gradient(180deg,#cf4432,#a82a1c);
+    border-radius:4px 4px 2px 2px;
+    padding:4px 8px 3px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
   }
-  .wb-text{min-width:0;flex:1 1 auto}
-  .wb-kicker{font-family:Galmuri11,monospace;font-size:8.5px;letter-spacing:.15em;color:#d8b05c}
+  .wb-strip span:last-child{opacity:.82;letter-spacing:.06em}
+  .wb-label{
+    position:relative;
+    margin-top:4px;
+    padding:8px 66px 9px 11px;
+    border-radius:2px;
+    color:#1b2440;
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 17px, rgba(96,124,168,.42) 17px 18px),
+      linear-gradient(180deg,#fffdf4,#f8f2e0);
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.07), 0 1px 0 rgba(0,0,0,.3);
+    transform:rotate(-.4deg);
+  }
+  .wb-kicker{
+    font-family:"Nanum Pen","Nanum Pen Script",cursive;
+    font-size:12px;color:#b23a2a;letter-spacing:.02em;line-height:1.2;
+  }
   .wb-title{
-    font-family:Hahmlet,serif;font-size:15px;font-weight:800;line-height:1.25;
-    margin-top:3px;letter-spacing:-.01em;
+    font-family:"Nanum Pen","Nanum Pen Script",cursive;
+    font-size:24px;font-weight:700;line-height:1.2;
+    margin-top:6px;letter-spacing:0;
+    text-shadow:0 0 .5px rgba(27,36,64,.55);
   }
-  .wb-title span{color:#f0c96a}
-  .wb-caption{font-size:10.5px;line-height:1.4;color:#c6ba9e;margin-top:2px}
-  .wb-tc{
-    flex:0 0 auto;align-self:flex-start;
-    font-family:Galmuri11,monospace;font-size:8px;letter-spacing:.06em;
-    color:#d8b05c;opacity:.85;padding-top:2px;
+  .wb-title .num{color:#bf4530}
+  .wb-caption{
+    font-family:"Nanum Pen","Nanum Pen Script",cursive;
+    font-size:13px;line-height:1.3;color:#55607c;margin-top:1px;
   }
+  .crown-t{position:relative;display:inline-block}
+  .crown-mini{
+    position:absolute;left:50%;top:-14px;width:24px;height:18px;
+    transform:translateX(-50%) rotate(-8deg);
+    filter:drop-shadow(0 1px 1px rgba(90,60,10,.22));
+    pointer-events:none;
+  }
+  .crown-h{
+    position:absolute;right:-13px;top:-16px;width:25px;height:19px;
+    transform:rotate(9deg);
+    filter:drop-shadow(0 1px 1px rgba(90,60,10,.2));
+    pointer-events:none;
+  }
+  .wb-new{
+    position:absolute;right:2px;bottom:-7px;
+    width:54px;height:54px;border-radius:50%;
+    display:grid;place-content:center;justify-items:center;
+    background:radial-gradient(circle at 35% 30%, #ffe98f, #f7c93c 62%, #ecb62a 100%);
+    border:2px solid #e0a51c;
+    color:#c02b1c;
+    font-family:"Nanum Pen","Nanum Pen Script",cursive;
+    font-size:15px;line-height:1;
+    transform:rotate(-9deg);
+    box-shadow:0 0 0 3px #fffdf4, 0 4px 9px rgba(0,0,0,.32), inset 0 0 0 3px rgba(192,43,28,.2);
+    pointer-events:none;
+  }
+  .wb-new b{display:block;font-family:Galmuri11,monospace;font-size:9.5px;margin-top:2px}
   .wb-actions{display:grid;gap:6px;min-width:0}
   .wb-row2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
   .watchlink{
@@ -1194,9 +1291,9 @@
   .propcard .pc-name{
     font-family:"Nanum Pen","Nanum Pen Script",cursive;
     font-size:14px;line-height:1.2;color:var(--ink);
-    overflow-wrap:anywhere;
+    word-break:keep-all;overflow-wrap:break-word;
   }
-  .propcard .pc-sub{font-size:10px;line-height:1.35;color:var(--ink-soft);overflow-wrap:anywhere}
+  .propcard .pc-sub{font-size:10px;line-height:1.35;color:var(--ink-soft);word-break:keep-all;overflow-wrap:break-word}
 
   .fill-paper{fill:var(--paper-2)}
   .fill-suede{fill:rgba(150,112,60,.45)}
@@ -1348,10 +1445,10 @@
   .tr-main{flex:1 1 auto;min-width:0;display:block}
   .tr-title{
     display:block;font-size:12.5px;line-height:1.35;color:var(--ink);
-    overflow-wrap:anywhere;
+    word-break:keep-all;overflow-wrap:break-word;
   }
   .tr-title b{font-weight:700}
-  .tr-scene{display:block;font-size:10.5px;line-height:1.45;color:var(--ink-soft);margin-top:2px;overflow-wrap:anywhere}
+  .tr-scene{display:block;font-size:10.5px;line-height:1.45;color:var(--ink-soft);margin-top:2px;word-break:keep-all;overflow-wrap:break-word}
   .tr-year{
     flex:0 0 auto;font-family:Galmuri11,monospace;font-size:8.5px;
     color:var(--ink-soft);opacity:.8;padding-top:3px;
@@ -1362,32 +1459,46 @@
   /* ---------- stills gallery ---------- */
   .photoband{margin-top:22px;padding-top:16px;border-top:1.5px dashed var(--line)}
   .stills{
-    list-style:none;padding:0;margin:10px 0 0;
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+    list-style:none;padding:0;margin:12px 0 0;
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
   }
   .stillcard{
-    position:relative;display:block;width:100%;padding:0;
-    border:0;background:none;color:#f4e8c9;
-    border-radius:9px;overflow:hidden;cursor:pointer;text-align:left;
-    box-shadow:0 4px 12px rgba(40,30,10,.24);
+    position:relative;display:block;width:100%;padding:6px 6px 2px;
+    border:0;background:#fffdf6;color:#3f3550;
+    border-radius:3px;cursor:pointer;text-align:left;
+    box-shadow:0 5px 14px rgba(40,30,10,.22);
+    transform:rotate(var(--tilt,-1.1deg));
+    transition:transform .2s ease, box-shadow .2s ease;
   }
+  .stillcard:hover{transform:rotate(0deg);box-shadow:0 8px 20px rgba(40,30,10,.28)}
+  .stills li:nth-child(2n) .stillcard{--tilt:1.2deg}
+  .stills li:nth-child(3n) .stillcard{--tilt:-.4deg}
   .stillcard img{
     display:block;width:100%;aspect-ratio:9/16;object-fit:cover;
-    background:#22283a;transition:transform .35s ease;
+    background:#22283a;border-radius:1px;
   }
-  .stillcard:hover img{transform:scale(1.03)}
   .stillcard .sc-no{
-    position:absolute;top:6px;left:6px;
+    position:absolute;top:10px;left:10px;
     font-family:Galmuri11,monospace;font-size:8.5px;letter-spacing:.04em;
     padding:2px 5px;border-radius:4px;
     background:rgba(18,23,40,.72);color:#f0c96a;
   }
   .stillcard .sc-cap{
-    position:absolute;left:0;right:0;bottom:0;
-    padding:18px 8px 7px;
-    font-size:10.5px;line-height:1.35;
-    background:linear-gradient(to top, rgba(14,18,30,.9), rgba(14,18,30,0));
-    color:#f2e8d2;
+    position:static;padding:5px 2px 4px;
+    font-family:"Nanum Pen","Nanum Pen Script",cursive;
+    font-size:12.5px;line-height:1.25;text-align:center;
+    background:none;color:#463a56;
+  }
+  @media (prefers-color-scheme: dark){ .stillcard{background:#fffdf6} .stillcard .sc-cap{color:#463a56} }
+  .stills li:nth-child(1) .stillcard::after{
+    content:"";position:absolute;right:-8px;top:-10px;width:29px;height:29px;
+    transform:rotate(13deg);pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 53C32 53 10 40 10 26.5 10 17.5 17 12 24.5 12c4 0 7.5 3.2 7.5 3.2S35.5 12 39.5 12C47 12 54 17.5 54 26.5 54 40 32 53 32 53Z' fill='%23f7a1b2' stroke='%23fff' stroke-width='7' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  }
+  .stills li:nth-child(3) .stillcard::after{
+    content:"";position:absolute;right:-7px;bottom:14px;width:25px;height:25px;
+    transform:rotate(-12deg);pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 8.5l7.1 14.8 16.2 2.1-11.9 11.2 3 15.9L32 45.6 17.6 52.5l3-15.9L8.7 25.4l16.2-2.1z' fill='%23ffe08a' stroke='%23fff' stroke-width='7' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
   }
   .stillcard:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
   .stillcard.ng{box-shadow:0 0 0 2px rgba(216,166,60,.45), 0 4px 12px rgba(40,30,10,.24)}
@@ -1478,11 +1589,11 @@
     background:var(--paper-3);
     color:var(--ink-soft);
     font-size:11px;font-weight:700;letter-spacing:-.02em;
-    cursor:pointer;white-space:nowrap;min-width:0;
+    cursor:pointer;white-space:normal;min-width:0;
     transition:background .18s ease,color .18s ease,box-shadow .18s ease;
   }
   .tab .tab-ico{font-size:15px;line-height:1;filter:saturate(.9)}
-  .tab .tab-txt{font-size:10.5px;line-height:1.15;letter-spacing:-.04em}
+  .tab .tab-txt{font-size:10.5px;line-height:1.15;letter-spacing:-.04em;text-align:center;word-break:keep-all;overflow-wrap:break-word}
   .tab .tab-num{font-family:Galmuri11,monospace;font-size:8px;letter-spacing:.04em;opacity:.55;margin-left:3px;font-weight:400}
   .tab.is-on{background:var(--paper-2);color:var(--ink);box-shadow:inset 0 2.5px 0 var(--red)}
   .tab:active{transform:translateY(1px)}
@@ -1936,16 +2047,155 @@
     .chcard.hero{grid-column:1 / -1;grid-template-columns:150px minmax(0,1fr)}
     .relmap{height:470px}
   }
+
+  /* ================= 1997 다꾸(스티커 다이어리) ================= */
+  .dk-sprite{position:absolute;width:0;height:0;overflow:hidden}
+  .dkk{
+    position:absolute;pointer-events:none;z-index:2;
+    width:var(--s,42px);line-height:0;
+    filter:drop-shadow(0 2px 3px rgba(70,50,20,.22)) drop-shadow(0 1px 0 rgba(255,255,255,.35));
+  }
+  .dkk svg{display:block;width:100%;height:auto;overflow:visible;transform:rotate(var(--r,-7deg))}
+  @media (prefers-color-scheme: dark){ .dkk{filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))} }
+
+  /* 마스킹테이프 */
+  .mt{
+    position:absolute;pointer-events:none;z-index:2;
+    width:var(--w,74px);height:var(--h,15px);
+    transform:translateX(-50%) rotate(var(--r,-3deg));
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 6px, transparent 6px 12px),
+      linear-gradient(180deg, rgba(246,222,168,.82), rgba(238,206,150,.72));
+    border-left:1px dashed rgba(255,255,255,.55);
+    border-right:1px dashed rgba(255,255,255,.55);
+    box-shadow:0 1px 3px rgba(90,70,30,.16);
+    opacity:.95;
+  }
+  .mt.mint{background:repeating-linear-gradient(90deg, rgba(255,255,255,.2) 0 6px, transparent 6px 12px), linear-gradient(180deg, rgba(186,224,208,.85), rgba(160,206,190,.75))}
+  .mt.dot{background:radial-gradient(circle at 4px 4px, rgba(255,255,255,.7) 1.4px, transparent 1.5px) 0 0/8px 8px, linear-gradient(180deg, rgba(246,196,190,.85), rgba(238,168,164,.75))}
+  .mt.check{background:repeating-conic-gradient(rgba(255,255,255,.8) 0 25%, rgba(247,188,208,.9) 0 50%) 0 0/9px 9px}
+
+  /* 사진 위 테이프 */
+  .stillcard::before{
+    content:"";position:absolute;z-index:2;pointer-events:none;
+    top:-6px;left:-14px;width:52%;height:13px;
+    transform:rotate(-37deg);
+    background:linear-gradient(180deg, rgba(255,250,230,.52), rgba(246,232,198,.42));
+    border-left:1px solid rgba(255,255,255,.5);border-right:1px solid rgba(255,255,255,.5);
+    box-shadow:0 1px 2px rgba(0,0,0,.18);
+  }
+  .ch-photo::before{
+    content:"";position:absolute;z-index:2;pointer-events:none;
+    top:-7px;left:50%;width:56%;height:12px;margin-left:-28%;
+    transform:rotate(-4deg);
+    background:linear-gradient(180deg, rgba(255,250,230,.55), rgba(244,228,190,.45));
+    border-left:1px solid rgba(255,255,255,.5);border-right:1px solid rgba(255,255,255,.5);
+    box-shadow:0 1px 2px rgba(0,0,0,.2);
+  }
+
+  /* 다이어리 속지 위 하트 스티커 */
+  .diary::after{
+    content:"";position:absolute;right:9px;bottom:7px;width:23px;height:23px;
+    pointer-events:none;opacity:.92;transform:rotate(9deg);
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 52C32 52 11 40 11 26.5C11 18 18 12.5 25 12.5C28.8 12.5 32 15.6 32 15.6S35.2 12.5 39 12.5C46 12.5 53 18 53 26.5C53 40 32 52 32 52Z' fill='%23f7a1b2' stroke='%23fff' stroke-width='7' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  }
+
+  /* 컬러 인덱스 탭 */
+  .tab[data-tab="map"]{--tabc:#d97a5e}
+  .tab[data-tab="ency"]{--tabc:#d8a63c}
+  .tab[data-tab="road"]{--tabc:#2c6b67}
+  .tab[data-tab="chars"]{--tabc:#5a6790}
+  .tab::before{
+    content:"";position:absolute;top:0;left:9px;right:9px;height:3px;
+    border-radius:0 0 4px 4px;background:var(--tabc,var(--red));opacity:.55;
+    transition:opacity .18s ease;
+  }
+  .tab.is-on::before{opacity:1;left:5px;right:5px;height:3.5px}
+
+  /* 장식 위치 보정 */
+  .notes{position:relative}
+  .extracol{position:relative}
+  .arch-head{position:relative;padding-right:40px}
+  .map .dkk{z-index:1}
+  .cover .dkk{opacity:.95}
+  @media (max-width:399px){
+    .arch-head{padding-right:34px}
+  }
 </style>
 </head>
 <body>
 
+<!-- 다꾸 스티커 심볼 -->
+<svg class="dk-sprite" aria-hidden="true" focusable="false">
+  <symbol id="dk-crown" viewBox="0 0 64 64">
+    <path d="M32 9.5 39.6 20.4 51 13.5 48 36H16L13 13.5l11.4 6.9z" fill="#f4c95d" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M32 9.5 39.6 20.4 51 13.5 48 36H16L13 13.5l11.4 6.9z" fill="none" stroke="#b98a22" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M17.5 41.5h29" stroke="#b98a22" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="32" cy="7.5" r="2.6" fill="#a8d3a0" stroke="#fff" stroke-width="2"/>
+    <circle cx="12.5" cy="11.5" r="2.6" fill="#f7a1b2" stroke="#fff" stroke-width="2"/>
+    <circle cx="51.5" cy="11.5" r="2.6" fill="#8fbfd8" stroke="#fff" stroke-width="2"/>
+  </symbol>
+  <symbol id="dk-pager" viewBox="0 0 64 64">
+    <rect x="3" y="3" width="58" height="58" rx="17" fill="#fff"/>
+    <rect x="15" y="17" width="34" height="30" rx="6" fill="#e8e2d0" stroke="#1b2440" stroke-width="2.3"/>
+    <rect x="19" y="21" width="26" height="12" rx="2" fill="#a9cf98" stroke="#1b2440" stroke-width="1.6"/>
+    <text x="32" y="30.5" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#173a1c">486</text>
+    <path d="M21 38.5h8M33 38.5h5" stroke="#1b2440" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M44 17v-3" stroke="#1b2440" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="dk-star" viewBox="0 0 64 64">
+    <path d="M32 8.5l7.1 14.8 16.2 2.1-11.9 11.2 3 15.9L32 45.6 17.6 52.5l3-15.9L8.7 25.4l16.2-2.1z" fill="#ffe08a" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M32 8.5l7.1 14.8 16.2 2.1-11.9 11.2 3 15.9L32 45.6 17.6 52.5l3-15.9L8.7 25.4l16.2-2.1z" fill="none" stroke="#d8a63c" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="dk-spark" viewBox="0 0 64 64">
+    <path d="M32 5 37 27 59 32 37 37 32 59 27 37 5 32 27 27z" fill="#ffe9a0" stroke="#fff" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M32 5 37 27 59 32 37 37 32 59 27 37 5 32 27 27z" fill="none" stroke="#e0b24a" stroke-width="1.2" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="dk-heart" viewBox="0 0 64 64">
+    <path d="M32 53C32 53 10 40 10 26.5 10 17.5 17 12 24.5 12c4 0 7.5 3.2 7.5 3.2S35.5 12 39.5 12C47 12 54 17.5 54 26.5 54 40 32 53 32 53Z" fill="#f7a1b2" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M21 21.5c1.8-2 4.6-2.2 6.4-.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+  </symbol>
+  <symbol id="dk-smile" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="24" fill="#ffd76e" stroke="#fff" stroke-width="7"/>
+    <circle cx="32" cy="32" r="24" fill="none" stroke="#d8a63c" stroke-width="1.4"/>
+    <circle cx="24" cy="27" r="2.9" fill="#4a3410"/>
+    <circle cx="40" cy="27" r="2.9" fill="#4a3410"/>
+    <path d="M22.5 35.5c2.6 4.4 6 6.5 9.5 6.5s6.9-2.1 9.5-6.5" fill="none" stroke="#4a3410" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="dk-clover" viewBox="0 0 64 64">
+    <g fill="#8ec48b" stroke="#fff" stroke-width="6" stroke-linejoin="round">
+      <circle cx="23.5" cy="23.5" r="10"/><circle cx="40.5" cy="23.5" r="10"/>
+      <circle cx="23.5" cy="40.5" r="10"/><circle cx="40.5" cy="40.5" r="10"/>
+    </g>
+    <g fill="#7cb87a">
+      <circle cx="23.5" cy="23.5" r="8"/><circle cx="40.5" cy="23.5" r="8"/>
+      <circle cx="23.5" cy="40.5" r="8"/><circle cx="40.5" cy="40.5" r="8"/>
+    </g>
+    <path d="M32 44c0 6-1 9-3 13" fill="none" stroke="#5f9b5c" stroke-width="3.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="dk-ribbon" viewBox="0 0 64 64">
+    <path d="M32 32 11 18.5c-3.2 6.4-3.2 20.6 0 27L32 32z" fill="#f7a1b2" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M32 32 53 18.5c3.2 6.4 3.2 20.6 0 27L32 32z" fill="#f7a1b2" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M32 38 27.5 55l4.5-3.6 4.5 3.6z" fill="#ef8fa1" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="32" cy="32" r="6.4" fill="#ef8fa1" stroke="#fff" stroke-width="4.5"/>
+  </symbol>
+  <symbol id="dk-tape" viewBox="0 0 64 64">
+    <rect x="3" y="3" width="58" height="58" rx="17" fill="#fff"/>
+    <rect x="11" y="19" width="42" height="26" rx="4" fill="#4b5169" stroke="#1b2440" stroke-width="2"/>
+    <rect x="17" y="24" width="30" height="10" rx="2" fill="#d6dfec" stroke="#1b2440" stroke-width="1.4"/>
+    <circle cx="24" cy="29" r="3" fill="#4b5169"/><circle cx="40" cy="29" r="3" fill="#4b5169"/>
+    <path d="M18 41h28" stroke="#cfd8e6" stroke-width="2"/>
+    <path d="M25 51h14" stroke="#8b93a8" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
 <div class="stage">
   <main class="book" id="book">
+    <span class="mt check" aria-hidden="true" style="top:-8px;left:50%;--w:96px;--r:-2.5deg"></span>
     <header class="head">
       <div>
         <p class="kicker">비밀 수첩 · NO. 486</p>
-        <h1>은성여고 <em>비밀 수첩</em></h1>
+        <h1>은성여고 <em>비밀 수첩<span class="crown-h" aria-hidden="true"><svg viewBox="0 0 32 24"><path d="M3.2 19.5 5.4 6.8 12 11.2 16 4.2 20 11.2 26.6 6.8 28.8 19.5z" fill="#eebf42" stroke="#8d6512" stroke-width="1.3" stroke-linejoin="round"/><path d="M3.4 19.6h25.2" stroke="#8d6512" stroke-width="1.6" stroke-linecap="round"/><circle cx="5.4" cy="5.8" r="1.4" fill="#eebf42" stroke="#8d6512" stroke-width=".9"/><circle cx="16" cy="3.2" r="1.4" fill="#eebf42" stroke="#8d6512" stroke-width=".9"/><circle cx="26.6" cy="5.8" r="1.4" fill="#eebf42" stroke="#8d6512" stroke-width=".9"/></svg></span></em></h1>
         <p class="sub">1997 · 세라가 전학 온 가을 · 5곳의 기록</p>
       </div>
       <div class="head-right">
@@ -1978,20 +2228,20 @@
 
     <section class="watchbar" aria-label="1화 영상 보기">
       <div class="wb-head">
-        <span class="wb-play" aria-hidden="true">▶</span>
-        <div class="wb-text">
-          <p class="wb-kicker">VHS · 한입극장 · 1화 공개</p>
-          <p class="wb-title">1997, 빵떡공주 <span>486</span></p>
-          <p class="wb-caption">은성여고 1화 — 지금 실제 영상으로</p>
+        <p class="wb-strip"><span>VIDEO CASSETTE</span><span>SP 00:00:47 · T-120</span></p>
+        <div class="wb-label">
+          <p class="wb-kicker">1997, 한입극장 · 1화 공개</p>
+          <p class="wb-title">빵<span class="crown-t">떡<svg class="crown-mini" viewBox="0 0 32 24" aria-hidden="true"><path d="M3.2 19.5 5.4 6.8 12 11.2 16 4.2 20 11.2 26.6 6.8 28.8 19.5z" fill="#eebf42" stroke="#8d6512" stroke-width="1.3" stroke-linejoin="round"/><path d="M3.4 19.6h25.2" stroke="#8d6512" stroke-width="1.6" stroke-linecap="round"/><circle cx="5.4" cy="5.8" r="1.4" fill="#eebf42" stroke="#8d6512" stroke-width=".9"/><circle cx="16" cy="3.2" r="1.4" fill="#eebf42" stroke="#8d6512" stroke-width=".9"/><circle cx="26.6" cy="5.8" r="1.4" fill="#eebf42" stroke="#8d6512" stroke-width=".9"/></svg></span>공주 <span class="num">486</span></p>
+          <p class="wb-caption">은성여고 1화 · 영상으로 보기</p>
         </div>
-        <span class="wb-tc" aria-hidden="true">SP 00:00:47</span>
+        <span class="wb-new" aria-hidden="true">신작<b>1화</b></span>
       </div>
       <div class="wb-actions">
         <a class="watchlink primary" href="https://www.youtube.com/shorts/H_erv7-cM5M" rel="noopener">
           <span aria-hidden="true">📺</span>
           <span class="wl-txt">
-            <b>1화 실제 영상 보기</b>
-            <small>1997, 빵떡공주 486 · 1화 보러 가기</small>
+            <b>1화 영상 보기</b>
+            <small>1997, 빵떡공주 486 · 1화 본편</small>
           </span>
         </a>
         <div class="wb-row2">
@@ -2005,6 +2255,7 @@
     <div class="spread">
       <section class="map-col" aria-label="은성여고 주변 지도">
         <div class="map" id="map">
+          <span class="dkk" aria-hidden="true" style="left:4%;top:3%;--s:24px;--r:-15deg"><svg viewBox="0 0 64 64"><use href="#dk-star"/></svg></span>
           <svg class="map-svg" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
             <g vector-effect="non-scaling-stroke" fill="none" stroke="#8a7a55" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round">
               <!-- roads -->
@@ -2167,13 +2418,15 @@
       </section>
 
       <aside class="notes">
+          <span class="dkk" aria-hidden="true" style="top:-7px;right:2px;--s:24px;--r:11deg"><svg viewBox="0 0 64 64"><use href="#dk-ribbon"/></svg></span>
+          <span class="dkk" aria-hidden="true" style="top:20px;right:36px;--s:14px;--r:-16deg"><svg viewBox="0 0 64 64"><use href="#dk-spark"/></svg></span>
           <h2 class="notes-title">수첩 목차</h2>
           <ol class="toc" id="toc"></ol>
 
           <h2 class="notes-title" style="margin-top:16px">방문 스탬프</h2>
           <div class="stampboard" id="stampboard" aria-hidden="true"></div>
 
-          <p class="notes-title" style="margin-top:16px">등장인물 · 눌러서 비밀노트</p>
+          <p class="notes-title" style="margin-top:16px">등장인물 · 비밀노트</p>
           <div class="people" aria-label="등장인물 비밀노트">
             <button class="chip chip-btn" type="button" data-char="sera"><b>세라</b> 0점 전학생</button>
             <button class="chip chip-btn" type="button" data-char="taeoh"><b>태오</b> 말없는 우산</button>
@@ -2196,8 +2449,9 @@
 
     <section class="extra">
       <div class="extracol">
+        <span class="dkk" aria-hidden="true" style="top:-6px;right:0;--s:24px;--r:-10deg"><svg viewBox="0 0 64 64"><use href="#dk-smile"/></svg></span>
         <h2 class="notes-title">🎒 1997 소품함</h2>
-        <p class="extranote">수첩 사이에 끼워 둔 그해의 물건들. 눌러서 꺼내 보세요.</p>
+        <p class="extranote">수첩 사이에 끼워 둔 그해의 물건들이에요. 하나씩 꺼내 보세요.</p>
         <ul class="props" id="props"></ul>
       </div>
 
@@ -2237,9 +2491,9 @@
 
     <section class="photoband">
       <h2 class="notes-title">📸 비하인드 스틸 갤러리</h2>
-      <p class="extranote">힉스필드로 뽑은 1화·2화 비하인드 5장. 눌러서 크게 보세요.</p>
+      <p class="extranote">1화·2화 비하인드 5장이에요. 눌러서 크게 볼 수 있어요.</p>
       <ul class="stills" id="stills"></ul>
-      <p class="extranote" style="margin-top:10px">📍 로케 노트 — 03 미소의집 즉석떡볶이의 모티브는 서문여고 정문 골목(방배동 동광로12가길)의 실제 가게 ‘미소의집 즉석떡볶이’. 가스버너에 냄비를 올려 끓여 내던 그 집의 냄새를, 1997년 은성여고 앞으로 옮겨 왔다.</p>
+      <p class="extranote" style="margin-top:10px">📍 로케 노트 — 미소의집 즉석떡볶이는 서문여고 정문 골목(방배동 동광로12가길)의 실제 가게가 모티브예요. 가스버너에 냄비를 올려 끓여 내던 그 집의 냄새를, 1997년 은성여고 앞으로 옮겨 왔습니다.</p>
     </section>
 
     </div><!-- /view-map -->
@@ -2248,9 +2502,10 @@
     <!-- ============ 인물 · 관계도 ============ -->
     <div class="view" id="view-chars" role="tabpanel" aria-labelledby="tab-chars" hidden>
       <div class="arch-head">
+        <span class="dkk" aria-hidden="true" style="top:0;right:2px;--s:30px;--r:8deg"><svg viewBox="0 0 64 64"><use href="#dk-pager"/></svg></span>
         <p class="arch-kicker">CHARACTERS · 1997 은성여고</p>
         <h2 class="arch-title">인물 · 관계도 <small>5명 · 이 수첩의 주인은 한세라</small></h2>
-        <p class="arch-desc">관계도 한가운데에 선 사람이 <b>한세라</b>다. 얼굴을 누르면 그 사람만의 <b>비밀노트</b>가 열리고, 아래 카드가 같이 켜진다. 태오·도현·진우는 점선으로 묶인 <b>킹카 3인방</b> — 3년째 같은 자리다. <b>486</b>의 정답과 정체는 스포일러 버튼 뒤에 가려 두었다.</p>
+        <p class="arch-desc">관계도 한가운데에 선 사람은 <b>한세라</b>예요. 얼굴을 누르면 그 사람만의 <b>비밀노트</b>가 열리고, 아래 카드도 같이 켜져요. 태오·도현·진우는 점선으로 묶인 <b>킹카 3인방</b> — 3년째 같은 자리이고, <b>486</b>의 정답과 정체는 스포일러 버튼 뒤에 가려 두었어요.</p>
         <div class="chbar">
           <button class="spbtn" id="spBtn" type="button" aria-pressed="false" aria-controls="view-chars">🙈 스포일러 보기</button>
           <span class="chbar-hint">486의 정답 · 공주 정체는 가려 두었습니다</span>
@@ -2321,7 +2576,7 @@
         </div>
         <p class="relfoot">
           <b>굵은 선</b> 486 · 약속 → 진심 &nbsp;/&nbsp; <b>점선</b> 한쪽만 향하는 마음 &nbsp;/&nbsp;
-          <b>둥근 점선</b> 킹카 3인방(태오·도현·진우) — 3년째 같은 자리, 세라가 그 자리에 하나 더 앉았다.
+          <b>둥근 점선</b> 킹카 3인방(태오·도현·진우) — 3년째 같은 자리예요. 세라가 그 자리에 하나 더 앉았고요.
         </p>
       </section>
 
@@ -2401,7 +2656,7 @@
             <p class="ch-kicker">NO.05 · THE QUEEN</p>
             <h3 class="ch-name">차유진</h3>
             <p class="ch-role">은성여고 퀸카 · 서열 1위 · <b>태오를 좋아함</b></p>
-            <p class="ch-desc">견제하고 질투한다. 후반부에 사람이 되고, 어느 날 미움의 이유가 짝사랑과 두려움임이 드러난다.</p>
+            <p class="ch-desc">견제하고 질투하지만, 후반부에 미움의 이유가 짝사랑과 두려움임이 드러난다.</p>
             <ul class="ch-tags"><li>#딸기 립글로스</li><li>#워크맨 누명</li><li>#퀸카</li><li>#30m 대기 구역</li></ul>
             <blockquote class="ch-quote">“네가… 진짜 공주면, 나는 뭐가 돼?”</blockquote>
             <button class="ch-note" type="button" data-char="yujin">📓 유진의 비밀노트</button>
@@ -2420,19 +2675,20 @@
         </dl>
       </section>
 
-      <p class="charfoot">📓 비밀노트는 5인 — 한세라 · 강태오 · 윤도현 · 한진우 · 차유진. 노트 위쪽 탭에서 바로 넘길 수 있고, 비밀 지도 사이드바의 인물 칩·관계도의 얼굴·아래 카드 어디서 눌러도 같은 곳으로 열립니다.</p>
+      <p class="charfoot">📓 비밀노트는 다섯 권 — 한세라 · 강태오 · 윤도현 · 한진우 · 차유진. 위쪽 탭으로 한 사람씩 넘겨 볼 수 있어요.</p>
     </div>
 
     <!-- ============ 1997 백과 ============ -->
     <div class="view" id="view-ency" role="tabpanel" aria-labelledby="tab-ency" hidden>
       <div class="arch-head">
+        <span class="dkk" aria-hidden="true" style="top:0;right:2px;--s:30px;--r:7deg"><svg viewBox="0 0 64 64"><use href="#dk-pager"/></svg></span>
         <p class="arch-kicker">1997 ARCHIVE · 고증 자료집</p>
-        <h2 class="arch-title">1997 백과 <small>7갈래 · 카드를 눌러 펼치기</small></h2>
-        <p class="arch-desc">방배동·서문여고 리서치와 50편 스토리 바이블의 고증을 갈래별로 접어 두었다. 위 칩으로 갈래를 좁히거나, 찾는 말을 쳐서 바로 꺼내 보세요.</p>
+        <h2 class="arch-title">1997 백과 <small>7갈래 · 카드를 누르면 펼쳐져요</small></h2>
+        <p class="arch-desc">방배동·서문여고 리서치와 50편 스토리 바이블의 고증을 갈래별로 접어 두었어요. 위 갈래 버튼으로 좁히거나, 찾는 말을 쳐서 바로 꺼내 보세요.</p>
         <p class="arch-legend">
           <span><span class="badge ok">확인</span> 공식·언론</span>
           <span><span class="badge mem">기억</span> 동문 증언·관행</span>
-          <span><span class="badge warn">미확인</span> 사실로 쓰지 말 것</span>
+          <span><span class="badge warn">미확인</span> 더 확인할 것</span>
           <span><span class="badge no">금지</span> 틀리기 쉬운 것</span>
         </p>
       </div>
@@ -2442,15 +2698,16 @@
       </div>
       <div class="cards" id="encyCards"></div>
       <p class="empty" id="encyEmpty" hidden>이 갈래에서는 찾지 못했어요. 다른 낱말로 한 번 더 찾아보세요.</p>
-      <p class="arch-foot">출처 · 1997_bangbae_seomun_research.md / 1997_50ep_story_bible.md / 1997_ep3_and_arcs_research.md<br>연도·가격·실명은 위 등급을 확인하고 대사에 넣는다 — 확인 안 된 것은 사실로 말하지 않는다.</p>
+      <p class="arch-foot">출처 · 방배동·서문여고 리서치 노트 / 50편 스토리 바이블 / 3화·아크 리서치<br>연도·가격·이름은 위 등급표를 한 번 더 확인하고, 확인되지 않은 것은 사실로 단정하지 않습니다.</p>
     </div>
 
     <!-- ============ 에피소드 로드맵 ============ -->
     <div class="view" id="view-road" role="tabpanel" aria-labelledby="tab-road" hidden>
       <div class="arch-head">
+        <span class="dkk" aria-hidden="true" style="top:0;right:2px;--s:30px;--r:-8deg"><svg viewBox="0 0 64 64"><use href="#dk-crown"/></svg></span>
         <p class="arch-kicker">EPISODE ROADMAP · 1997.10.30 ~</p>
-        <h2 class="arch-title">에피소드 로드맵 <small>1~4화 확정 · 10~15화 열어 둠 · 한 화 60초</small></h2>
-        <p class="arch-desc">1~4화는 확정 흐름 — 제목 · 3초 훅 · 소품/CF · 핵심 포인트. 5화 이후는 50편 바이블에서 골라 쓸 후보 아크라, 반응을 보며 순서를 바꿉니다. 시즌 칩으로 좁혀 볼 수 있다.</p>
+        <h2 class="arch-title">에피소드 로드맵 <small>1~4화 확정 · 10~15화는 열린 기획 · 한 화 60초</small></h2>
+        <p class="arch-desc">1~4화는 확정된 흐름이에요 — 제목 · 첫 3초 · 소품/CF · 핵심 포인트. 5화부터는 50편 바이블에서 골라 쓸 이야기이고, 반응을 보며 순서를 바꿔 갑니다. 위 시즌 버튼으로 좁혀 볼 수 있어요.</p>
         <p class="extranote">✅ 확정 — 1화 빵점 세례 · 2화 오빠들(12/13) · 3화 도둑 누명(12/20) · 4화 프랑스어 시간(12/27)</p>
         <p class="extranote" style="margin-top:2px">🎡 열어 둔 큰 사건 후보 — 로라장 커플 타임(누가 세라 손을 잡나) · 과천 서울랜드 소풍(4호선 대공원역·코끼리열차) · 비 오는 날 체육 창고와 태오의 우산 · 486 정체 회수(마지막 즈음)</p>
       </div>
@@ -2490,7 +2747,7 @@
             <li>졸업식 → 정비소 앞 → 목장갑을 벗은 손, 세라가 열쇠를 건넨다</li>
             <li>“이거, 원래 주인 있어요” — 20화 대사 콜백</li>
             <li>마지막 3초, 486 대신 두 사람의 그림자가 겹친다</li>
-            <li>리스크: 신데렐라 역전 → 마지막 대사를 ‘공주’가 아닌 ‘열쇠’로</li>
+            <li>주의 · 신데렐라 역전으로 읽히지 않게, 마지막 대사를 ‘공주’가 아닌 ‘열쇠’로</li>
           </ul>
         </article>
         <article class="endcard">
@@ -2504,7 +2761,7 @@
             <li>졸업식 → 비행기 → 삐삐 대신 PC통신·이메일</li>
             <li>2002년 부스 앞, 세라가 486을 찍는다</li>
             <li>마지막 3초 — 부스 옆 ‘공중전화 철거 예정’ 안내</li>
-            <li>리스크: 열린 결말 불호 → 엔딩 카드에 “시즌2에서 답” 명시</li>
+            <li>주의 · 열린 결말을 아쉬워할 수 있으니 엔딩 카드에 “시즌2에서 답”을 밝힌다</li>
           </ul>
         </article>
         <article class="endcard">
@@ -2521,7 +2778,7 @@
           </ul>
         </article>
       </div>
-      <p class="road-foot"><b>추천 조합</b> — 본편은 A안으로 완결하고, A안 마지막 3초에 B안의 씨앗(2002년 부스)을 1초 심는다. C안은 본편 직후 외전 3편(유진·도현·진우)으로.<br><b>금지선</b> — 실명·실제 학교명·브랜드 로고 노출 금지 / CM송 금지(Content ID) / DDR·펌프·EZ2DJ는 1999년 이후 / ‘얼짱’은 2000년대 / 즉석떡볶이 가격 단정 금지.</p>
+      <p class="road-foot"><b>추천 조합</b> — 본편은 A안으로 완결하고, A안 마지막 3초에 B안의 씨앗(2002년 부스)을 1초 심는다. C안은 본편 직후 외전 3편(유진·도현·진우)으로.<br><b>금지 규칙</b> — 실명·실제 학교명·브랜드 로고 노출 금지 / CM송 금지(Content ID) / DDR·펌프·EZ2DJ는 1999년 이후 / ‘얼짱’은 2000년대 / 즉석떡볶이 가격 단정 금지.</p>
     </div>
   </main>
 </div>
@@ -2555,12 +2812,12 @@
     <div class="lines" id="spotLines"></div>
     <p class="memo" id="spotMemo"></p>
     <div class="watch-in" id="spotWatch" hidden>
-      <p class="watch-in-kicker">📺 이 장면, 실제 영상으로</p>
+      <p class="watch-in-kicker">📺 이 장면, 영상으로 보기</p>
       <a class="watchlink primary" href="https://www.youtube.com/shorts/H_erv7-cM5M" rel="noopener">
         <span aria-hidden="true">📺</span>
         <span class="wl-txt">
-          <b>1화 실제 영상 보기</b>
-          <small>1997, 빵떡공주 486 · 1화 보러 가기</small>
+          <b>1화 영상 보기</b>
+          <small>1997, 빵떡공주 486 · 1화 본편</small>
         </span>
       </a>
       <div class="wb-row2">
@@ -2605,6 +2862,7 @@
 <div class="modal" id="introModal" hidden>
   <div class="backdrop"></div>
   <div class="cover" role="dialog" aria-modal="true" aria-labelledby="coverTitle" tabindex="-1">
+    <span class="dkk" aria-hidden="true" style="top:14px;right:16px;--s:30px;--r:12deg"><svg viewBox="0 0 64 64"><use href="#dk-heart"/></svg></span>
     <p class="cover-kicker">1997 · 은성여고 · 비밀 수첩</p>
     <h1 id="coverTitle">은성여고<br>비밀 수첩</h1>
     <div class="cover-rule"></div>
@@ -3010,7 +3268,7 @@
   /* ---------------- 워크맨 플레이리스트 ---------------- */
   var TRACKS = [
     { side:"A", no:"A1", artist:"H.O.T.", title:"행복", year:"1997. 7", album:"2집 Wolf and Sheep",
-      scene:"교실 창가, 세라가 처음 웃는 장면 — 1997년 전국 교실을 휩쓴 1세대 아이돌의 소녀 감성 테마." },
+      scene:"교실 창가, 세라가 처음 웃는 장면 — 1997년 전국 교실을 휩쓴 1세대 아이돌의 소녀 감성." },
     { side:"A", no:"A2", artist:"H.O.T.", title:"캔디", year:"1996. 9", album:"1집 We Hate All Kinds of Violence",
       scene:"쉬는 시간 복도, 다 같이 어깨 들썩이던 율동 — 1997년 1월까지 교실에서 계속 불렸다." },
     { side:"A", no:"A3", artist:"젝스키스", title:"학원별곡", year:"1997. 4", album:"1집 학원별곡",
@@ -3905,7 +4163,7 @@
         html += '<article class="epcard' + (e[7] ? ' star' : '') + '" data-s="' + e[1] + '">';
         html += '<div class="ep-top"><span class="ep-no">EP ' + (e[0] < 10 ? '0' + e[0] : e[0]) + '</span><h4 class="ep-title">' + e[3] + '</h4>' + (e[7] ? '<span class="ep-star">' + e[7] + '</span>' : '') + '<span class="ep-date">' + e[2] + '</span></div>';
         html += '<dl>';
-        html += '<div class="ep-row"><dt>3초 훅</dt><dd>' + e[4] + '</dd></div>';
+        html += '<div class="ep-row"><dt>첫 3초</dt><dd>' + e[4] + '</dd></div>';
         html += '<div class="ep-row"><dt>소품</dt><dd>' + e[5] + '</dd></div>';
         html += '<div class="ep-row dim"><dt>포인트</dt><dd>' + e[6] + '</dd></div>';
         html += '</dl></article>';
