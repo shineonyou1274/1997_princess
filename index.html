@@ -417,6 +417,9 @@
   }
   @media (prefers-color-scheme: dark){ .chip{background:rgba(255,255,255,.04)} }
   .chip b{color:var(--ink);font-size:11.5px;font-weight:600}
+  .chip-btn{cursor:pointer;font:inherit;font-size:11px;transition:border-color .16s ease,background .16s ease}
+  .chip-btn:hover,.chip-btn:focus-visible{border-color:var(--red);background:rgba(191,69,48,.08)}
+  .chip-btn:focus-visible{outline:2px solid var(--red-2);outline-offset:2px}
 
   .footnote{
     margin-top:16px;
@@ -1462,7 +1465,7 @@
   /* ---------- 갈래 탭 (비밀 지도 · 1997 백과 · 50편 로드맵) ---------- */
   .tabs{
     position:sticky;top:0;z-index:25;
-    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;
     margin:0 -3px 13px;padding:8px 3px 0;
     background:var(--paper);
   }
@@ -1479,7 +1482,7 @@
     transition:background .18s ease,color .18s ease,box-shadow .18s ease;
   }
   .tab .tab-ico{font-size:15px;line-height:1;filter:saturate(.9)}
-  .tab .tab-txt{font-size:11px;line-height:1.15}
+  .tab .tab-txt{font-size:10.5px;line-height:1.15;letter-spacing:-.04em}
   .tab .tab-num{font-family:Galmuri11,monospace;font-size:8px;letter-spacing:.04em;opacity:.55;margin-left:3px;font-weight:400}
   .tab.is-on{background:var(--paper-2);color:var(--ink);box-shadow:inset 0 2.5px 0 var(--red)}
   .tab:active{transform:translateY(1px)}
@@ -1487,8 +1490,8 @@
 
   .view{min-width:0}
   .view[hidden]{display:none}
-  body[data-view="ency"] .dock,body[data-view="road"] .dock{display:none}
-  body[data-view="ency"] .stage,body[data-view="road"] .stage{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  body[data-view="ency"] .dock,body[data-view="road"] .dock,body[data-view="chars"] .dock{display:none}
+  body[data-view="ency"] .stage,body[data-view="road"] .stage,body[data-view="chars"] .stage{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 
   /* ---------- 1997 백과 ---------- */
   .arch-head{padding:2px 3px 5px;border-bottom:1.5px dashed var(--line);margin-bottom:11px}
@@ -1690,12 +1693,215 @@
     .layer .ly-q{font-size:11.5px}
   }
   @media (min-width:860px){
-    .tabs{grid-template-columns:repeat(3,186px);justify-content:start}
+    .tabs{grid-template-columns:repeat(4,186px);justify-content:start}
     .arch-desc{max-width:780px}
   }
   @media (min-width:1080px){
     .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
     .ep-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+
+  /* ---------- 인물 · 관계도 ---------- */
+  .chbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}
+  .spbtn{
+    display:inline-flex;align-items:center;gap:5px;
+    border:1px dashed rgba(191,69,48,.55);border-radius:999px;
+    background:rgba(191,69,48,.07);color:var(--red);
+    font-size:10.5px;font-weight:700;letter-spacing:-.02em;
+    padding:5px 10px;cursor:pointer;
+  }
+  .spbtn[aria-pressed="true"]{background:var(--red);color:#fff4e6;border-style:solid}
+  .spbtn:focus-visible{outline:2px solid var(--red-2);outline-offset:2px}
+  .chbar-hint{font-size:10px;color:var(--ink-soft);letter-spacing:-.01em;line-height:1.4}
+
+  .relcard{
+    border:1px solid var(--line);border-radius:14px;
+    background:linear-gradient(180deg,rgba(255,255,255,.46),rgba(255,255,255,.12));
+    padding:8px 6px 10px;margin:0 0 13px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  @media (prefers-color-scheme: dark){ .relcard{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015))} }
+  .relhead{display:flex;align-items:center;gap:6px;padding:1px 5px 3px;flex-wrap:wrap}
+  .relhead h3{font-family:Hahmlet,serif;font-size:12.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+  .relhead .rh-dot{width:6px;height:6px;border-radius:50%;background:var(--red);flex:0 0 auto}
+  .relhead small{font-family:Galmuri11,monospace;font-size:8px;color:var(--ink-soft);letter-spacing:.02em}
+  .rellink{
+    margin-left:auto;flex:0 0 auto;
+    border:1px solid var(--line);background:var(--paper-2);
+    color:var(--ink-soft);font-size:9.5px;border-radius:999px;padding:2px 8px;cursor:pointer;
+  }
+  .rellink[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .rellink:focus-visible{outline:2px solid var(--red-2);outline-offset:2px}
+
+  .relmap{position:relative;height:434px;max-width:540px;margin:0 auto}
+  .relmap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .rline{stroke:var(--ink-soft);stroke-opacity:.4;stroke-width:1.5;fill:none;transition:stroke-opacity .2s ease}
+  .rline.main{stroke:var(--red);stroke-opacity:.9;stroke-width:2.6}
+  .rline.one{stroke-dasharray:5 5}
+  .relmap[data-focus] .rline{stroke-opacity:.1}
+  .relmap[data-focus] .rline.on{stroke-opacity:.92}
+
+  .rnode{
+    position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);
+    display:grid;justify-items:center;gap:2px;width:88px;padding:0;
+    border:0;background:none;color:inherit;cursor:pointer;z-index:3;
+    transition:opacity .2s ease,filter .2s ease;
+  }
+  .rn-face{
+    width:56px;height:56px;border-radius:50%;overflow:hidden;
+    border:2px solid var(--paper-2);background:var(--paper-3);
+    box-shadow:0 3px 10px rgba(60,45,15,.3);
+    transition:box-shadow .2s ease,border-color .2s ease;
+  }
+  .rn-face img{width:100%;height:100%;object-fit:cover;display:block;object-position:50% 24%}
+  .rn-name{
+    font-size:10.5px;font-weight:800;letter-spacing:-.03em;line-height:1.1;
+    background:var(--paper-2);border:1px solid var(--line);border-radius:999px;
+    padding:1px 7px;white-space:nowrap;
+  }
+  .rn-role{
+    font-family:Galmuri11,monospace;font-size:7px;line-height:1.25;letter-spacing:-.01em;
+    color:var(--ink-soft);text-align:center;white-space:nowrap;
+  }
+  .rnode.hero{width:104px;z-index:4}
+  .rnode.hero .rn-face{width:88px;height:88px;border-width:2.5px;border-color:var(--gold);
+    box-shadow:0 0 0 4px rgba(216,166,60,.24),0 9px 22px rgba(110,75,20,.34)}
+  .rnode.hero .rn-name{font-size:13px;background:var(--red);border-color:var(--red);color:#fff5e7;padding:1px 10px}
+  .rnode.hero .rn-role{font-size:8px;color:var(--red);font-weight:700}
+  .rnode.cluster{width:96px}
+  .rn-cluster{
+    display:grid;justify-items:center;gap:0;
+    padding:4px 7px;border-radius:9px;border:1.5px dashed rgba(27,36,64,.3);
+    background:var(--paper-2);box-shadow:0 2px 7px rgba(60,45,15,.16);
+  }
+  .rn-cluster b{font-size:9.5px;letter-spacing:-.03em;line-height:1.2}
+  .rn-cluster small{font-family:Galmuri11,monospace;font-size:6.5px;color:var(--ink-soft);line-height:1.3;white-space:nowrap}
+  .rnode.is-dim{opacity:.42;filter:saturate(.55)}
+  .rnode.is-on .rn-face{border-color:var(--red);box-shadow:0 0 0 4px rgba(191,69,48,.2),0 6px 16px rgba(90,25,10,.3)}
+  .rnode.is-on .rn-name{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .rnode:focus-visible{outline:2px solid var(--red-2);outline-offset:4px;border-radius:12px}
+
+  .rlabel{
+    position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:2;
+    font-family:Galmuri11,monospace;font-size:8px;line-height:1.2;letter-spacing:-.02em;
+    padding:2px 6px;border-radius:999px;background:var(--paper-2);border:1px solid var(--line);
+    color:var(--ink-soft);white-space:nowrap;pointer-events:none;
+    box-shadow:0 1px 3px rgba(60,45,15,.08);transition:opacity .2s ease;
+  }
+  .rlabel b{color:var(--ink);font-weight:700}
+  .rlabel.main{background:var(--red);border-color:var(--red);color:#fff3e2;font-size:8.5px}
+  .rlabel.main b{color:#fff}
+  .relmap[data-focus] .rlabel{opacity:.24}
+  .relmap[data-focus] .rlabel.on{opacity:1}
+
+  .relfoot{
+    margin:4px 6px 0;padding-top:7px;border-top:1px dashed var(--line);
+    font-family:Galmuri11,monospace;font-size:8px;line-height:1.7;color:var(--ink-soft);letter-spacing:.01em;
+  }
+  .relfoot b{color:var(--ink)}
+
+  /* 등장인물 카드 */
+  .chargrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+  .chcard{
+    position:relative;min-width:0;
+    display:grid;grid-template-columns:94px minmax(0,1fr);gap:10px;
+    padding:9px;border:1px solid var(--line);border-radius:12px;
+    background:rgba(255,255,255,.3);
+    transition:box-shadow .2s ease,border-color .2s ease;
+  }
+  @media (prefers-color-scheme: dark){ .chcard{background:rgba(255,255,255,.04)} }
+  .chcard.is-on{border-color:rgba(191,69,48,.5);box-shadow:0 0 0 1.5px rgba(191,69,48,.28),0 8px 20px rgba(120,40,20,.12)}
+  .chcard.hero{
+    grid-template-columns:112px minmax(0,1fr);
+    border:1.5px solid rgba(216,166,60,.6);
+    background:linear-gradient(158deg,rgba(255,247,225,.8),rgba(255,255,255,.16));
+    box-shadow:0 8px 22px rgba(170,125,30,.14);
+  }
+  @media (prefers-color-scheme: dark){ .chcard.hero{background:linear-gradient(158deg,rgba(240,201,106,.14),rgba(255,255,255,.02))} }
+  .chcard.hero.is-on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(216,166,60,.4),0 10px 24px rgba(150,105,20,.2)}
+  .ch-photo{
+    position:relative;padding:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;
+    background:var(--paper-3);cursor:pointer;aspect-ratio:4 / 5;align-self:start;width:100%;
+  }
+  .ch-photo img{width:100%;height:100%;object-fit:cover;display:block;object-position:50% 18%}
+  .ch-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;
+    background:linear-gradient(to top,rgba(16,20,34,.62),rgba(16,20,34,0));pointer-events:none}
+  .ch-photo-tag{
+    position:absolute;left:4px;bottom:3px;z-index:1;
+    font-family:Galmuri11,monospace;font-size:7px;letter-spacing:.02em;
+    color:#fff2d9;background:rgba(16,20,34,.5);border-radius:3px;padding:1px 3px;
+  }
+  .ch-photo:focus-visible{outline:2px solid var(--red-2);outline-offset:2px}
+  .ch-body{min-width:0;display:grid;gap:4px;align-content:start}
+  .ch-kicker{font-family:Galmuri11,monospace;font-size:7.5px;letter-spacing:.08em;color:var(--red)}
+  .ch-name{
+    font-family:Hahmlet,serif;font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.15;
+    display:flex;align-items:center;gap:5px;flex-wrap:wrap;
+  }
+  .chcard.hero .ch-name{font-size:20px}
+  .ch-main{
+    font-family:Galmuri11,monospace;font-size:7px;letter-spacing:.04em;font-weight:400;
+    color:#3a2a00;background:linear-gradient(180deg,var(--gold-2),var(--gold));
+    border-radius:3px;padding:1.5px 5px;
+  }
+  .ch-role{font-size:10.5px;line-height:1.45;color:var(--ink-soft);letter-spacing:-.02em}
+  .ch-role b{color:var(--ink)}
+  .ch-desc{font-size:11px;line-height:1.55;color:var(--ink);letter-spacing:-.02em;word-break:keep-all}
+  .ch-tags{list-style:none;padding:0;margin:1px 0 0;display:flex;flex-wrap:wrap;gap:3px}
+  .ch-tags li{
+    font-size:9px;line-height:1.4;color:var(--teal);border:1px solid rgba(44,107,103,.32);
+    border-radius:3px;padding:0 4px;letter-spacing:-.02em;
+  }
+  .ch-quote{
+    margin:1px 0 0;padding:5px 8px;border-left:2.5px solid var(--red);border-radius:0 6px 6px 0;
+    background:rgba(216,166,60,.13);
+    font-family:"Nanum Pen","Nanum Pen Script",cursive;font-size:12.5px;line-height:1.4;color:var(--ink);
+  }
+  .sp{
+    display:none;font-size:10.5px;line-height:1.55;color:var(--ink);
+    border:1px dashed rgba(191,69,48,.45);border-radius:7px;padding:5px 8px;
+    background:rgba(191,69,48,.06);letter-spacing:-.02em;word-break:keep-all;
+  }
+  .sp b{display:block;font-family:Galmuri11,monospace;font-size:7.5px;letter-spacing:.05em;color:var(--red);font-weight:400;margin-bottom:2px}
+  .view-chars.sp-on .sp{display:block}
+  .ch-note{
+    justify-self:start;margin-top:2px;
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:10px;font-weight:700;letter-spacing:-.02em;
+    color:var(--ink);background:var(--paper-3);border:1px solid var(--line);
+    border-radius:999px;padding:4px 10px;cursor:pointer;
+  }
+  .ch-note:active{transform:translateY(1px)}
+  .ch-note:focus-visible{outline:2px solid var(--red-2);outline-offset:2px}
+
+  .subset{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.24);padding:9px 10px 4px}
+  @media (prefers-color-scheme: dark){ .subset{background:rgba(255,255,255,.03)} }
+  .subset h3{font-family:Hahmlet,serif;font-size:13px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:baseline;gap:6px}
+  .subset h3 small{font-family:Galmuri11,monospace;font-size:8px;color:var(--ink-soft);font-weight:400;letter-spacing:.04em}
+  .subrow{display:grid;grid-template-columns:minmax(0,86px) minmax(0,1fr);gap:8px;align-items:start;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .subrow:last-child{border-bottom:0}
+  .subrow dt{font-size:11.5px;font-weight:700;letter-spacing:-.02em}
+  .subrow dt span{display:block;font-family:Galmuri11,monospace;font-size:7.5px;font-weight:400;color:var(--red);letter-spacing:.02em}
+  .subrow dd{margin:0;font-size:10.8px;line-height:1.5;color:var(--ink-soft);letter-spacing:-.02em;word-break:keep-all}
+  .charfoot{
+    margin-top:11px;font-family:Galmuri11,monospace;font-size:8px;line-height:1.6;
+    color:var(--ink-soft);opacity:.8;letter-spacing:.01em;
+  }
+
+  /* 인물 비밀노트 모달 */
+  .charhead{display:flex;gap:11px;align-items:flex-start;padding-right:38px}
+  .charface{
+    flex:0 0 auto;width:62px;height:78px;object-fit:cover;object-position:50% 18%;
+    border-radius:8px;border:1px solid var(--line);box-shadow:0 4px 12px rgba(60,45,15,.24);
+  }
+  .charhead-txt{min-width:0}
+  .char-kicker{font-family:Galmuri11,monospace;font-size:8px;letter-spacing:.12em;color:var(--red)}
+  .charhead-txt h2{font-family:Hahmlet,serif;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:2px 0 3px}
+  .char-role{font-size:11px;line-height:1.45;color:var(--ink-soft);letter-spacing:-.02em}
+  @media (min-width:760px){
+    .chargrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .chcard.hero{grid-column:1 / -1;grid-template-columns:150px minmax(0,1fr)}
+    .relmap{height:440px}
   }
 </style>
 </head>
@@ -1728,6 +1934,10 @@
       <button class="tab" type="button" role="tab" id="tab-road" data-tab="road" aria-selected="false" aria-controls="view-road">
         <span class="tab-ico" aria-hidden="true">🎬</span>
         <span class="tab-txt">50편 로드맵<span class="tab-num">50</span></span>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-chars" data-tab="chars" aria-selected="false" aria-controls="view-chars">
+        <span class="tab-ico" aria-hidden="true">👤</span>
+        <span class="tab-txt">인물 · 관계도</span>
       </button>
     </nav>
 
@@ -1926,12 +2136,13 @@
           <h2 class="notes-title" style="margin-top:16px">방문 스탬프</h2>
           <div class="stampboard" id="stampboard" aria-hidden="true"></div>
 
-          <div class="people" aria-label="등장인물">
-            <span class="chip"><b>세라</b> 0점 전학생</span>
-            <span class="chip"><b>유진</b> 여고의 기준</span>
-            <span class="chip"><b>태오</b> 말없는 우산</span>
-            <span class="chip"><b>도현</b> 웃는 선배</span>
-            <span class="chip"><b>진우</b> 전교 1등</span>
+          <p class="notes-title" style="margin-top:16px">등장인물 · 눌러서 비밀노트</p>
+          <div class="people" aria-label="등장인물 비밀노트">
+            <button class="chip chip-btn" type="button" data-char="sera"><b>세라</b> 0점 전학생</button>
+            <button class="chip chip-btn" type="button" data-char="taeoh"><b>태오</b> 말없는 우산</button>
+            <button class="chip chip-btn" type="button" data-char="dohyeon"><b>도현</b> 웃는 선배</button>
+            <button class="chip chip-btn" type="button" data-char="jinwoo"><b>진우</b> 전교 1등</button>
+            <button class="chip chip-btn" type="button" data-char="yujin"><b>유진</b> 여고의 기준</button>
           </div>
 
           <div class="rules">
@@ -1995,6 +2206,182 @@
     </section>
 
     </div><!-- /view-map -->
+
+
+    <!-- ============ 인물 · 관계도 ============ -->
+    <div class="view" id="view-chars" role="tabpanel" aria-labelledby="tab-chars" hidden>
+      <div class="arch-head">
+        <p class="arch-kicker">CHARACTERS · 1997 은성여고</p>
+        <h2 class="arch-title">인물 · 관계도 <small>5명 · 이 수첩의 주인은 한세라</small></h2>
+        <p class="arch-desc">관계도 한가운데에 선 사람이 <b>한세라</b>다. 얼굴을 누르면 그 사람만의 <b>비밀노트</b>가 열리고, 아래 카드가 같이 켜진다. <b>486</b>의 정답과 정체는 스포일러 버튼 뒤에 가려 두었다.</p>
+        <div class="chbar">
+          <button class="spbtn" id="spBtn" type="button" aria-pressed="false" aria-controls="view-chars">🙈 스포일러 보기</button>
+          <span class="chbar-hint">486의 정답 · 공주 정체는 가려 두었습니다</span>
+        </div>
+      </div>
+
+      <section class="relcard" aria-label="인물 관계도">
+        <div class="relhead">
+          <span class="rh-dot" aria-hidden="true"></span>
+          <h3>관계도</h3>
+          <small>얼굴을 누르면 비밀노트</small>
+          <button class="rellink" id="relReset" type="button" aria-pressed="false">전체 보기</button>
+        </div>
+        <div class="relmap" id="relmap">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="rline" data-a="sera" data-b="jinwoo" vector-effect="non-scaling-stroke" d="M50 50 L18 24"/>
+            <path class="rline" data-a="sera" data-b="yujin" vector-effect="non-scaling-stroke" d="M50 50 L82 24"/>
+            <path class="rline" data-a="sera" data-b="dohyeon" vector-effect="non-scaling-stroke" d="M50 50 L18 78"/>
+            <path class="rline main" data-a="sera" data-b="taeoh" vector-effect="non-scaling-stroke" d="M50 50 L82 78"/>
+            <path class="rline one" data-a="yujin" data-b="taeoh" vector-effect="non-scaling-stroke" d="M82 24 L82 78"/>
+            <path class="rline one" data-a="peeps" data-b="yujin" vector-effect="non-scaling-stroke" d="M82 11 L82 24"/>
+          </svg>
+
+          <button class="rnode cluster" type="button" data-char="peeps" style="--x:82%;--y:9%" aria-label="유진 패거리 — 정다래·김보라·성재, 조연 목록으로">
+            <span class="rn-cluster"><b>유진 패거리</b><small>정다래 · 김보라 · 성재</small></span>
+          </button>
+
+          <button class="rnode" type="button" data-char="jinwoo" style="--x:18%;--y:24%" aria-label="한진우 — 비밀노트 열기">
+            <span class="rn-face"><img src="stills/char_jinwoo.jpg" alt="" loading="lazy" /></span>
+            <span class="rn-name">한진우</span>
+            <span class="rn-role">전교 1등 · 기록</span>
+          </button>
+
+          <button class="rnode" type="button" data-char="yujin" style="--x:82%;--y:24%" aria-label="차유진 — 비밀노트 열기">
+            <span class="rn-face"><img src="stills/char_yujin.jpg" alt="" loading="lazy" /></span>
+            <span class="rn-name">차유진</span>
+            <span class="rn-role">퀸카 · 서열 1위</span>
+          </button>
+
+          <span class="rlabel" data-a="sera" data-b="jinwoo" style="--x:30%;--y:33%">묵묵한 <b>기록</b></span>
+          <span class="rlabel" data-a="sera" data-b="yujin" style="--x:70%;--y:33%"><b>질투</b> · 견제</span>
+          <span class="rlabel" data-a="peeps" data-b="yujin" style="--x:64%;--y:14%">소문 · 정보망</span>
+          <span class="rlabel" data-a="yujin" data-b="taeoh" style="--x:82%;--y:55%"><b>짝사랑</b></span>
+
+          <button class="rnode hero" type="button" data-char="sera" style="--x:50%;--y:50%" aria-label="한세라 — 주인공, 비밀노트 열기">
+            <span class="rn-face"><img src="stills/char_sera.jpg" alt="" loading="lazy" /></span>
+            <span class="rn-name">한세라</span>
+            <span class="rn-role">빵떡 공주 · 주인공</span>
+          </button>
+
+          <span class="rlabel" data-a="sera" data-b="dohyeon" style="--x:31%;--y:66%">라디오 <b>사연</b></span>
+          <span class="rlabel main" data-a="sera" data-b="taeoh" style="--x:65%;--y:64%"><b>486</b> · 약속 → 진심</span>
+
+          <button class="rnode" type="button" data-char="dohyeon" style="--x:18%;--y:78%" aria-label="윤도현 — 비밀노트 열기">
+            <span class="rn-face"><img src="stills/char_dohyeon.jpg" alt="" loading="lazy" /></span>
+            <span class="rn-name">윤도현</span>
+            <span class="rn-role">분식집 · 서브남주</span>
+          </button>
+
+          <button class="rnode" type="button" data-char="taeoh" style="--x:82%;--y:78%" aria-label="강태오 — 비밀노트 열기">
+            <span class="rn-face"><img src="stills/char_taeoh.jpg" alt="" loading="lazy" /></span>
+            <span class="rn-name">강태오</span>
+            <span class="rn-role">정비소 · 486의 정답</span>
+          </button>
+        </div>
+        <p class="relfoot">
+          <b>굵은 선</b> 486 · 약속 → 진심 &nbsp;/&nbsp; <b>점선</b> 한쪽만 향하는 마음 &nbsp;/&nbsp;
+          오빠 셋(태오·도현·진우)은 3년째 같은 자리 — 세라가 그 자리에 하나 더 앉았다.
+        </p>
+      </section>
+
+      <div class="chargrid">
+        <article class="chcard hero" data-char="sera">
+          <button class="ch-photo" type="button" data-char="sera" aria-label="한세라 비밀노트 열기">
+            <img src="stills/char_sera.jpg" alt="한세라 — 뿔테안경과 바가지 머리의 스틸" loading="lazy" />
+            <span class="ch-photo-tag">NO.01 · 주인공</span>
+          </button>
+          <div class="ch-body">
+            <p class="ch-kicker">NO.01 · PROTAGONIST</p>
+            <h3 class="ch-name">한세라 <span class="ch-main">주인공</span></h3>
+            <p class="ch-role">0점 전학생 · <b>이 수첩의 주인</b> · 빵떡</p>
+            <p class="ch-desc">털털하고 배짱 있고, 무엇보다 품위가 있다. 조롱에는 화내지 않고 자리로 답한다 — 규정, 성적, 그리고 마지막엔 이름으로.</p>
+            <ul class="ch-tags"><li>#뿔테안경</li><li>#바가지머리</li><li>#삐삐 486</li><li>#엄마의 손수건</li><li>#순대 간</li></ul>
+            <blockquote class="ch-quote">“…두 번은, 안 넘어질 거야.”</blockquote>
+            <div class="sp"><b>스포일러 · 44화</b>유럽 소국의 왕족(부)과 한국인(모) 사이. 0점은 실력을 숨기려 낸 백지 답안이었다. 정체는 44화 무대에서 본인의 말로 공개된다.</div>
+            <button class="ch-note" type="button" data-char="sera">📓 세라의 비밀노트</button>
+          </div>
+        </article>
+
+        <article class="chcard" data-char="taeoh">
+          <button class="ch-photo" type="button" data-char="taeoh" aria-label="강태오 비밀노트 열기">
+            <img src="stills/char_taeoh.jpg" alt="강태오 스틸" loading="lazy" />
+            <span class="ch-photo-tag">NO.02 · 486</span>
+          </button>
+          <div class="ch-body">
+            <p class="ch-kicker">NO.02 · THE ANSWER</p>
+            <h3 class="ch-name">강태오</h3>
+            <p class="ch-role">정비소 알바 · <b>486의 정답</b></p>
+            <p class="ch-desc">과묵하고 직진. 말 대신 손이 먼저 나간다 — 목장갑, 워크맨, 우산, 그리고 공구함 열쇠.</p>
+            <ul class="ch-tags"><li>#목장갑</li><li>#워크맨</li><li>#손등의 화상</li><li>#486</li></ul>
+            <blockquote class="ch-quote">“안 걸 거면, 내가 먼저 걸까.”</blockquote>
+            <div class="sp"><b>스포일러 · 45화</b>486은 사랑이 아니라 어머니의 유언으로 받은 약속이었다. 진심이 된 것은 그 다음이다.</div>
+            <button class="ch-note" type="button" data-char="taeoh">📓 태오의 비밀노트</button>
+          </div>
+        </article>
+
+        <article class="chcard" data-char="dohyeon">
+          <button class="ch-photo" type="button" data-char="dohyeon" aria-label="윤도현 비밀노트 열기">
+            <img src="stills/char_dohyeon.jpg" alt="윤도현 스틸" loading="lazy" />
+            <span class="ch-photo-tag">NO.03 · 라디오</span>
+          </button>
+          <div class="ch-body">
+            <p class="ch-kicker">NO.03 · SECOND LEAD</p>
+            <h3 class="ch-name">윤도현</h3>
+            <p class="ch-role">분식집 배달 · 라디오 사연 · <b>서브남주</b></p>
+            <p class="ch-desc">능글맞고 다정하다. 말로 분위기를 바꾸는 사람 — 웃음으로 제 속을 덮는 것도 이 사람이다.</p>
+            <ul class="ch-tags"><li>#오토바이</li><li>#위생장갑</li><li>#라디오 사연</li><li>#계속 웃을게</li></ul>
+            <blockquote class="ch-quote">“그럼 오빠는 계속 웃을게.”</blockquote>
+            <button class="ch-note" type="button" data-char="dohyeon">📓 도현의 비밀노트</button>
+          </div>
+        </article>
+
+        <article class="chcard" data-char="jinwoo">
+          <button class="ch-photo" type="button" data-char="jinwoo" aria-label="한진우 비밀노트 열기">
+            <img src="stills/char_jinwoo.jpg" alt="한진우 스틸" loading="lazy" />
+            <span class="ch-photo-tag">NO.04 · 기록</span>
+          </button>
+          <div class="ch-body">
+            <p class="ch-kicker">NO.04 · THE RECORD</p>
+            <h3 class="ch-name">한진우</h3>
+            <p class="ch-role">전교 1등 · <b>기록자</b></p>
+            <p class="ch-desc">조용하고 정확하다. 시간·장소·대장을 적어 두는 사람. 그 기록이 언젠가 신고 자료가 된다.</p>
+            <ul class="ch-tags"><li>#가지런한 동전</li><li>#분실물 대장</li><li>#도서관 귀가</li><li>#만화방</li></ul>
+            <blockquote class="ch-quote">“이거… 소중한 거지?”</blockquote>
+            <button class="ch-note" type="button" data-char="jinwoo">📓 진우의 비밀노트</button>
+          </div>
+        </article>
+
+        <article class="chcard" data-char="yujin">
+          <button class="ch-photo" type="button" data-char="yujin" aria-label="차유진 비밀노트 열기">
+            <img src="stills/char_yujin.jpg" alt="차유진 스틸" loading="lazy" />
+            <span class="ch-photo-tag">NO.05 · 퀸카</span>
+          </button>
+          <div class="ch-body">
+            <p class="ch-kicker">NO.05 · THE QUEEN</p>
+            <h3 class="ch-name">차유진</h3>
+            <p class="ch-role">은성여고 퀸카 · 서열 1위 · <b>태오를 좋아함</b></p>
+            <p class="ch-desc">견제하고 질투한다. 26화 이후 사람이 되고, 43화에 미움의 이유가 짝사랑과 두려움임이 드러난다.</p>
+            <ul class="ch-tags"><li>#딸기 립글로스</li><li>#비밀 노트</li><li>#3화 테이프</li><li>#30m 대기 구역</li></ul>
+            <blockquote class="ch-quote">“네가… 진짜 공주면, 나는 뭐가 돼?”</blockquote>
+            <button class="ch-note" type="button" data-char="yujin">📓 유진의 비밀노트</button>
+          </div>
+        </article>
+      </div>
+
+      <section class="subset" id="chSubset" aria-label="조연">
+        <h3>조연 <small>SUPPORTING · 유진 패거리와 어른들</small></h3>
+        <dl>
+          <div class="subrow"><dt>정다래<span>간판</span></dt><dd>유진의 오른팔. 타교 일진·선배 인맥을 다 안다. 42화 소문의 진원 — 직접 때리지 않고 말로만 움직인다.</dd></div>
+          <div class="subrow"><dt>김보라<span>짱</span></dt><dd>유진 일당의 몸싸움 담당. 화장실 아지트와 교복 개조 1등. 규정 앞에서는 무력하다(31화).</dd></div>
+          <div class="subrow"><dt>성재<span>은성고</span></dt><dd>은성고 일진, 유진의 짝. 22화 오락실 내기, 25화 검은 세단 목격. 세라 앞에서 한 번 무너진다.</dd></div>
+          <div class="subrow"><dt>담임 선생님<span>3-3</span></dt><dd>가방 검사와 “잠깐 나오자”. 33화 “외국에서 전화 왔는데요”로 세라의 정체를 먼저 의심한 어른.</dd></div>
+          <div class="subrow"><dt>떡볶이집 할머니<span>계산대</span></dt><dd>사리 순서의 기준. 10화에 세라에게 먼저 아이스크림을 뽑아 주며 서열을 뒤집는다.</dd></div>
+        </dl>
+      </section>
+
+      <p class="charfoot">📓 비밀노트는 비밀 지도 사이드바의 인물 칩, 관계도의 얼굴, 아래 카드 어디서 눌러도 같은 곳으로 열립니다.</p>
+    </div>
 
     <!-- ============ 1997 백과 ============ -->
     <div class="view" id="view-ency" role="tabpanel" aria-labelledby="tab-ency" hidden>
@@ -2141,6 +2528,26 @@
       </div>
     </div>
     <span class="stampbig" id="spotStamp" aria-hidden="true"></span>
+  </div>
+</div>
+
+<!-- 인물 비밀노트 -->
+<div class="modal" id="charModal" hidden>
+  <div class="backdrop" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="charName">
+    <button class="x" type="button" data-close aria-label="닫기">✕</button>
+    <div class="charhead">
+      <img class="charface" id="charPhoto" src="stills/char_sera.jpg" alt="" />
+      <div class="charhead-txt">
+        <p class="char-kicker" id="charKicker"></p>
+        <h2 id="charName"></h2>
+        <p class="char-role" id="charRole"></p>
+      </div>
+    </div>
+    <div class="note-body" id="charBody"></div>
+    <div class="lines" id="charLines"></div>
+    <p class="memo" id="charMemo"></p>
+    <p class="charfoot">📓 같은 노트는 관계도의 얼굴, 인물 카드, 비밀 지도의 인물 칩에서도 열립니다.</p>
   </div>
 </div>
 
@@ -2989,7 +3396,7 @@
 
   /* ---------------- 갈래 탭 ---------------- */
   var TABS = document.querySelectorAll(".tab");
-  var VIEWS = { map: document.getElementById("view-map"), ency: document.getElementById("view-ency"), road: document.getElementById("view-road") };
+  var VIEWS = { map: document.getElementById("view-map"), chars: document.getElementById("view-chars"), ency: document.getElementById("view-ency"), road: document.getElementById("view-road") };
 
   function switchTab(name, silent){
     if (!VIEWS[name]) name = "map";
@@ -3003,7 +3410,7 @@
     document.body.setAttribute("data-view", name);
     try { sessionStorage.setItem("m1997:tab", name); } catch(e){}
     if (!silent) window.scrollTo(0, 0);
-    live.textContent = name === "ency" ? "1997 백과를 펼쳤습니다." : name === "road" ? "50편 로드맵을 펼쳤습니다." : "비밀 지도로 돌아왔습니다.";
+    live.textContent = name === "chars" ? "인물 · 관계도를 펼쳤습니다." : name === "ency" ? "1997 백과를 펼쳤습니다." : name === "road" ? "50편 로드맵을 펼쳤습니다." : "비밀 지도로 돌아왔습니다.";
   }
   for (var ti=0; ti<TABS.length; ti++){
     TABS[ti].addEventListener("click", function(){ switchTab(this.getAttribute("data-tab")); });
@@ -3474,6 +3881,229 @@
 
   buildRoadChips();
   renderRoad();
+
+
+  /* ---------------- 인물 · 관계도 · 비밀노트 ---------------- */
+  var CHARNOTES = {
+    sera: {
+      kicker: "NO.01 · 이 수첩의 주인",
+      name: "한세라",
+      role: "0점 전학생 · 빵떡 · 1997.10.30 전학",
+      photo: "stills/char_sera.jpg",
+      date: "1997. 10. 30. ~ 11. 15.",
+      body:
+        '<p>수첩 첫 장. 글씨가 아직 낯설다. 오늘부터 여기 적는다.</p>' +
+        '<div class="diary">' +
+          '<p><b>10월 30일</b>교문에서 우유가 터졌다. 닦지 않았다. 닦으면 지는 것 같아서. 가방 안쪽엔 엄마의 손수건 — 끝에 수놓인 문양은 여기서 절대 티내지 말라고 했다.</p>' +
+          '<p><b>10월 30일 밤</b>삐비가 울렸다. <b class="lcd-inline">486</b>. 발신번호 없음. 오늘 처음 본 숫자인데, 왜 자꾸 보게 되지.</p>' +
+          '<p><b>10월 31일</b>분식집. 오빠 셋이 3년째 같은 자리라고 했다. 오늘은 자리가 하나 늘었다고. …그 말이 제일 무서웠다. 따뜻해서.</p>' +
+          '<p><b>11월 2일</b>손수건을 꺼내다 그 사람이 봤다. 문양을 오래 보더니 아무것도 묻지 않았다. 묻지 않는 쪽이 더 무서운 법인데.</p>' +
+          '<p><b>11월 6일</b>공중전화. 엄마 번호 세 자리까지 누르고 내려놨다. 3분 안에 뭐라고 해야 하지.</p>' +
+          '<p><b>11월 10일</b>486은 획수라고 했다. 사(4)·팔(8)·육(6). …누가 이걸 계산해서 보내는 걸까. 아니면, 계산하지 않고 그냥 아는 걸까.</p>' +
+        '</div>' +
+        '<p class="teaser">세라의 노트는 이 수첩의 1번째 장 — 지도에 꽂힌 다섯 곳도 전부 여기서 시작됐다.</p>',
+      memo: "닦지 않은 우유 자국이 마르는 동안, 첫 장이 시작됐다.",
+      lines: [
+        { who: "세라", what: "“…두 번은, 안 넘어질 거야.” (아무도 못 들었다)" },
+        { who: "세라", what: "“486은 획수예요.”" }
+      ]
+    },
+    taeoh: {
+      kicker: "NO.02 · 486의 정답",
+      name: "강태오",
+      role: "정비소 알바 · 목장갑 · 손등의 화상",
+      photo: "stills/char_taeoh.jpg",
+      date: "1997. 10. 30. ~ 11. 8.",
+      body:
+        '<p>수첩이 아니라 공구함 안쪽에 접어 둔 종이. 볼펜 자국이 손때로 번져 있다.</p>' +
+        '<div class="diary">' +
+          '<p><b>10월 30일</b>우유. 안 닦고 걸어갔다. 그게 맞는 거다.</p>' +
+          '<p><b>10월 30일 밤</b>보냈다. <b class="lcd-inline">486</b>. 그 숫자는 내가 만든 게 아니다. 열쇠고리에 원래 새겨져 있던 것이다.</p>' +
+          '<p><b>11월 1일</b>정비소. 손님 없음. 목장갑 낀 채로 워크맨을 만졌다. 내 것이 아닌데 자꾸 켜게 된다.</p>' +
+          '<p><b>11월 4일</b>두발검사. 바닥에 머리핀이 떨어져 있었다. 지나갔다가, 다시 돌아와서 주웠다. 돌려주지는 않았다.</p>' +
+          '<p><b>11월 8일</b>“왜요?” 그 말에 대답을 못 했다. 대답하면 전부 말해야 하니까. 손등 화상이 오늘따라 따갑다.</p>' +
+        '</div>' +
+        '<p>말은 한 번도 먼저 하지 않았다. 손은 매번 먼저 나갔다.</p>',
+      memo: "목장갑 안쪽이 젖어 있었다. 그날은 비가 왔다.",
+      lines: [
+        { who: "태오", what: "“안 걸 거면, 내가 먼저 걸까.”" },
+        { who: "태오", what: "“…이런 장난, 하지 마라.”" }
+      ]
+    },
+    dohyeon: {
+      kicker: "NO.03 · 라디오 사연",
+      name: "윤도현",
+      role: "분식집 배달 · 웃는 선배 · 서브남주",
+      photo: "stills/char_dohyeon.jpg",
+      date: "1997. 10. 31. ~ 11. 12.",
+      body:
+        '<p>라디오 부스에 두고 온 사연 초안. 접힌 자리가 네 번이다.</p>' +
+        '<div class="diary">' +
+          '<p><b>10월 31일</b>막내가 생겼다. 3년째 앉던 자리에 오늘 하나가 더. 태오가 발로 의자를 밀어 줬다. 저 녀석이 남한테 그런 걸 하는 걸 처음 봤다.</p>' +
+          '<p><b>11월 3일</b>사연 초안. 세 번 썼다 지웠다. “내 목소리가 아니라고 하면 어쩌지” — 그 한 줄에서 멈췄다.</p>' +
+          '<p><b>11월 5일</b>영수증에 <b class="lcd-inline">486</b>이 찍혀 있었다. 우리 가게 영수증에 그런 숫자가 왜 찍혀. …웃으면서 넘겼다.</p>' +
+          '<p><b>11월 12일</b>세라가 계산대에 단무지 값을 두고 갔다. 우리 집인데. 그런 걸 하는 애가 제일 무섭다.</p>' +
+        '</div>' +
+        '<p class="teaser">36화 — 부스 마이크 앞에서 말을 잃고, 치익 하는 잡음만 남는다.</p>',
+      memo: "쟤 앞에서는 웃는 게 제일 편하다. 그게 제일 편해서, 제일 오래 웃게 된다.",
+      lines: [
+        { who: "도현", what: "“순대는 오빠 거야. 근데 네가 먹으면 괜찮아.”" },
+        { who: "도현", what: "“그럼 오빠는 계속 웃을게.”" }
+      ]
+    },
+    jinwoo: {
+      kicker: "NO.04 · 기록의 남자",
+      name: "한진우",
+      role: "전교 1등 · 분실물 대장 · 가지런한 동전",
+      photo: "stills/char_jinwoo.jpg",
+      date: "1997. 10. 30. ~ 11. 10.",
+      body:
+        '<p>표지에 ‘대장’이라고만 써 있다. 안쪽은 날짜·시간·장소·목격자 순.</p>' +
+        '<div class="diary">' +
+          '<p><b>10월 30일</b>우유. 08시 12분. 교문 안쪽 3미터. 목격 6명. …아무도 적지 않아서 내가 적는다.</p>' +
+          '<p><b>11월 3일</b>동전 정리. 10원 4개, 50원 2개. 오늘은 세라 것도 섞여 있었다. 3개는 주인을 찾았고, 3개는 못 찾았다.</p>' +
+          '<p><b>11월 7일</b>삐비 커닝. 답안지 30장. 10시 41분. 틀린 답이 갔다. 유진만 틀렸다. …적어 두었다.</p>' +
+          '<p><b>11월 10일</b>7등. “행복은 성적순이 아니잖아요.” 그건 영화 대사다. 유서에 쓴 말이라고 세라가 말했다. 교실이 조용해졌다.</p>' +
+        '</div>' +
+        '<p class="teaser">35화 — 이 기록이 신고 자료가 될 수 있다. “그러면 유진이 끝이에요.”</p>',
+      memo: "기록은 아직 신고하지 않았다. 접어서 사물함 맨 아래.",
+      lines: [
+        { who: "진우", what: "“이거… 소중한 거지?”" },
+        { who: "진우", what: "“계산은 내가. 너는 어묵 하나 더.”" }
+      ]
+    },
+    yujin: {
+      kicker: "NO.05 · 은성여고의 기준",
+      name: "차유진",
+      role: "퀸카 · 서열 1위 · 태오를 좋아함",
+      photo: "stills/char_yujin.jpg",
+      date: "1997. 10. 30. ~ 11. 16. · 찢긴 한 장",
+      body:
+        '<p>지도 귀퉁이에 끼워져 있던 종이 한 장. 유진의 노트에서 찢겨 나온 페이지 — 비밀 지도의 <b>‘유진의 비밀 노트’</b>와 같은 장이다.</p>' +
+        '<div class="diary">' +
+          '<p><b>10월 30일</b>전학생. 이름 세라. 안경. 빵떡. 웃기지도 않아.</p>' +
+          '<p><b>11월 3일</b>강태오가 교문 앞에서 걔를 봤다. 걔가 아니라, 걔 발밑을.</p>' +
+          '<p><b>11월 6일</b>저 애 구두. 시장 것 아니야. 우리 엄마가 아는 브랜드야.</p>' +
+          '<p><b>11월 10일</b>오빠들이 걔를 부른다. ‘세라’. 그 이름을 아무도 그렇게 부르지 않았는데.</p>' +
+          '<p><b>11월 15일</b>12월 축제. 검은 차가 온다더라. 누가 오는지는 아무도 말 안 해 줬어.</p>' +
+          '<p><b>11월 16일</b>축제 준비. 걔가 무대에 서면, 다들 걔를 본다. …나는?</p>' +
+        '</div>' +
+        '<p class="teaser">43화 — 미움의 이유는 짝사랑과 두려움. “네가… 진짜 공주면, 나는 뭐가 돼?”</p>',
+      memo: "‘빵떡 주제에…?’ 밑줄이 세 번 그어져 있다.",
+      lines: [
+        { who: "유진", what: "“빵떡 주제에, 교문 넘어오지 마.”" },
+        { who: "유진", what: "“저 애가 뭘 알아. 우리가 뭘 지키고 있는지도 모르면서.”" }
+      ]
+    }
+  };
+
+  var charModal = document.getElementById("charModal");
+  var charPhotoEl = document.getElementById("charPhoto");
+  var charKickerEl = document.getElementById("charKicker");
+  var charNameEl = document.getElementById("charName");
+  var charRoleEl = document.getElementById("charRole");
+  var charBodyEl = document.getElementById("charBody");
+  var charLinesEl = document.getElementById("charLines");
+  var charMemoEl = document.getElementById("charMemo");
+  var relmap = document.getElementById("relmap");
+  var relReset = document.getElementById("relReset");
+  var viewChars = document.getElementById("view-chars");
+  var chSubset = document.getElementById("chSubset");
+
+  function charFocus(id){
+    if (!relmap) return;
+    if (!id){ relmap.removeAttribute("data-focus"); }
+    else { relmap.setAttribute("data-focus", id); }
+
+    var nodes = relmap.querySelectorAll(".rnode");
+    for (var i=0;i<nodes.length;i++){
+      var nid = nodes[i].getAttribute("data-char");
+      nodes[i].classList.toggle("is-on", !!id && nid === id);
+      nodes[i].classList.toggle("is-dim", !!id && nid !== id && nid !== "peeps");
+    }
+    var marks = relmap.querySelectorAll(".rline,.rlabel");
+    for (var j=0;j<marks.length;j++){
+      var a = marks[j].getAttribute("data-a"), b = marks[j].getAttribute("data-b");
+      marks[j].classList.toggle("on", !!id && (a === id || b === id));
+    }
+    var cards = document.querySelectorAll(".chcard");
+    for (var k=0;k<cards.length;k++){
+      cards[k].classList.toggle("is-on", !!id && cards[k].getAttribute("data-char") === id);
+    }
+    if (relReset) relReset.setAttribute("aria-pressed", id ? "true" : "false");
+  }
+
+  function openCharNote(id, trigger){
+    var c = CHARNOTES[id];
+    if (!c){ charFocus(id === "peeps" ? null : id); return false; }
+
+    charPhotoEl.src = c.photo;
+    charPhotoEl.alt = c.name + " 스틸";
+    charKickerEl.textContent = c.kicker;
+    charNameEl.textContent = c.name;
+    charRoleEl.textContent = c.role;
+    charBodyEl.innerHTML = '<p class="note-date" style="margin-bottom:8px">' + c.date + '</p>' + c.body;
+    charMemoEl.textContent = c.memo;
+
+    charLinesEl.innerHTML = "";
+    (c.lines || []).forEach(function(l){
+      var d = document.createElement("div");
+      d.className = "line";
+      d.innerHTML = '<span class="who">' + l.who + '</span><span class="what">' + l.what + '</span>';
+      charLinesEl.appendChild(d);
+    });
+
+    charFocus(id);
+    openModal(charModal);
+    if (trigger) lastFocus = trigger;
+    live.textContent = c.name + "의 비밀노트를 열었습니다.";
+    return true;
+  }
+
+  if (relmap){
+    relmap.addEventListener("click", function(e){
+      var n = e.target.closest ? e.target.closest(".rnode") : null;
+      if (!n) return;
+      var id = n.getAttribute("data-char");
+      if (id === "peeps"){
+        charFocus("yujin");
+        if (chSubset) { try { chSubset.scrollIntoView({ behavior:"smooth", block:"center" }); } catch(err){} }
+        live.textContent = "유진 패거리 — 정다래 · 김보라 · 성재를 소개합니다.";
+        return;
+      }
+      openCharNote(id, n);
+    });
+  }
+
+  document.querySelectorAll(".chcard").forEach(function(card){
+    var id = card.getAttribute("data-char");
+    var open = card.querySelector(".ch-photo");
+    var note = card.querySelector(".ch-note");
+    if (open) open.addEventListener("click", function(){ openCharNote(id, this); });
+    if (note) note.addEventListener("click", function(){ openCharNote(id, this); });
+    card.addEventListener("mouseenter", function(){ if (!relmap.getAttribute("data-focus")) charFocus(id); });
+  });
+
+  document.querySelectorAll(".chip-btn").forEach(function(ch){
+    ch.addEventListener("click", function(){ openCharNote(ch.getAttribute("data-char"), ch); });
+  });
+
+  if (relReset){
+    relReset.addEventListener("click", function(){
+      charFocus(null);
+      live.textContent = "관계도 전체를 보여 줍니다.";
+    });
+  }
+
+  var spBtn = document.getElementById("spBtn");
+  if (spBtn && viewChars){
+    spBtn.addEventListener("click", function(){
+      var on = viewChars.classList.toggle("sp-on");
+      spBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      spBtn.textContent = on ? "🙉 스포일러 숨기기" : "🙈 스포일러 보기";
+      live.textContent = on ? "스포일러를 펼쳤습니다." : "스포일러를 다시 가렸습니다.";
+    });
+  }
 
   var savedTab = null;
   try { savedTab = sessionStorage.getItem("m1997:tab"); } catch(e){}
