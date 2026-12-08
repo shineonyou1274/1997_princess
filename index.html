@@ -3715,6 +3715,7 @@
     }
     for (var k in VIEWS){ if (VIEWS.hasOwnProperty(k)) VIEWS[k].hidden = (k !== name); }
     document.body.setAttribute("data-view", name);
+    if (name === "chars" && typeof charFocus === "function") charFocus(null);
     try { sessionStorage.setItem("m1997:tab", name); } catch(e){}
     if (!silent) window.scrollTo(0, 0);
     live.textContent = name === "chars" ? "인물 · 관계도를 펼쳤습니다." : name === "ency" ? "1997 백과를 펼쳤습니다." : name === "road" ? "에피소드 로드맵을 펼쳤습니다." : "비밀 지도로 돌아왔습니다.";
