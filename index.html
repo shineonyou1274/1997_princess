@@ -2244,6 +2244,13 @@
             <small>1997, 빵떡공주 486 · 1화 본편</small>
           </span>
         </a>
+        <a class="watchlink primary ep2-link" style="display:none" href="https://www.youtube.com/shorts/q5nOSJTmv4k" rel="noopener">
+          <span aria-hidden="true">📺</span>
+          <span class="wl-txt">
+            <b>2화 영상 보기</b>
+            <small>1997, 빵떡공주 486 · 2화 본편</small>
+          </span>
+        </a>
         <div class="wb-row2">
           <a class="watchlink ghost" href="https://www.youtube.com/@twistbite_drama" rel="noopener"><span aria-hidden="true">🎬</span> 한입극장 채널</a>
           <a class="watchlink ghost" href="https://www.instagram.com/share/BATdy0xIK8" rel="noopener"><span aria-hidden="true">📱</span> 인스타 릴스 보기</a>
@@ -2818,6 +2825,13 @@
         <span class="wl-txt">
           <b>1화 영상 보기</b>
           <small>1997, 빵떡공주 486 · 1화 본편</small>
+        </span>
+      </a>
+      <a class="watchlink primary ep2-link" style="display:none" href="https://www.youtube.com/shorts/q5nOSJTmv4k" rel="noopener">
+        <span aria-hidden="true">📺</span>
+        <span class="wl-txt">
+          <b>2화 영상 보기</b>
+          <small>1997, 빵떡공주 486 · 2화 본편</small>
         </span>
       </a>
       <div class="wb-row2">
@@ -4437,6 +4451,13 @@
   book.classList.add("instant");
   render();
   setTimeout(function(){ book.classList.remove("instant"); }, 220);
+})();
+</script>
+<script>
+(function(){ /* 2화 버튼: 2026-12-13 20:00 KST 공개 이후에만 표시 */
+  if (Date.now() >= Date.parse("2026-12-13T20:00:00+09:00")) {
+    document.querySelectorAll(".ep2-link").forEach(function(a){ a.style.display = ""; });
+  }
 })();
 </script>
 </body>
